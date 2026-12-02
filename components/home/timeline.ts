@@ -6,13 +6,16 @@ export const TL = {
   /** Hero chrome (wordmark, script, badge) leaves. */
   heroOut: [0.015, 0.085],
   /** Camera dives into the laptop until the screen fills the view. */
-  dive: [0.02, 0.17],
+  dive: [0.02, 0.16],
   /** Laptop body fades once the screen covers it. */
-  body: [0.15, 0.185],
-  /** White flash on the screen as it lands. */
-  flash: [0.155, 0.2],
-  /** The screen detaches and becomes card 0 of the ribbon. */
-  detach: [0.18, 0.28],
+  body: [0.13, 0.155],
+  /** Plano-sequência: the iris closes on the device screen while the camera is still pushing in, then opens on the headline. */
+  irisClose: [0.1, 0.15],
+  irisOpen: [0.195, 0.245],
+  /** White flash on the screen as it lands (now mostly hidden by the iris). */
+  flash: [0.13, 0.17],
+  /** The screen detaches and becomes card 0 of the ribbon, entirely while the iris is shut. */
+  detach: [0.15, 0.195],
   /** Ribbon slides along its rail. */
   ribbon: [0.2, 0.7],
   /** Headline rises, then the two lines run past each other. */

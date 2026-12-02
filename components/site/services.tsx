@@ -12,7 +12,8 @@ export function Services() {
           <li
             key={service.title}
             data-service
-            className="grid gap-6 rounded-card border border-line bg-surface-2 p-6 md:grid-cols-12 md:items-start md:gap-8 md:p-10"
+            data-spot=""
+            className="spot [--spot-color:rgb(255_106_26/0.13)] [--spot-size:340px] transition-colors duration-300 hover:border-accent/35 relative grid gap-6 rounded-card border border-line bg-surface-2 p-6 md:grid-cols-12 md:items-start md:gap-8 md:p-10"
           >
             <p className="label text-accent md:col-span-1 md:pt-2">{String(index + 1).padStart(2, "0")}</p>
             <h3 className="font-display text-title font-medium md:col-span-5">{service.title}</h3>

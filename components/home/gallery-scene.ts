@@ -29,6 +29,8 @@ export type GalleryScene = {
   gridRect: (i: number) => Rect
   gridCount: () => number
   setActive: (active: boolean) => void
+  /** Spring-driven extra rotation (radians) from dragging: laptop yaw/pitch, phone yaw/pitch. */
+  setSpin: (laptopYaw: number, laptopPitch: number, phoneYaw: number, phonePitch: number) => void
   dispose: () => void
 }
 
@@ -98,6 +100,8 @@ const PHONE = {
   // Relative to the laptop, which is itself turned about -0.42 rad on the desk.
   yaw: 0.25,
   lean: -0.16,
+  /** On narrow screens the phone takes the laptop's place, centred and larger. */
+  heroScale: 1.55,
 } as const
 
 /** Soft blurred rounded-rect shadow; `spread` is the blur as a share of the canvas. */
@@ -344,6 +348,10 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
   track(softShadowMat)
   track(contactMat)
   let laptopReady = false
+  let laptopModel: THREE.Object3D | null = null
+  // The lid is re-parented to the hinge, so it has to be hidden on its own.
+  let laptopLid: THREE.Object3D | null = null
+  const spin = { ly: 0, lx: 0, py: 0, px: 0 }
 
   /** Takes over a loaded model's materials: fades with the laptop body, disposed with the scene. */
   const adopt = (model: THREE.Object3D) =>
@@ -371,6 +379,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     (gltf) => {
       if (disposed) return
       const model = gltf.scene
+      laptopModel = model
       model.scale.setScalar(LAPTOP.k)
       model.position.y = -LAPTOP.floor * LAPTOP.k
       laptop.add(model)
@@ -379,7 +388,10 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
       const rest = pivot.rotation.x
       pivot.rotation.x = 0
       laptop.updateMatrixWorld(true)
-      if (lid) pivot.attach(lid)
+      if (lid) {
+        pivot.attach(lid)
+        laptopLid = lid
+      }
       pivot.rotation.x = rest
       adopt(model)
       laptopReady = true
@@ -566,17 +578,34 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     const free = 1 - d
 
     const narrow = asp < 0.9
-    const d0 = narrow ? 4.6 : 7.4
+    // Narrow: frame the phone so its screen fills about half the view height (the FOV there is very wide).
+    const d0 = narrow ? (PHONE.screen.h * LAPTOP.k * PHONE.heroScale) / (2 * tanH * 0.5) : 7.4
     const visH0 = 2 * d0 * tanH
-    const dEnd = (CARD_W / (2 * tanH * asp)) * 0.94
+    const dEnd = narrow
+      ? ((PHONE.screen.h * LAPTOP.k * PHONE.heroScale) / (2 * tanH)) * 0.9
+      : (CARD_W / (2 * tanH * asp)) * 0.94
 
     // Screen centre glides from the desk pose to dead-centre, filling the width.
     centreV.set(0, mix((narrow ? -0.05 : 0.05) * visH0, 0, d), -mix(d0, dEnd, d))
     centreV.y -= (1 - it) * visH0 * 0.5
     centreV.y += Math.sin(time * 1.1) * 0.03 * free
 
-    const ry = mix((narrow ? -0.22 : -0.42) + px * 0.16 + Math.sin(time * 0.6) * 0.03, 0, d) + (1 - it) * 0.8
-    const rx = 0.3 - py * 0.07 * free
+    const ry = mix((narrow ? -0.22 : -0.42) + px * 0.16 + Math.sin(time * 0.6) * 0.03, 0, d) + (1 - it) * 0.8 + spin.ly * free
+    const rx = 0.3 - py * 0.07 * free + spin.lx * free
+
+    // Narrow screens: the phone is the hero device, centred where the laptop would stand.
+    if (laptopModel) laptopModel.visible = !narrow
+    if (laptopLid) laptopLid.visible = !narrow
+    softShadow.visible = contact.visible = sheen.visible = !narrow
+    if (narrow) {
+      phoneRig.position.set(0, 0, 0)
+      phoneRig.scale.setScalar(PHONE.heroScale)
+      phoneRig.rotation.set(PHONE.lean * 0.5 + spin.px * free, 0.22 + spin.py * free, 0, "YXZ")
+    } else {
+      phoneRig.position.set(PHONE.pos[0], PHONE.pos[1], PHONE.pos[2])
+      phoneRig.scale.setScalar(1)
+      phoneRig.rotation.set(PHONE.lean + spin.px * free, PHONE.yaw + spin.py * free, 0, "YXZ")
+    }
     const lidAngle = mix(4, mix(112, 90 + 0.3 / DEG, d), lidOpen)
 
     // Place by the screen centre at the reference open angle, then set the real lid angle.
@@ -584,7 +613,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     laptop.rotation.set(rx, ry, Math.sin(time * 0.8) * 0.015 * free, "YXZ")
     laptop.position.set(0, 0, 0)
     laptop.updateMatrixWorld(true)
-    anchor.getWorldPosition(vp)
+    ;(narrow ? phoneScreen : anchor).getWorldPosition(vp)
     laptop.position.copy(centreV).sub(vp)
     pivot.rotation.x = -(lidAngle - 90) * DEG
     laptop.updateMatrixWorld(true)
@@ -622,7 +651,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
       const end = PATH_L - CARD_W
       const u = c.mesh.material.uniforms
 
-      if (c.i === 0 && p < TL.detach[1]) {
+      if (c.i === 0 && p < TL.detach[1] && asp >= 0.9) {
         // The laptop screen, then the detach onto the rail. Hidden until the laptop it sits in has loaded.
         c.mesh.visible = laptopReady || p > TL.dive[0]
         screenInto(tmpA)
@@ -632,7 +661,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
           write(c, tmpA, tmpB, q)
         } else write(c, tmpA)
         const fl = span(p, TL.flash)
-        u.flash.value = Math.sin(fl * Math.PI) * 0.4
+        u.flash.value = Math.sin(fl * Math.PI) * 0.15
         u.power.value = clamp(lidOpen * 1.6 - 0.6)
         continue
       }
@@ -688,6 +717,12 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     resize,
     gridRect,
     gridCount: () => Math.min(cols * rows, cards.length),
+    setSpin(ly, lx, py2, px2) {
+      spin.ly = ly
+      spin.lx = lx
+      spin.py = py2
+      spin.px = px2
+    },
     setActive(a) {
       active = a
       if (!a) {

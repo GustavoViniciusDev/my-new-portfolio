@@ -5,6 +5,8 @@
 
 .track {
   position: relative;
+  /* Above the sections that follow, so the fixed tags inside the stage stay on top of their panels. */
+  z-index: 10;
   height: 900svh;
 }
 
@@ -131,6 +133,8 @@
   position: absolute;
   inset: 0;
   z-index: 2;
+  transform-origin: 50% 50%;
+  will-change: transform;
   display: block;
   width: 100%;
   height: 100%;
@@ -329,6 +333,28 @@
   height: 70%;
   pointer-events: auto;
   cursor: grab;
+}
+
+/* Devices can be grabbed and spun while on the desk; vertical swipes still scroll on touch. */
+.stage[data-phase="hero"] {
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.stage[data-dragging] {
+  cursor: grabbing;
+  user-select: none;
+}
+
+/* Iris: a soft black circle closing to the centre (--iris from 150% to 0) and opening again. */
+.veil {
+  --iris: 150%;
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  visibility: hidden;
+  background: radial-gradient(circle at 50% 50%, transparent calc(var(--iris) - 18%), #050506 var(--iris));
 }
 
 /* ---------- viewport UI ---------- */

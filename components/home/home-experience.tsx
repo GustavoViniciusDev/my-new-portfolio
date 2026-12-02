@@ -10,7 +10,7 @@ import { drawConcept, readFonts } from "./concept-art"
 import type { GalleryScene, SceneItem } from "./gallery-scene"
 import { LanyardBadge } from "./lanyard-badge"
 import { StaticGallery } from "./static-gallery"
-import { TL, clamp, mix, outCubic, smooth, span } from "./timeline"
+import { TL, clamp, inOutCubic, mix, outCubic, smooth, span } from "./timeline"
 import styles from "./home.module.css"
 
 /** Grid order: the two real cases, then the four concepts. */
@@ -69,6 +69,7 @@ function Stage({ onFail }: { onFail: () => void }) {
       rule: q("rule"),
       progress: q("progress"),
       bottom: q("bottom"),
+      veil: q("veil"),
     }
     const chapters = [...stage.querySelectorAll<HTMLElement>("[data-chapter]")]
     const links = [...stage.querySelectorAll<HTMLElement>("[data-link]")]
@@ -87,6 +88,54 @@ function Stage({ onFail }: { onFail: () => void }) {
     let px = 0
     let py = 0
     const t0 = performance.now()
+
+    /* ---------- drag physics for the devices: springs toward the drag target, back to rest on release ---------- */
+    // Each axis is a damped spring; the phone is lighter and bouncier than the laptop, so they move apart.
+    const springs = {
+      ly: { x: 0, v: 0, k: 38, c: 7 },
+      lx: { x: 0, v: 0, k: 38, c: 7 },
+      py: { x: 0, v: 0, k: 70, c: 6.5 },
+      px: { x: 0, v: 0, k: 70, c: 6.5 },
+    }
+    const aim = { yaw: 0, pitch: 0 }
+    let drag: { id: number; x: number; y: number; touch: boolean } | null = null
+    let lastT = t0
+    const stepSprings = (dt: number) => {
+      const goals: Record<keyof typeof springs, number> = { ly: aim.yaw, lx: aim.pitch, py: aim.yaw * 1.25, px: aim.pitch * 1.25 }
+      for (const key of Object.keys(springs) as (keyof typeof springs)[]) {
+        const sp = springs[key]
+        // Semi-implicit Euler, sub-stepped so a slow frame can't blow the spring up.
+        for (let i = 0, n = Math.ceil(dt / 0.008), h = dt / n; i < n; i++) {
+          sp.v += (-sp.k * (sp.x - goals[key]) - sp.c * sp.v) * h
+          sp.x += sp.v * h
+        }
+      }
+      scene?.setSpin(springs.ly.x, springs.lx.x, springs.py.x, springs.px.x)
+    }
+    const interactive = (t: EventTarget | null) => !!(t as Element | null)?.closest?.("a,button,[data-el='badge-hit']")
+    const onDown = (e: PointerEvent) => {
+      if (phase !== "hero" || interactive(e.target) || e.button > 0) return
+      drag = { id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType !== "mouse" }
+      stage.dataset.dragging = ""
+    }
+    const onDragMove = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return
+      const dx = (e.clientX - drag.x) / window.innerWidth
+      const dy = (e.clientY - drag.y) / window.innerHeight
+      aim.yaw = clamp(dx * 2.6, -1.1, 1.1)
+      // On touch, vertical movement belongs to page scrolling.
+      aim.pitch = drag.touch ? 0 : clamp(dy * 1.2, -0.45, 0.45)
+    }
+    const onUp = (e: PointerEvent) => {
+      if (!drag || e.pointerId !== drag.id) return
+      drag = null
+      aim.yaw = aim.pitch = 0
+      delete stage.dataset.dragging
+    }
+    stage.addEventListener("pointerdown", onDown)
+    window.addEventListener("pointermove", onDragMove, { passive: true })
+    window.addEventListener("pointerup", onUp)
+    window.addEventListener("pointercancel", onUp)
 
     const readScroll = () => {
       const r = track.getBoundingClientRect()
@@ -112,6 +161,15 @@ function Stage({ onFail }: { onFail: () => void }) {
       el.cap.style.transform = `translate(-50%,calc(-50% + ${rise * 34}vh))`
       el.rule.style.transform = `scaleX(${smooth(span(pp, TL.rule))})`
       el.progress.style.transform = `scaleX(${pp})`
+
+      // One continuous move: the camera pushes into the screen, the iris closes before the video is
+      // blown up past its resolution, and opens again on the headline. No cut, no zoomed pixels.
+      const close = inOutCubic(span(pp, TL.irisClose))
+      const open = inOutCubic(span(pp, TL.irisOpen))
+      const iris = open > 0 ? mix(0, 150, open) : mix(150, 0, close)
+      el.veil.style.setProperty("--iris", `${iris}%`)
+      el.veil.style.visibility = iris >= 150 ? "hidden" : "visible"
+      canvas.style.transform = open > 0 ? `scale(${mix(1.14, 1, open)})` : `scale(${1 + close * 0.14})`
       el.bottom.style.opacity = String(Math.min(span(pp, [0.2, 0.26]), 1 - span(pp, [0.78, 0.84])))
 
       const ph = phaseOf(pp)
@@ -158,7 +216,10 @@ function Stage({ onFail }: { onFail: () => void }) {
         stage.style.setProperty("--mx", `${(px * 0.5 + 0.5) * 100}%`)
         stage.style.setProperty("--my", `${(py * 0.5 + 0.5) * 100}%`)
       }
-      scene?.render(p, (performance.now() - t0) / 1000, px, py)
+      const now = performance.now()
+      stepSprings(Math.min(0.05, (now - lastT) / 1000))
+      lastT = now
+      scene?.render(p, (now - t0) / 1000, px, py)
     }
 
     const setRunning = (on: boolean) => {
@@ -225,6 +286,10 @@ function Stage({ onFail }: { onFail: () => void }) {
       ro.disconnect()
       document.removeEventListener("visibilitychange", onVisibility)
       window.removeEventListener("pointermove", onPointer)
+      stage.removeEventListener("pointerdown", onDown)
+      window.removeEventListener("pointermove", onDragMove)
+      window.removeEventListener("pointerup", onUp)
+      window.removeEventListener("pointercancel", onUp)
       scene?.dispose()
     }
   }, [])
@@ -287,10 +352,11 @@ function Stage({ onFail }: { onFail: () => void }) {
           ],
           { duration: 1500, delay: 700 },
         )
-        // Idle sway once it has settled on its strap.
+        // Settled on its strap: a real pendulum on desktop, a gentle keyframe sway elsewhere.
         drop.finished
           .then(() => {
             if (!started) return
+            if (badgePhysics()) return
             anims.push(
               b.animate([{ transform: "rotate(-1.1deg)" }, { transform: "rotate(1.1deg)" }], {
                 duration: 3200,
@@ -308,21 +374,85 @@ function Stage({ onFail }: { onFail: () => void }) {
     Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]).then(() => requestAnimationFrame(run))
     const failsafe = setTimeout(run, 4000)
 
-    // Hover swing layers on top of the sway.
+    /* ---------- badge pendulum (desktop): brush it to push it, grab it to swing it, let go and it keeps going ---------- */
     const hit = stage.querySelector<HTMLElement>('[data-el="badge-hit"]')
     const badge = stage.querySelector<HTMLElement>('[data-in="badge"]')
-    const swing = () => {
-      if (stage.dataset.phase !== "hero" || !badge) return
-      badge.animate(
-        [{ transform: "rotate(0)" }, { transform: "rotate(-6deg)" }, { transform: "rotate(4deg)" }, { transform: "rotate(-2deg)" }, { transform: "rotate(0)" }],
-        { duration: 1400, easing: "ease-out", composite: "add" },
-      )
+    let stopPhysics = () => {}
+    const badgePhysics = () => {
+      if (!hit || !badge || !matchMedia("(hover: hover) and (pointer: fine) and (min-width: 821px)").matches) return false
+      let angle = 0 // degrees, CSS sense (positive = clockwise)
+      let vel = 0
+      let grab: { id: number } | null = null
+      let target = 0
+      let lastX = 0
+      let lastMove = 0
+      let raf = 0
+      let prev = performance.now()
+      const pivot = () => {
+        const r = badge.getBoundingClientRect()
+        return { x: r.left + r.width / 2, y: r.top }
+      }
+      const tick = (now: number) => {
+        raf = requestAnimationFrame(tick)
+        const dt = Math.min(0.05, (now - prev) / 1000)
+        prev = now
+        if (stage.dataset.phase !== "hero") return
+        const n = Math.ceil(dt / 0.008)
+        const h = dt / n
+        for (let i = 0; i < n; i++) {
+          // Free: gravity pulls back to hanging, air damps it, a faint draught keeps it alive.
+          // Held: a stiff spring drags it to the hand.
+          const force = grab
+            ? -90 * (angle - target) - 14 * vel
+            : -16 * angle - 1.3 * vel + Math.sin(now / 1700) * 1.2
+          vel += force * h
+          angle = clamp(angle + vel * h, -70, 70)
+        }
+        badge.style.transform = `rotate(${angle.toFixed(3)}deg)`
+      }
+      const onMove = (e: PointerEvent) => {
+        const now = performance.now()
+        const dx = e.clientX - lastX
+        const dtm = Math.max(8, now - lastMove)
+        lastX = e.clientX
+        lastMove = now
+        if (grab) {
+          const pv = pivot()
+          target = clamp((-Math.atan2(e.clientX - pv.x, Math.max(20, e.clientY - pv.y)) * 180) / Math.PI, -70, 70)
+        } else if (e.target === hit) {
+          // Brushing past it: the faster the hand, the harder the push.
+          vel += clamp((-dx / dtm) * 60, -160, 160)
+        }
+      }
+      const onDown = (e: PointerEvent) => {
+        grab = { id: e.pointerId }
+        hit.setPointerCapture(e.pointerId)
+        hit.style.cursor = "grabbing"
+        onMove(e)
+      }
+      const onUp = (e: PointerEvent) => {
+        if (!grab || grab.id !== e.pointerId) return
+        grab = null
+        hit.style.cursor = ""
+      }
+      hit.addEventListener("pointerdown", onDown)
+      window.addEventListener("pointermove", onMove, { passive: true })
+      window.addEventListener("pointerup", onUp)
+      window.addEventListener("pointercancel", onUp)
+      raf = requestAnimationFrame(tick)
+      stopPhysics = () => {
+        cancelAnimationFrame(raf)
+        hit.removeEventListener("pointerdown", onDown)
+        window.removeEventListener("pointermove", onMove)
+        window.removeEventListener("pointerup", onUp)
+        window.removeEventListener("pointercancel", onUp)
+      }
+      return true
     }
-    hit?.addEventListener("pointerenter", swing)
 
     return () => {
       clearTimeout(failsafe)
-      hit?.removeEventListener("pointerenter", swing)
+      stopPhysics()
       anims.forEach((a) => a.cancel())
     }
   }, [])
@@ -371,6 +501,8 @@ function Stage({ onFail }: { onFail: () => void }) {
         <div data-el="rule" className={styles.rule} aria-hidden="true" />
 
         <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+        {/* Iris for the one-shot move into the screen (plano-sequência): closes on the device, opens on the headline. */}
+        <div data-el="veil" className={styles.veil} aria-hidden="true" />
 
         <div data-el="script" className={styles.script} aria-hidden="true">
           <p data-in="script" className={styles.pre}>

@@ -308,8 +308,8 @@ footer {
 
 /* ---------- cursor spotlight (data-spot, fed by components/motion/spotlight.tsx) ---------- */
 .spot {
+  /* The glow layer is inset: 0 with inherited radius, so nothing needs clipping (badges may hang outside). */
   isolation: isolate;
-  overflow: hidden;
 }
 
 .spot::before {
