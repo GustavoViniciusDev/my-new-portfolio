@@ -5,6 +5,7 @@ const viewports = [390, 768, 1440]
 const browser = await chromium.launch({ headless: true })
 const context = await browser.newContext()
 const errors = []
+const shotsDir = process.env.SHOTS_DIR ?? "/tmp"
 
 for (const width of viewports) {
   const page = await context.newPage()
@@ -65,7 +66,7 @@ for (const width of viewports) {
     if (await menuButton.getAttribute("aria-expanded") !== "false") errors.push(`${width}px Escape did not close mobile menu`)
   }
 
-  await page.screenshot({ path: `/tmp/portfolio-${width}.png`, fullPage: true, animations: "disabled" })
+  await page.screenshot({ path: `${shotsDir}/portfolio-${width}.png`, fullPage: true, animations: "disabled" })
   console.log(JSON.stringify(metrics))
   await page.close()
 }
@@ -81,6 +82,101 @@ const reduced = await reducedPage.evaluate(() => ({
   titleVisible: getComputedStyle(document.querySelector(".name-gustavo span")).transform === "none",
 }))
 if (!reduced.revealsVisible || !reduced.titleVisible) errors.push(`reduced-motion content issue: ${JSON.stringify(reduced)}`)
-console.log(JSON.stringify({ reducedMotion: reduced, errors }))
+console.log(JSON.stringify({ reducedMotion: reduced }))
+
+// ---------------------------------------------------------------------------
+// New design system: /styleguide (Phase 1+)
+// ---------------------------------------------------------------------------
+const styleguideURL = `${baseURL}/styleguide`
+
+const pageMetrics = (page) =>
+  page.evaluate(() => {
+    const stuckLines = [...document.querySelectorAll(".reveal-line")].filter((line) => {
+      const t = getComputedStyle(line).transform
+      return t !== "none" && Math.abs(new DOMMatrix(t).m42) > 1
+    }).length
+    return {
+      overflow: document.documentElement.scrollWidth > innerWidth,
+      unrevealed: document.querySelectorAll("[data-text-reveal]:not([data-revealed])").length,
+      stuckLines,
+      cursor: !!document.querySelector(".cursor-ring"),
+      lenis: document.documentElement.classList.contains("lenis"),
+      brokenImages: [...document.images].filter((img) => img.complete && img.naturalWidth === 0).length,
+    }
+  })
+
+for (const width of viewports) {
+  const touch = width < 700
+  const ctx = await browser.newContext({ viewport: { width, height: 900 }, hasTouch: touch, isMobile: touch })
+  const page = await ctx.newPage()
+  const tag = `${width}px /styleguide`
+  page.on("pageerror", (error) => errors.push(`${tag} pageerror: ${error.message}`))
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(`${tag} console: ${message.text()}`)
+  })
+  await page.goto(styleguideURL, { waitUntil: "networkidle", timeout: 20000 })
+  await page.waitForTimeout(1200)
+
+  // A real wheel must move the page (catches Lenis running without its raf loop).
+  if (!touch) {
+    await page.mouse.move(width / 2, 450)
+    for (let i = 0; i < 6; i++) {
+      await page.mouse.wheel(0, 400)
+      await page.waitForTimeout(150)
+    }
+    await page.waitForTimeout(600)
+    const scrolled = await page.evaluate(() => scrollY)
+    if (scrolled < 300) errors.push(`${tag} mouse wheel did not scroll the page (scrollY=${scrolled})`)
+  }
+
+  const height = await page.evaluate(() => document.documentElement.scrollHeight)
+  for (let y = 0; y < height; y += 600) {
+    await page.evaluate((scrollY) => window.scrollTo(0, scrollY), y)
+    await page.waitForTimeout(200)
+  }
+  await page.waitForTimeout(1400)
+  const metrics = await pageMetrics(page)
+  if (metrics.overflow) errors.push(`${tag} horizontal overflow`)
+  if (metrics.unrevealed) errors.push(`${tag} ${metrics.unrevealed} text reveals never ran`)
+  if (metrics.stuckLines) errors.push(`${tag} ${metrics.stuckLines} reveal lines still offset after scrolling past`)
+  if (metrics.brokenImages) errors.push(`${tag} ${metrics.brokenImages} broken images`)
+  if (touch && metrics.cursor) errors.push(`${tag} custom cursor rendered on a touch device`)
+  if (!touch && !metrics.cursor) errors.push(`${tag} custom cursor missing on desktop`)
+
+  // Keyboard focus stays visible with the custom cursor active.
+  if (!touch) {
+    await page.evaluate(() => window.scrollTo(0, 0))
+    let focusOk = false
+    for (let i = 0; i < 12 && !focusOk; i++) {
+      await page.keyboard.press("Tab")
+      focusOk = await page.evaluate(() => {
+        const el = document.activeElement
+        if (!el || el === document.body || !el.matches(":focus-visible")) return false
+        const style = getComputedStyle(el)
+        return style.outlineStyle !== "none" && parseFloat(style.outlineWidth) >= 1
+      })
+    }
+    if (!focusOk) errors.push(`${tag} no visible keyboard focus found in the first 12 tab stops`)
+  }
+
+  await page.evaluate(() => window.scrollTo(0, 0))
+  await page.waitForTimeout(400)
+  await page.screenshot({ path: `${shotsDir}/styleguide-${width}.png`, fullPage: true })
+  console.log(JSON.stringify({ page: "/styleguide", width, ...metrics }))
+  await ctx.close()
+}
+
+const reducedCtx = await browser.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })
+const reducedStyleguide = await reducedCtx.newPage()
+await reducedStyleguide.goto(styleguideURL, { waitUntil: "networkidle", timeout: 20000 })
+await reducedStyleguide.waitForTimeout(900)
+const reducedSg = await pageMetrics(reducedStyleguide)
+if (reducedSg.cursor) errors.push("reduced-motion /styleguide: custom cursor should be off")
+if (reducedSg.lenis) errors.push("reduced-motion /styleguide: smooth scroll should be off")
+if (reducedSg.stuckLines || reducedSg.unrevealed) errors.push(`reduced-motion /styleguide: hidden text ${JSON.stringify(reducedSg)}`)
+console.log(JSON.stringify({ page: "/styleguide", reducedMotion: reducedSg }))
+await reducedCtx.close()
+
+console.log(JSON.stringify({ errors }))
 await browser.close()
 if (errors.length) process.exitCode = 1

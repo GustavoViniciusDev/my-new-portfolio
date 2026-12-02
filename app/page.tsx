@@ -1,5 +1,7 @@
 "use client"
 
+// Legacy home (removed in Phase 2). Its unscoped CSS lives apart from the new design system.
+import "./legacy-home.css"
 import { useEffect, useState } from "react"
 import Image from "next/image"
 import { ArrowDownRight, ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react"
