@@ -114,5 +114,5 @@ Cara de template (hero centralizado + 3 cards com ícone + gradiente roxo); 3D q
 | 2026-12-02 | Fonte manuscrita Caveat Brush (Google Fonts, OFL) só no letreiro da hero |
 | 2026-12-02 | Luz do notebook: estúdio de softboxes gerado em código (`studioEnvironment` em `gallery-scene.ts`) no lugar do HDRI da Poly Haven, que deixava o tampo escuro (teto preto refletido); tone mapping Neutral |
 | 2026-12-02 | Frase da hero: "NINGUÉM ESQUECE / UM SITE ASSIM" (tom de desejo), manuscrito "feito sob medida". Textos falam com "você", sem métricas nem prazos inventados |
-| 2026-12-02 | Home volta a ter venda curta depois da galeria: Por quê → Serviços → Processo (4 passos) → Contato. Pacotes ficam fora até haver preços |
-| pendente | Preços dos pacotes (placeholder "a partir de R$ —") |
+| 2026-12-02 | Home volta a ter venda curta depois da galeria: Por quê → Serviços → Processo (4 passos) → Contato. Pacotes entram com os preços definidos (ver Planos) |
+| 2026-12-02 | Planos: Essential R$ 1.490 (2–3 dias úteis), Signature R$ 2.490 em destaque como oferta principal (4–6), Immersive a partir de R$ 3.990 (7–10). Seção 04 da home, antes do Contato |

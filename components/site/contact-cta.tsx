@@ -32,7 +32,7 @@ export function ContactCta() {
     <section id="contato" aria-labelledby="contato-title" className="scroll-mt-16 overflow-hidden py-[16vh]">
       <div className="px-gutter">
         <p className="label text-fg-muted">
-          <span className="text-accent">04</span> — {contact.label}
+          <span className="text-accent">05</span> — {contact.label}
         </p>
         <TextReveal as="h2" id="contato-title" className="mt-6 font-display text-hero font-semibold text-balance uppercase">
           {contact.title}
