@@ -157,3 +157,44 @@
   transform: skewX(-10deg);
   transform-origin: left bottom;
 }
+
+/* Fresta: plaster paper, terracotta, technical drawing grid and an isometric outline */
+.fresta {
+  background: #f2eee7;
+  color: #1d1b18;
+}
+
+.fresta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(rgb(29 27 24 / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(29 27 24 / 0.06) 1px, transparent 1px);
+  background-size: 6cqi 6cqi;
+}
+
+.fresta::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 8%;
+  bottom: 14%;
+  width: 34%;
+  aspect-ratio: 1.6;
+  border: 1px solid #b4532a;
+  background: linear-gradient(180deg, rgb(180 83 42 / 0.1), transparent);
+  transform: skewY(-18deg);
+}
+
+.fresta .title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 16cqi;
+  font-style: italic;
+  letter-spacing: -0.02em;
+  color: #1d1b18;
+}
+
+.fresta .sub {
+  color: #b4532a;
+}

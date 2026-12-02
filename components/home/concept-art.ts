@@ -166,7 +166,58 @@ function velocita(ctx: CanvasRenderingContext2D, w: number, h: number, f: Fonts)
   tag(ctx, f, 56, h - 76, "#f4f4f5", "rgba(244,244,245,.45)")
 }
 
-const painters: Record<ConceptStyle, typeof aurum> = { aurum, lumiere, brasa, velocita }
+function fresta(ctx: CanvasRenderingContext2D, w: number, h: number, f: Fonts) {
+  ctx.fillStyle = "#f2eee7"
+  ctx.fillRect(0, 0, w, h)
+  // Drawing grid.
+  ctx.strokeStyle = "rgba(29,27,24,.07)"
+  ctx.lineWidth = 1
+  for (let x = 0; x < w; x += 48) {
+    ctx.beginPath(); ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, h); ctx.stroke()
+  }
+  for (let y = 0; y < h; y += 48) {
+    ctx.beginPath(); ctx.moveTo(0, y + 0.5); ctx.lineTo(w, y + 0.5); ctx.stroke()
+  }
+  // Isometric model: base, ground volume, cantilevered upper volume.
+  const S = 15, ox = w * 0.7, oy = h * 0.5
+  const iso = (x: number, y: number, z: number): [number, number] => [ox + (x - y) * 0.866 * S, oy + (x + y) * 0.5 * S - z * S]
+  const face = (pts: [number, number, number][], fill: string) => {
+    ctx.beginPath()
+    pts.forEach((p, i) => (i ? ctx.lineTo(...iso(...p)) : ctx.moveTo(...iso(...p))))
+    ctx.closePath()
+    ctx.fillStyle = fill
+    ctx.fill()
+    ctx.strokeStyle = "rgba(29,27,24,.45)"
+    ctx.stroke()
+  }
+  const box = (x: number, y: number, z: number, a: number, b: number, c: number, t: string, l: string, r: string) => {
+    face([[x, y + b, z], [x + a, y + b, z], [x + a, y + b, z + c], [x, y + b, z + c]], l)
+    face([[x + a, y, z], [x + a, y + b, z], [x + a, y + b, z + c], [x + a, y, z + c]], r)
+    face([[x, y, z + c], [x + a, y, z + c], [x + a, y + b, z + c], [x, y + b, z + c]], t)
+  }
+  box(-14, -12, -1, 28, 26, 1, "#e7e1d7", "#cfc7ba", "#bdb4a6")
+  box(-8, -6, 0, 14, 11, 3.2, "#f8f5f0", "#e2dbd0", "#cec5b7")
+  face([[-5, 5, 0.4], [5, 5, 0.4], [5, 5, 3], [-5, 5, 3]], "rgba(180,83,42,.25)")
+  box(-4, -5, 3.2, 13, 9, 3.2, "#fcfaf6", "#e6e0d6", "#d3cabd")
+  face([[-3.4, 4, 4], [8.4, 4, 4], [8.4, 4, 5.4], [-3.4, 4, 5.4]], "rgba(180,83,42,.3)")
+  ctx.strokeStyle = "#8a6a48"
+  ctx.lineWidth = 3
+  for (let i = 0; i < 12; i++) {
+    const [x1, y1] = iso(9, -4.5 + i * 0.75, 3.4)
+    const [x2, y2] = iso(9, -4.5 + i * 0.75, 6.2)
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke()
+  }
+  nav(ctx, f, w, "#1d1b18", ["Projetos", "Processo", "Contato"], "Fresta")
+  ctx.fillStyle = "#1d1b18"
+  ctx.font = `italic 400 150px "Instrument Serif", Georgia, serif`
+  ctx.fillText("Fresta", 52, h * 0.66)
+  ctx.font = `500 22px ${f.mono}`
+  ctx.fillStyle = "#b4532a"
+  ctx.fillText("ARQUITETURA & INTERIORES", 58, h * 0.66 + 48)
+  tag(ctx, f, 56, h - 76, "#1d1b18", "rgba(29,27,24,.4)")
+}
+
+const painters: Record<ConceptStyle, typeof aurum> = { aurum, lumiere, brasa, velocita, fresta }
 
 export function drawConcept(style: ConceptStyle, fonts: Fonts) {
   const canvas = document.createElement("canvas")
