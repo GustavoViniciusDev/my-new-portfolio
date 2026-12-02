@@ -3,6 +3,7 @@ import { site } from "./site"
 /** Home copy (PT). EN arrives with i18n in Phase 8; keep every string here, not in components. */
 export const nav = [
   { href: "#projetos", label: "Projetos" },
+  { href: "#planos", label: "Planos" },
   { href: "#contato", label: "Contato" },
 ] as const
 
@@ -135,7 +136,7 @@ export const home = {
   wordmark: "GUSTAVO",
   script: "feito sob medida",
   hint: "role e veja de perto",
-  tags: { top: "início", work: "projetos", contact: "contato", talk: "quero um site assim" },
+  tags: { top: "início", work: "projetos", plans: "planos", contact: "contato", talk: "quero um site assim" },
   logo: "GUSTAVO VINICIUS",
   headline: ["NINGUÉM ESQUECE", "UM SITE ASSIM"],
   caption: "Cada site desta galeria foi desenhado e programado do zero, sob medida para a marca.",

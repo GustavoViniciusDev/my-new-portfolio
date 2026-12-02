@@ -387,6 +387,9 @@ function Stage({ onFail }: { onFail: () => void }) {
           <button type="button" data-in="tag" className={cn(styles.tag, styles.t2, styles.pre)} onClick={() => scrollToProgress(GRID_P)}>
             {home.tags.work}
           </button>
+          <a href="#planos" data-in="tag" className={cn(styles.tag, styles.t5, styles.pre)}>
+            {home.tags.plans}
+          </a>
           <a href="#contato" data-in="tag" className={cn(styles.tag, styles.t3, styles.pre)}>
             {home.tags.contact}
           </a>

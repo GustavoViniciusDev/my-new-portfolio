@@ -334,9 +334,11 @@
 /* ---------- viewport UI ---------- */
 
 .ui {
-  position: absolute;
-  inset: 0;
-  z-index: 5;
+  /* Fixed, not absolute: the tags stay on top for the whole page, not only while the stage is pinned. */
+  position: fixed;
+  inset: 0 0 auto;
+  height: calc(64 * var(--n));
+  z-index: 50;
   pointer-events: none;
 }
 
@@ -388,6 +390,10 @@
 
 .t2 {
   left: calc(122 * var(--n));
+}
+
+.t5 {
+  left: calc(240 * var(--n));
 }
 
 .t3 {
