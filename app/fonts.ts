@@ -1,5 +1,5 @@
 import localFont from "next/font/local"
-import { Inter_Tight, JetBrains_Mono } from "next/font/google"
+import { Caveat_Brush, Inter_Tight, JetBrains_Mono } from "next/font/google"
 
 // Display: Clash Display (Fontshare, ITF Free Font License — free for commercial use). Variable 200–700.
 export const display = localFont({
@@ -23,4 +23,12 @@ export const mono = JetBrains_Mono({
   display: "swap",
 })
 
-export const fontVariables = `${display.variable} ${sans.variable} ${mono.variable}`
+// Handwriting over the hero wordmark.
+export const script = Caveat_Brush({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-caveat",
+  display: "swap",
+})
+
+export const fontVariables = `${display.variable} ${sans.variable} ${mono.variable} ${script.variable}`

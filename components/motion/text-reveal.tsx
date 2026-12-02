@@ -7,6 +7,7 @@ type TextRevealProps = {
   as?: "h1" | "h2" | "h3" | "p" | "div" | "span"
   children: ReactNode
   className?: string
+  id?: string
   style?: CSSProperties
   /** Seconds before the first line starts. */
   delay?: number
@@ -21,7 +22,7 @@ type TextRevealProps = {
  * Reduced motion gets a short opacity fade instead. Text is hidden by CSS until split (no flash),
  * and stays visible when JS is unavailable.
  */
-export function TextReveal({ as = "div", children, className, style, delay = 0, stagger = 0.08, trigger = "scroll" }: TextRevealProps) {
+export function TextReveal({ as = "div", children, className, id, style, delay = 0, stagger = 0.08, trigger = "scroll" }: TextRevealProps) {
   const ref = useRef<HTMLElement>(null)
   const Tag = as as ElementType
 
@@ -63,7 +64,7 @@ export function TextReveal({ as = "div", children, className, style, delay = 0, 
   )
 
   return (
-    <Tag ref={ref} data-text-reveal="" className={className} style={style}>
+    <Tag ref={ref} id={id} data-text-reveal="" className={className} style={style}>
       {children}
     </Tag>
   )

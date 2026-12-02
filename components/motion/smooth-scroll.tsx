@@ -32,7 +32,7 @@ export function SmoothScroll({ children }: { children: ReactNode }) {
   if (reduced) return <>{children}</>
 
   return (
-    <ReactLenis root options={{ lerp: 0.1, autoRaf: false }}>
+    <ReactLenis root options={{ lerp: 0.1, autoRaf: false, anchors: true }}>
       <LenisGsapBridge />
       {children}
     </ReactLenis>

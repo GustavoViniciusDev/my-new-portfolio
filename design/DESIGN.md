@@ -109,5 +109,9 @@ Cara de template (hero centralizado + 3 cards com ícone + gradiente roxo); 3D q
 | 2026-12-02 | Texto Inter Tight + JetBrains Mono (diferencia da Karyven) |
 | 2026-12-02 | Fonte display: Clash Display |
 | 2026-12-02 | Relógio local: Curitiba, PR (fuso America/Sao_Paulo) |
+| 2026-12-02 | Home refeita como um palco único com scroll (`components/home/`): mesa com notebook 3D → mergulho na tela → fita 3D de vídeos → galeria 3×2. Linha do tempo em `components/home/timeline.ts` |
+| 2026-12-02 | Exceção ao "sem bounce": as tags de papel caem com overshoot e o crachá/ticket balançam como objetos pendurados (física de pêndulo, só nesses três elementos) |
+| 2026-12-02 | Fonte manuscrita Caveat Brush (Google Fonts, OFL) só no letreiro da hero |
+| 2026-12-02 | Luz do notebook: estúdio de softboxes gerado em código (`studioEnvironment` em `gallery-scene.ts`) no lugar do HDRI da Poly Haven, que deixava o tampo escuro (teto preto refletido); tone mapping Neutral |
 | pendente | Frase da hero (provisória: "SITES QUE / PARAM O SCROLL.") |
 | pendente | Preços dos pacotes (placeholder "a partir de R$ —") |

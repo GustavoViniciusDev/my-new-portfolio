@@ -50,6 +50,7 @@
   --font-display: var(--font-clash), var(--font-inter-tight), system-ui, sans-serif;
   --font-sans: var(--font-inter-tight), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-script: var(--font-caveat), cursive;
 }
 
 @layer base {
@@ -196,4 +197,39 @@ html.has-cursor * {
   html.js [data-text-reveal]:not([data-revealed]) {
     visibility: visible;
   }
+}
+
+/* Contact marquee: seamless loop over two identical halves. */
+.marquee-track {
+  animation: marquee 32s linear infinite;
+}
+
+.marquee-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px var(--color-fg-muted);
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* Coarse pointers keep native pull-to-refresh; fine pointers drop the rubber band. */
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+a,
+button {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }

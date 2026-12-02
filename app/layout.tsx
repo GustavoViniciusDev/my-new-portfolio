@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { fontVariables } from "./fonts";
 import { Cursor } from "@/components/motion/cursor";
@@ -6,14 +6,22 @@ import { Grain } from "@/components/motion/grain";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 
 export const metadata: Metadata = {
-  title: "Gustavo Vinicius — Senior Software Engineer",
-  description: "Engenheiro de software sênior especializado em backend, arquitetura e evolução de sistemas em produção.",
+  title: {
+    default: "Gustavo Vinicius — Sites com design, 3D e motion",
+    template: "%s · Gustavo Vinicius",
+  },
+  description: "Design, 3D e motion para marcas que querem parecer do tamanho que são.",
   openGraph: {
-    title: "Gustavo Vinicius — Senior Software Engineer",
-    description: "Backend engineering, arquitetura e produtos digitais em produção.",
+    title: "Gustavo Vinicius — Sites com design, 3D e motion",
+    description: "Design, 3D e motion para marcas que querem parecer do tamanho que são.",
     locale: "pt_BR",
     type: "website",
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#08080A",
+  colorScheme: "dark",
 };
 
 // Marks JS as available before first paint so animated text can start hidden without a flash.
