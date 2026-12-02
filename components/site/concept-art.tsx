@@ -1,0 +1,36 @@
+import type { ConceptStyle, Project } from "@/lib/projects"
+import { cn } from "@/lib/utils"
+import styles from "./concept-art.module.css"
+
+const copy: Record<ConceptStyle, { title: string; sub: string; menu: string[] }> = {
+  aurum: { title: "AURUM", sub: "Residences", menu: ["Plantas", "Lazer", "Contato"] },
+  lumiere: { title: "Lumière", sub: "Clínica de estética", menu: ["Tratamentos", "Clínica", "Agendar"] },
+  brasa: { title: "BRASA", sub: "Cozinha de fogo", menu: ["Menu", "Reservas"] },
+  velocita: { title: "VELOCITÀ", sub: "Motors", menu: ["Modelos", "Test drive"] },
+}
+
+/** Typographic poster of a concept site in its own visual language (placeholder until Phase 7 captures). */
+export function ConceptArt({ project, className }: { project: Project; className?: string }) {
+  if (!project.concept) return null
+  const style = project.concept.style
+  const text = copy[style]
+
+  return (
+    <div role="img" aria-label={`Prévia do conceito ${project.name}`} className={cn(styles.art, styles[style], className)}>
+      <div className={cn(styles.bar, "font-mono")} aria-hidden="true">
+        <span translate="no">{project.name}</span>
+        <span className={styles.menu}>
+          {text.menu.map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+        </span>
+      </div>
+      <div aria-hidden="true">
+        <p className={styles.title} translate="no">
+          {text.title}
+        </p>
+        <p className={cn(styles.sub, "font-mono")}>{text.sub}</p>
+      </div>
+    </div>
+  )
+}

@@ -1,0 +1,159 @@
+/*
+ * Typographic placeholders for the concepts, each in its own visual language (brief §9).
+ * Replaced by real captures once /conceitos/* exist (Phase 7).
+ */
+
+.art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  padding: 5% 6%;
+  overflow: hidden;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: max(9px, 1.6cqi);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.menu {
+  display: flex;
+  gap: 4cqi;
+  opacity: 0.6;
+}
+
+/* Narrow cards: the "Conceito" badge takes the top-right corner. */
+@container (max-width: 480px) {
+  .menu {
+    display: none;
+  }
+}
+
+.title {
+  font-family: var(--font-clash), sans-serif;
+  line-height: 0.85;
+}
+
+.sub {
+  margin-top: 2cqi;
+  font-size: max(9px, 1.7cqi);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+
+/* Aurum Residences: black + gold, monumental */
+.aurum {
+  background: #0b0a08;
+  color: #c8a464;
+}
+
+.aurum::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 9%;
+  bottom: 0;
+  width: 26%;
+  height: 78%;
+  border: 1px solid rgb(200 164 100 / 0.5);
+  border-bottom: 0;
+  background: repeating-linear-gradient(0deg, transparent 0 7%, rgb(200 164 100 / 0.18) 7% calc(7% + 1px)),
+    linear-gradient(180deg, rgb(200 164 100 / 0.12), transparent);
+}
+
+.aurum::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 12.5%, rgb(200 164 100 / 0.06) 12.5% calc(12.5% + 1px));
+}
+
+.aurum .title {
+  font-size: 15cqi;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+}
+
+/* Clínica Lumière: light, calm, editorial */
+.lumiere {
+  background: #f2ece4;
+  color: #2b2622;
+}
+
+.lumiere::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 4%;
+  top: 14%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 58% 42% 47% 53% / 46% 55% 45% 54%;
+  background: radial-gradient(circle at 35% 35%, #f6d9cd, #e3b9a9 60%, #d7a897);
+  filter: blur(2px);
+  opacity: 0.9;
+}
+
+.lumiere .title {
+  font-size: 13cqi;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+/* Brasa: warm editorial, fire */
+.brasa {
+  background: #140c08;
+  color: #f4e7d7;
+}
+
+.brasa::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 30% -10% -40%;
+  background: radial-gradient(ellipse at 50% 70%, #ff7a2f 0%, #c43a12 28%, #5a1607 52%, transparent 72%);
+  filter: blur(8px);
+}
+
+.brasa .title {
+  font-size: 22cqi;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+/* Velocità Motors: pure black + one stripe */
+.velocita {
+  background: #000;
+  color: #f5f5f5;
+}
+
+.velocita::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: -10%;
+  right: -10%;
+  top: 58%;
+  height: 9%;
+  background: #e8132b;
+  transform: rotate(-8deg);
+}
+
+.velocita .title {
+  font-size: 15cqi;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  transform: skewX(-10deg);
+  transform-origin: left bottom;
+}
