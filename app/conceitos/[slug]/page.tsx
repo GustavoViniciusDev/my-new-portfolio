@@ -8,7 +8,7 @@ type Params = { params: Promise<{ slug: string }> }
 export const dynamicParams = false
 
 export function generateStaticParams() {
-  return concepts.map(({ slug }) => ({ slug }))
+  return concepts.filter((c) => !c.ownPage).map(({ slug }) => ({ slug }))
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {

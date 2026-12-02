@@ -310,3 +310,19 @@ footer {
     opacity: 1;
   }
 }
+
+/* Fresta concept (/conceitos/fresta): light plaster page, its own selection colour. */
+html:has([data-site="fresta"]) {
+  color-scheme: light;
+  background: #f2eee7;
+  color: #1d1b18;
+}
+
+html:has([data-site="fresta"]) ::selection {
+  background: #b4532a;
+  color: #f2eee7;
+}
+
+html:has([data-site="fresta"]) :focus-visible {
+  outline-color: #b4532a;
+}

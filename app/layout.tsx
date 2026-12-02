@@ -6,6 +6,7 @@ import { Grain } from "@/components/motion/grain";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { Spotlight } from "@/components/motion/spotlight";
 import { AmbientBackdrop } from "@/components/site/ambient-backdrop";
+import { SiteChrome } from "@/components/site/site-chrome";
 
 export const metadata: Metadata = {
   title: {
@@ -40,11 +41,15 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
       <body>
-        <AmbientBackdrop />
-        <Spotlight />
+        <SiteChrome>
+          <AmbientBackdrop />
+          <Spotlight />
+        </SiteChrome>
         <SmoothScroll>{children}</SmoothScroll>
-        <Grain />
-        <Cursor />
+        <SiteChrome>
+          <Grain />
+          <Cursor />
+        </SiteChrome>
       </body>
     </html>
   );

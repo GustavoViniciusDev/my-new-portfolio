@@ -1,4 +1,4 @@
-export type ConceptStyle = "aurum" | "lumiere" | "brasa" | "velocita"
+export type ConceptStyle = "aurum" | "lumiere" | "brasa" | "velocita" | "fresta"
 
 export type Project = {
   slug: string
@@ -12,6 +12,8 @@ export type Project = {
   media?: { video: string; poster: string; still: string; mobileVideo: string; mobilePoster: string }
   /** Concepts render a typographic placeholder in their own visual language until their pages exist. */
   concept?: { style: ConceptStyle; language: string; effect: string }
+  /** The concept has its own site under app/conceitos/<slug>/ instead of the generic project page. */
+  ownPage?: boolean
 }
 
 export const cases: Project[] = [
@@ -52,6 +54,17 @@ export const cases: Project[] = [
 ]
 
 export const concepts: Project[] = [
+  {
+    slug: "fresta",
+    name: "Fresta",
+    kind: "concept",
+    niche: { id: "arquitetura", label: "Arquitetura" },
+    tags: ["Arquitetura e interiores", "Maquete 3D", "Scroll"],
+    summary:
+      "Escritório de arquitetura e interiores: a maquete da casa se corta, se explode e anoitece conforme a leitura, com cotas e carimbo de prancha.",
+    concept: { style: "fresta", language: "Gesso, terracota, prancha técnica", effect: "Maquete 3D com corte e vista explodida" },
+    ownPage: true,
+  },
   {
     slug: "aurum-residences",
     name: "Aurum Residences",

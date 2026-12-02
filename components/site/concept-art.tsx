@@ -7,6 +7,7 @@ const copy: Record<ConceptStyle, { title: string; sub: string; menu: string[] }>
   lumiere: { title: "Lumière", sub: "Clínica de estética", menu: ["Tratamentos", "Clínica", "Agendar"] },
   brasa: { title: "BRASA", sub: "Cozinha de fogo", menu: ["Menu", "Reservas"] },
   velocita: { title: "VELOCITÀ", sub: "Motors", menu: ["Modelos", "Test drive"] },
+  fresta: { title: "Fresta", sub: "Arquitetura & Interiores", menu: ["Projetos", "Processo", "Contato"] },
 }
 
 /** Typographic poster of a concept site in its own visual language (placeholder until Phase 7 captures). */
