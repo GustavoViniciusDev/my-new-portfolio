@@ -25,6 +25,22 @@ export const smooth = (a: number, b: number, v: number) => {
   return t * t * (3 - 2 * t)
 }
 
+/** Chapter weights, all derived from rig.story / rig.outro so scroll in either direction lands on the same frame. */
+export function weights() {
+  const s = rig.story
+  const o = rig.outro
+  const bump = (k: number, inA = 0.8, outA = 0.35, outB = 0.95) => smooth(k - inA, k, s) * (1 - smooth(k + outA, k + outB, s))
+  return {
+    hero: 1 - smooth(0, 0.8, s),
+    cutA: bump(2),
+    cutB: bump(4, 0.6, 0.4, 1),
+    explode: smooth(2.3, 3, s) * (1 - smooth(3.35, 3.95, s)),
+    night: smooth(4.3, 5, s) * (1 - smooth(0, 0.6, o)),
+    plan: smooth(0.2, 0.8, o),
+    annot: 1 - smooth(1.2, 1.7, s),
+  }
+}
+
 type Key = {
   pos: [number, number, number]
   target: [number, number, number]
