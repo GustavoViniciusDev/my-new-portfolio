@@ -113,5 +113,6 @@ Cara de template (hero centralizado + 3 cards com ícone + gradiente roxo); 3D q
 | 2026-12-02 | Exceção ao "sem bounce": as tags de papel caem com overshoot e o crachá/ticket balançam como objetos pendurados (física de pêndulo, só nesses três elementos) |
 | 2026-12-02 | Fonte manuscrita Caveat Brush (Google Fonts, OFL) só no letreiro da hero |
 | 2026-12-02 | Luz do notebook: estúdio de softboxes gerado em código (`studioEnvironment` em `gallery-scene.ts`) no lugar do HDRI da Poly Haven, que deixava o tampo escuro (teto preto refletido); tone mapping Neutral |
-| pendente | Frase da hero (provisória: "SITES QUE / PARAM O SCROLL.") |
+| 2026-12-02 | Frase da hero: "NINGUÉM ESQUECE / UM SITE ASSIM" (tom de desejo), manuscrito "feito sob medida". Textos falam com "você", sem métricas nem prazos inventados |
+| 2026-12-02 | Home volta a ter venda curta depois da galeria: Por quê → Serviços → Processo (4 passos) → Contato. Pacotes ficam fora até haver preços |
 | pendente | Preços dos pacotes (placeholder "a partir de R$ —") |

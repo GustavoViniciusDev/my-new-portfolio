@@ -7,13 +7,13 @@ import { SmoothScroll } from "@/components/motion/smooth-scroll";
 
 export const metadata: Metadata = {
   title: {
-    default: "Gustavo Vinicius — Sites com design, 3D e motion",
+    default: "Gustavo Vinicius — Sites sob medida com 3D e movimento",
     template: "%s · Gustavo Vinicius",
   },
-  description: "Design, 3D e motion para marcas que querem parecer do tamanho que são.",
+  description: "Sites com direção de arte, 3D e movimento, desenhados e programados do zero para marcas que querem ser lembradas.",
   openGraph: {
-    title: "Gustavo Vinicius — Sites com design, 3D e motion",
-    description: "Design, 3D e motion para marcas que querem parecer do tamanho que são.",
+    title: "Gustavo Vinicius — Sites sob medida com 3D e movimento",
+    description: "Sites com direção de arte, 3D e movimento, desenhados e programados do zero para marcas que querem ser lembradas.",
     locale: "pt_BR",
     type: "website",
   },

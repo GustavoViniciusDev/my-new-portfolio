@@ -16,9 +16,9 @@ export const hero = {
 }
 
 export const manifesto = {
-  label: "Manifesto",
-  text: "Um site bonito não é vaidade. É o primeiro contato com a sua marca, e ele decide em poucos segundos se o cliente fica ou vai embora. Por isso cada projeto começa pela luz, pela profundidade e pelo ritmo do scroll, até o site ter a presença que a sua empresa já tem fora da tela.",
-  signature: "Design de alto nível, com engenharia sênior por trás.",
+  label: "Por quê",
+  text: "O seu site é a primeira reunião com o cliente, e ela dura poucos segundos. Nesse tempo ele decide se a sua empresa é grande, cuidadosa e confiável, ou se vai procurar outra. Um site comum passa batido. Um site como estes vira assunto.",
+  signature: "Direção de arte e engenharia na mesma pessoa, do primeiro rascunho ao site no ar.",
 }
 
 export const projectsSection = {
@@ -39,26 +39,26 @@ export const archive = {
 
 export const services = {
   label: "Serviços",
-  title: "Do conceito ao site no ar",
+  title: "Escolha o seu ponto de partida",
   items: [
     {
-      title: "Site cinematográfico",
-      text: "Site institucional com direção de arte, 3D e motion, para a marca ser lembrada depois do primeiro acesso.",
+      title: "Site institucional sob medida",
+      text: "Direção de arte, 3D e movimento para a sua marca parecer do tamanho que ela é.",
       deliverables: ["Direção de arte", "Design", "3D", "Motion", "Desenvolvimento"],
     },
     {
       title: "Landing de lançamento",
-      text: "Uma página para um produto, evento ou campanha, desenhada para converter no dia em que vai ao ar.",
+      text: "Uma página para um produto, evento ou campanha, pensada para converter desde o dia em que vai ao ar.",
       deliverables: ["Narrativa de scroll", "Design", "Motion", "Métricas"],
     },
     {
       title: "Redesign premium",
-      text: "O seu site atual refeito com outra presença: a mesma marca, em outro patamar.",
+      text: "O seu site atual refeito do zero: a mesma marca, com outra presença.",
       deliverables: ["Auditoria", "Direção de arte", "Design", "Desenvolvimento"],
     },
     {
-      title: "Site + sistema",
-      text: "Quando o site precisa de painel, login, integrações ou automações. Engenharia sênior, feita para durar.",
+      title: "Site com sistema",
+      text: "Quando o site precisa de login, painel, integrações ou automações. Construído para durar.",
       deliverables: ["Arquitetura", "Integrações", "Painel", "Automação e IA"],
     },
   ],
@@ -91,23 +91,22 @@ export const packages = {
 
 export const process = {
   label: "Processo",
-  title: "Como um projeto acontece",
+  title: "Do primeiro papo ao site no ar",
   steps: [
-    { title: "Descoberta", text: "Conversa sobre o negócio, o público e o que o site precisa fazer." },
-    { title: "Direção de arte", text: "Referências, paleta, tipografia e conceito aprovados antes de desenhar." },
-    { title: "Design", text: "Todas as telas, no desktop e no celular, com o conteúdo real." },
-    { title: "3D & motion", text: "Objeto 3D, transições e animações a serviço do conteúdo." },
-    { title: "Lançamento", text: "Site no ar, rápido, com SEO e métricas configurados." },
+    { title: "Conversa", text: "Entendo o seu negócio, o seu cliente e o que o site precisa fazer por você." },
+    { title: "Direção de arte", text: "Referências, cores, tipografia e conceito aprovados antes de qualquer tela." },
+    { title: "Design, 3D e motion", text: "Todas as telas, no computador e no celular, já com o seu conteúdo real." },
+    { title: "No ar", text: "Site rápido, pronto para o Google e para receber os seus clientes." },
   ],
 }
 
 export const contact = {
   label: "Contato",
-  title: "Vamos criar o seu?",
-  text: "Me conte sobre o projeto pelo WhatsApp ou por e-mail.",
-  whatsappCta: "Chamar no WhatsApp",
-  whatsappMessage: "Olá, Gustavo! Quero conversar sobre um site.",
-  marquee: ["Sites", "3D", "Motion", "Lançamentos"],
+  title: "O próximo é o seu",
+  text: "Me conte sobre a sua marca e o que você espera do site. Quem responde sou eu.",
+  whatsappCta: "Quero um site assim",
+  whatsappMessage: "Olá, Gustavo! Vi o seu portfólio e quero um site assim.",
+  marquee: ["Sob medida", "3D", "Movimento", "Direção de arte"],
 }
 
 export const footer = {
@@ -120,13 +119,13 @@ export const whatsappLink = (message: string) => `${site.whatsapp.url}?text=${en
 /** Home: one scroll-driven stage (desk → dive → ribbon → gallery). */
 export const home = {
   wordmark: "GUSTAVO",
-  script: "sites que se movem",
-  hint: "role para entrar no trabalho",
-  tags: { top: "início", work: "projetos", contact: "contato", talk: "vamos conversar" },
+  script: "feito sob medida",
+  hint: "role e veja de perto",
+  tags: { top: "início", work: "projetos", contact: "contato", talk: "quero um site assim" },
   logo: "GUSTAVO VINICIUS",
-  headline: ["SITES QUE", "PARAM O SCROLL"],
-  caption: "Uma galeria dos sites que eu desenho e desenvolvo.",
-  bottomText: "Design, 3D e motion para marcas que querem parecer do tamanho que são.",
+  headline: ["NINGUÉM ESQUECE", "UM SITE ASSIM"],
+  caption: "Cada site desta galeria foi desenhado e programado do zero, sob medida para a marca.",
+  bottomText: "Direção de arte, 3D e movimento para marcas que querem ser lembradas.",
   chapters: ["Mesa", "Mergulho", "Fita", "Galeria"],
   galleryLabel: "Galeria",
   badge: {

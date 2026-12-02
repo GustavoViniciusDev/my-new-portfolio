@@ -5,9 +5,9 @@ import { process } from "@/lib/content"
 export function Process() {
   return (
     <section id="processo" aria-labelledby="processo-title" className="scroll-mt-16 px-gutter py-[14vh]">
-      <SectionHeading index="06" label={process.label} title={process.title} id="processo-title" />
+      <SectionHeading index="03" label={process.label} title={process.title} id="processo-title" />
 
-      <ol className="mt-[8vh] grid gap-10 md:grid-cols-5 md:gap-6">
+      <ol className="mt-[8vh] grid gap-10 md:grid-cols-4 md:gap-6">
         {process.steps.map((step, index) => (
           <li key={step.title} data-step className="relative border-l border-line pl-6 md:border-t md:border-l-0 md:pt-8 md:pl-0">
             <span
