@@ -8,6 +8,7 @@ import { cn } from "@/lib/utils"
 import { chapters, materials, studio, type MaterialId } from "./content"
 import { frestaMono, frestaSerif } from "./fonts"
 import { rig, smooth } from "./rig"
+import { AnnotationLayer } from "./annotations"
 import { Outro, Process, Projects } from "./sections"
 import styles from "./fresta.module.css"
 
@@ -152,6 +153,7 @@ export function FrestaSite() {
     >
       <FrestaScene active={active} material={material} wide={wide} />
       <div className={styles.grid} aria-hidden="true" />
+      <AnnotationLayer material={material} />
 
       <header className={styles.header}>
         <a href="#topo" className={styles.wordmark} translate="no">

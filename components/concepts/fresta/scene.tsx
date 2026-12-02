@@ -1,14 +1,15 @@
 "use client"
 
 import { Canvas, useFrame, useThree } from "@react-three/fiber"
-import { Html, Line } from "@react-three/drei"
+import { Line } from "@react-three/drei"
 import { easing } from "maath"
-import { useEffect, useRef, type ReactNode } from "react"
+import { useEffect, useRef } from "react"
 import * as THREE from "three"
-import { materials as materialList, type MaterialId } from "./content"
+import { AnnotationProjector } from "./annotations"
+import type { MaterialId } from "./content"
 import { House, parts, Site } from "./house"
 import { clipPlanes, getMaterials } from "./materials"
-import { clamp01, keys, planKey, rig, smooth } from "./rig"
+import { clamp01, keys, planKey, rig, smooth, weights } from "./rig"
 import styles from "./fresta.module.css"
 
 const DAY = new THREE.Color("#f2eee7")
@@ -16,60 +17,9 @@ const NIGHT = new THREE.Color("#171a21")
 const SKY_DAY = new THREE.Color("#fffaf2")
 const SKY_NIGHT = new THREE.Color("#3a4560")
 
-/** Chapter weights, all derived from rig.story / rig.outro so scroll in either direction lands on the same frame. */
-function weights() {
-  const s = rig.story
-  const o = rig.outro
-  const bump = (k: number, inA = 0.8, outA = 0.35, outB = 0.95) => smooth(k - inA, k, s) * (1 - smooth(k + outA, k + outB, s))
-  return {
-    hero: 1 - smooth(0, 0.8, s),
-    cutA: bump(2),
-    cutB: bump(4, 0.6, 0.4, 1),
-    explode: smooth(2.3, 3, s) * (1 - smooth(3.35, 3.95, s)),
-    night: smooth(4.3, 5, s) * (1 - smooth(0, 0.6, o)),
-    plan: smooth(0.2, 0.8, o),
-    annot: 1 - smooth(1.2, 1.7, s),
-  }
-}
-
-/**
- * Opacity of an annotation follows a weight read each frame. The frame loop lives here, in the Canvas tree:
- * drei's <Html> renders its children in a separate React root, where R3F hooks are not available.
- */
-function useFade(weight: () => number) {
-  const ref = useRef<HTMLDivElement>(null)
-  useFrame(() => {
-    const el = ref.current
-    if (!el) return
-    const w = weight()
-    el.style.opacity = w.toFixed(3)
-    el.style.visibility = w < 0.01 ? "hidden" : "visible"
-  })
-  return ref
-}
-
-function Callout({ at, n, label, weight, side = "right" }: { at: [number, number, number]; n: string; label: ReactNode; weight: () => number; side?: "left" | "right" }) {
-  const fade = useFade(weight)
-  return (
-    <Html position={at} zIndexRange={[20, 10]} style={{ pointerEvents: "none" }}>
-      <div ref={fade} style={{ opacity: 0, visibility: "hidden" }}>
-        <div className={styles.callout} data-side={side}>
-          <span className={styles.calloutDot} />
-          <span className={styles.calloutLine} />
-          <span className={styles.calloutText}>
-            {n && <b>{n}</b>} {label}
-          </span>
-        </div>
-      </div>
-    </Html>
-  )
-}
-
 /** Dimension line with end ticks and a measure, drawn in 3D so it stays glued to the model. */
-function Dimension({ a, b, tick, label, weight }: { a: [number, number, number]; b: [number, number, number]; tick: [number, number, number]; label: string; weight: () => number }) {
+function Dimension({ a, b, tick, weight }: { a: [number, number, number]; b: [number, number, number]; tick: [number, number, number]; weight: () => number }) {
   const group = useRef<THREE.Group>(null)
-  const fade = useFade(weight)
-  const mid: [number, number, number] = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2]
   const t = (p: [number, number, number], k: number): [number, number, number] => [p[0] + tick[0] * k, p[1] + tick[1] * k, p[2] + tick[2] * k]
   useFrame(() => {
     const w = weight()
@@ -84,11 +34,6 @@ function Dimension({ a, b, tick, label, weight }: { a: [number, number, number];
       <Line points={[a, b]} color="#1d1b18" lineWidth={1} transparent />
       <Line points={[t(a, -1), t(a, 1)]} color="#1d1b18" lineWidth={1} transparent />
       <Line points={[t(b, -1), t(b, 1)]} color="#1d1b18" lineWidth={1} transparent />
-      <Html position={mid} center zIndexRange={[20, 10]} style={{ pointerEvents: "none" }}>
-        <div ref={fade} style={{ opacity: 0, visibility: "hidden" }}>
-          <span className={styles.measure}>{label}</span>
-        </div>
-      </Html>
     </group>
   )
 }
@@ -210,11 +155,6 @@ function Rig({ material }: { material: MaterialId }) {
   })
 
   const atHero = () => weights().annot * (1 - weights().plan) * clamp01(rig.intro * 2 - 1)
-  const atCut = () => weights().cutA
-  const atExplode = () => weights().explode
-  const atMaterial = () => weights().cutB * smooth(3.7, 4, rig.story)
-  const atPlan = () => smooth(0.6, 1, rig.outro)
-  const finish = materialList.find((x) => x.id === material)!
 
   return (
     <>
@@ -245,45 +185,10 @@ function Rig({ material }: { material: MaterialId }) {
       <House m={m} />
 
       {/* 01 · facade annotations and dimensions */}
-      <Dimension a={[-8, 0.02, 6.2]} b={[6, 0.02, 6.2]} tick={[0, 0, 0.3]} label="14,00" weight={atHero} />
-      <Dimension a={[10.2, 0, 4.4]} b={[10.2, 6.55, 4.4]} tick={[0.3, 0, 0]} label="6,55" weight={atHero} />
-      <Callout at={[-0.25, 2.4, 5]} n="01" label="Pano de vidro · 10,50 m" weight={atHero} side="left" />
-      <Callout at={[9.4, 5.6, 2]} n="02" label="Brise em carvalho" weight={atHero} />
-      <Callout at={[7.5, 4.2, 4]} n="03" label="Balanço de 3,00 m" weight={() => atHero() * smooth(0.4, 1, rig.story)} />
-
-      {/* 03 · section marks */}
-      <Callout at={[-8.6, 0.4, 0.6]} n="A" label="Corte" weight={atCut} side="left" />
-      <Callout at={[1.6, 1.2, -0.4]} n="04" label="Sala · pé-direito 3,00" weight={atCut} />
-      <Callout at={[-3.6, 1.4, -3.4]} n="05" label="Cozinha integrada" weight={atCut} side="left" />
-      <Callout at={[5.6, 4.4, -2.9]} n="06" label="Suíte com vista leste" weight={atCut} />
-
-      {/* 04 · exploded layers */}
-      <group>
-        <ExplodeLabel at={[-8.4, 0.6, 4]} n="01" label="Térreo · Arquitetura" weight={atExplode} />
-        <ExplodeLabel at={[-4.3, 3.7, 3.6]} n="02" label="Superior · Interiores" weight={atExplode} rise={3.8} />
-        <ExplodeLabel at={[-4.3, 6.6, 3.6]} n="03" label="Cobertura · Obra" weight={atExplode} rise={7.6} />
-      </group>
-
-      {/* 05 · material */}
-      <Callout at={[-3.6, 1.2, -2.9]} n="07" label={<>Bancada · {finish.name}</>} weight={atMaterial} />
-
-      {/* 09 · plan */}
-      <Callout at={[1.6, 1.3, 0.4]} n="" label="Estar" weight={atPlan} />
-      <Callout at={[-3.6, 1.3, -3.2]} n="" label="Cozinha" weight={atPlan} />
-      <Callout at={[9.8, 0.3, 7.8]} n="" label="Piscina" weight={atPlan} />
+      <Dimension a={[-8, 0.02, 6.2]} b={[6, 0.02, 6.2]} tick={[0, 0, 0.3]} weight={atHero} />
+      <Dimension a={[10.2, 0, 4.4]} b={[10.2, 6.55, 4.4]} tick={[0.3, 0, 0]} weight={atHero} />
+      <AnnotationProjector />
     </>
-  )
-}
-
-function ExplodeLabel({ at, n, label, weight, rise = 0 }: { at: [number, number, number]; n: string; label: string; weight: () => number; rise?: number }) {
-  const group = useRef<THREE.Group>(null)
-  useFrame(() => {
-    if (group.current) group.current.position.y = rise * weights().explode
-  })
-  return (
-    <group ref={group}>
-      <Callout at={at} n={n} label={label} weight={weight} side="left" />
-    </group>
   )
 }
 
