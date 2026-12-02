@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
 import { useLenis } from "lenis/react"
 import { REDUCED_MOTION, useMediaQuery } from "@/components/motion/use-media-query"
-import { contact, home, whatsappLink } from "@/lib/content"
+import { home } from "@/lib/content"
 import { cases, concepts, projectHref, type Project } from "@/lib/projects"
 import { cn } from "@/lib/utils"
 import { drawConcept, readFonts } from "./concept-art"
@@ -70,6 +70,7 @@ function Stage({ onFail }: { onFail: () => void }) {
       progress: q("progress"),
       bottom: q("bottom"),
       veil: q("veil"),
+      glow: q("glow"),
     }
     const chapters = [...stage.querySelectorAll<HTMLElement>("[data-chapter]")]
     const links = [...stage.querySelectorAll<HTMLElement>("[data-link]")]
@@ -87,6 +88,8 @@ function Stage({ onFail }: { onFail: () => void }) {
     let tpy = 0
     let px = 0
     let py = 0
+    let gx = 9
+    let gy = 9
     const t0 = performance.now()
 
     /* ---------- drag physics for the devices: springs toward the drag target, back to rest on release ---------- */
@@ -137,9 +140,17 @@ function Stage({ onFail }: { onFail: () => void }) {
     window.addEventListener("pointerup", onUp)
     window.addEventListener("pointercancel", onUp)
 
+    // Track geometry is cached on resize, so the per-frame read is scrollY only (no forced layout).
+    let trackTop = 0
+    let trackRun = 1
+    const measure = () => {
+      let y = 0
+      for (let n: HTMLElement | null = track; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop
+      trackTop = y
+      trackRun = Math.max(1, track.offsetHeight - window.innerHeight)
+    }
     const readScroll = () => {
-      const r = track.getBoundingClientRect()
-      target = clamp(-r.top / Math.max(1, r.height - window.innerHeight))
+      target = clamp((window.scrollY - trackTop) / trackRun)
     }
 
     const applyDom = (pp: number) => {
@@ -195,6 +206,7 @@ function Stage({ onFail }: { onFail: () => void }) {
     }
 
     const resize = () => {
+      measure()
       if (!scene) return
       scene.resize(stage.clientWidth, stage.clientHeight)
       placeLinks()
@@ -204,22 +216,28 @@ function Stage({ onFail }: { onFail: () => void }) {
     const frame = () => {
       raf = requestAnimationFrame(frame)
       readScroll()
-      p += (target - p) * 0.14
+      p += (target - p) * 0.24
       if (Math.abs(target - p) < 0.00005) p = target
       px += (tpx - px) * 0.06
       py += (tpy - py) * 0.06
-      if (p !== lastP) {
+      const moved = p !== lastP
+      if (moved) {
         applyDom(p)
         lastP = p
       }
-      if (phase === "hero" || phase === "dive") {
-        stage.style.setProperty("--mx", `${(px * 0.5 + 0.5) * 100}%`)
-        stage.style.setProperty("--my", `${(py * 0.5 + 0.5) * 100}%`)
+      // Cursor light: a composited transform on one small layer, never a repaint of the stage.
+      if ((phase === "hero" || phase === "dive") && (Math.abs(px - gx) > 0.0005 || Math.abs(py - gy) > 0.0005)) {
+        gx = px
+        gy = py
+        el.glow.style.transform = `translate3d(${px * 50}vw,${py * 50}svh,0)`
       }
       const now = performance.now()
       stepSprings(Math.min(0.05, (now - lastT) / 1000))
       lastT = now
-      scene?.render(p, (now - t0) / 1000, px, py)
+      // Busy = something the user drives is still moving; otherwise the scene may drop to 30 fps.
+      const springing = Object.values(springs).some((sp) => Math.abs(sp.x) + Math.abs(sp.v) > 1e-4)
+      const pointing = Math.abs(tpx - px) + Math.abs(tpy - py) > 0.002
+      scene?.render(p, (now - t0) / 1000, px, py, moved || !!drag || springing || pointing)
     }
 
     const setRunning = (on: boolean) => {
@@ -244,6 +262,7 @@ function Stage({ onFail }: { onFail: () => void }) {
     const onVisibility = () => setRunning(onScreen && !document.hidden)
     const ro = new ResizeObserver(resize)
 
+    measure()
     readScroll()
     p = target
     applyDom(p)
@@ -278,8 +297,10 @@ function Stage({ onFail }: { onFail: () => void }) {
     })()
 
     window.addEventListener("pointermove", onPointer, { passive: true })
+    window.addEventListener("resize", measure, { passive: true })
 
     return () => {
+      window.removeEventListener("resize", measure)
       disposed = true
       setRunning(false)
       io.disconnect()
@@ -294,7 +315,7 @@ function Stage({ onFail }: { onFail: () => void }) {
     }
   }, [])
 
-  /* ---------- entrance (once): tags drop, wordmark rises, script writes on, badge drops in ---------- */
+  /* ---------- entrance (once): wordmark rises, script writes on, badge drops in ---------- */
   useEffect(() => {
     const stage = stageRef.current
     if (!stage) return
@@ -316,13 +337,6 @@ function Stage({ onFail }: { onFail: () => void }) {
           .catch(() => {})
         return a
       }
-      get("tag").forEach((t, i) =>
-        go(t, [{ opacity: 0, transform: "translateY(-40px) rotate(-4deg)" }, { opacity: 1, transform: "none" }], {
-          duration: 700,
-          delay: 120 + i * 80,
-          easing: "cubic-bezier(.3,1.5,.5,1)",
-        }),
-      )
       get("wordmark").forEach((w) =>
         go(
           w,
@@ -477,9 +491,12 @@ function Stage({ onFail }: { onFail: () => void }) {
   return (
     <section ref={trackRef} id="inicio" aria-labelledby="home-title" className={styles.track}>
       {/* Anchor target for #projetos: the scroll position where the grid has landed. */}
-      <span id="projetos" aria-hidden="true" className="absolute left-0" style={{ top: `calc(${GRID_P} * 800svh)` }} />
+      <span id="projetos" aria-hidden="true" className="absolute left-0" style={{ top: `calc(${GRID_P} * (var(--track-h) - 100svh))` }} />
+      {/* Tells the backdrop when the opaque stage stops covering the screen. */}
+      <span data-cover-end aria-hidden="true" className="absolute bottom-0 left-0 h-px w-px" />
       <div ref={stageRef} data-phase="hero" className={styles.stage}>
         <div className={styles.studio} aria-hidden="true" />
+        <div data-el="glow" className={styles.glow} aria-hidden="true" />
 
         <h1 id="home-title" className="sr-only">
           Gustavo Vinicius — {home.headline.join(" ").toLowerCase()}. {home.caption}
@@ -512,32 +529,6 @@ function Stage({ onFail }: { onFail: () => void }) {
 
         <LanyardBadge />
 
-        <nav aria-label="Principal" className={styles.ui}>
-          <button type="button" data-in="tag" data-spot="" className={cn("spot", styles.tag, styles.t1, styles.pre)} onClick={() => scrollToProgress(0)}>
-            {home.tags.top}
-          </button>
-          <button type="button" data-in="tag" data-spot="" className={cn("spot", styles.tag, styles.t2, styles.pre)} onClick={() => scrollToProgress(GRID_P)}>
-            {home.tags.work}
-          </button>
-          <a href="#planos" data-in="tag" data-spot="" className={cn("spot", styles.tag, styles.t5, styles.pre)}>
-            {home.tags.plans}
-          </a>
-          <a href="#contato" data-in="tag" data-spot="" className={cn("spot", styles.tag, styles.t3, styles.pre)}>
-            {home.tags.contact}
-          </a>
-          <a
-            href={whatsappLink(contact.whatsappMessage)}
-            target="_blank"
-            rel="noreferrer"
-            data-in="tag" data-spot=""
-            className={cn("spot", styles.tag, styles.t4, styles.pre)}
-          >
-            {home.tags.talk}
-          </a>
-          <button type="button" className={styles.logo} onClick={() => scrollToProgress(0)} translate="no" tabIndex={-1}>
-            {home.logo}
-          </button>
-        </nav>
 
         <div data-in="hint" className={cn(styles.hint, styles.pre)} aria-hidden="true">
           <span>{home.hint}</span>

@@ -1,8 +1,7 @@
 import Image from "next/image"
 import { ConceptArt } from "@/components/site/concept-art"
-import { contact, home, whatsappLink } from "@/lib/content"
+import { home } from "@/lib/content"
 import { cases, concepts, projectHref } from "@/lib/projects"
-import { cn } from "@/lib/utils"
 import { Wordmark } from "./home-experience"
 import { LanyardBadge } from "./lanyard-badge"
 import styles from "./home.module.css"
@@ -27,20 +26,6 @@ export function StaticGallery() {
           <p>{home.script}</p>
         </div>
         <LanyardBadge pre={false} />
-        <nav aria-label="Principal" className={styles.ui}>
-          <a href="#inicio" className={cn(styles.tag, styles.t1)}>
-            {home.tags.top}
-          </a>
-          <a href="#projetos" className={cn(styles.tag, styles.t2)}>
-            {home.tags.work}
-          </a>
-          <a href="#contato" className={cn(styles.tag, styles.t3)}>
-            {home.tags.contact}
-          </a>
-          <a href={whatsappLink(contact.whatsappMessage)} target="_blank" rel="noreferrer" className={cn(styles.tag, styles.t4)}>
-            {home.tags.talk}
-          </a>
-        </nav>
         <p className="absolute right-gutter bottom-[8vh] left-gutter z-[3] font-display text-display font-medium uppercase">
           {home.headline[0]}
           <br />

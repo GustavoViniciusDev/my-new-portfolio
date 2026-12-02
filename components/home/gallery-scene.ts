@@ -22,8 +22,11 @@ export type SceneItem =
 export type Rect = { x: number; y: number; w: number; h: number }
 
 export type GalleryScene = {
-  /** p: scroll progress; time: seconds; px/py: smoothed pointer in -1..1. */
-  render: (p: number, time: number, px: number, py: number) => void
+  /**
+   * p: scroll progress; time: seconds; px/py: smoothed pointer in -1..1.
+   * busy: something the user drives is moving (scroll, drag, pointer). When false the scene drops to 30 fps.
+   */
+  render: (p: number, time: number, px: number, py: number, busy?: boolean) => void
   resize: (w: number, h: number) => void
   /** Screen-space rect (CSS px) of grid slot i, for the accessible link overlay. */
   gridRect: (i: number) => Rect
@@ -157,8 +160,14 @@ function studioEnvironment() {
 }
 
 export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[], opts: { reduced: boolean; phone?: { src: string; poster: string } }): GalleryScene {
-  const dpr = Math.min(window.devicePixelRatio || 1, window.innerWidth < 820 ? 1.5 : 1.75)
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: dpr < 2, alpha: true, powerPreference: "high-performance" })
+  // Resolution is adaptive: start sharp (phones need ~2x for the device screens to read), step down
+  // in 0.25 increments whenever frames run long, step back up only after a sustained fast stretch.
+  const small = window.innerWidth < 820
+  const maxDpr = Math.min(window.devicePixelRatio || 1, small ? 2 : 1.5)
+  const minDpr = Math.min(maxDpr, small ? 1.25 : 1)
+  let dpr = maxDpr
+  // MSAA only where pixels are big; at 1.5x and up the shader edges are already smooth and MSAA is pure cost.
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: maxDpr < 1.5, alpha: true, powerPreference: "high-performance" })
   renderer.setClearColor(0, 0)
   renderer.outputColorSpace = THREE.SRGBColorSpace
   renderer.setPixelRatio(dpr)
@@ -472,7 +481,9 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
   let rows = 2
   let tanH = Math.tan((FOV * DEG) / 2)
 
+  let layoutDirty = true
   function resize(w: number, h: number) {
+    layoutDirty = true
     W = Math.max(1, w)
     H = Math.max(1, h)
     asp = W / H
@@ -638,9 +649,52 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
 
   /* ---------- render ---------- */
   let active = true
+  let lastDraw = -1
+  let lastPoseP = -1
+  let lastFrame = 0
+  let frames = 0
+  let frameSum = 0
+  let fastWindows = 0
 
-  function render(p: number, time: number, px: number, py: number) {
+  /** Frame-time governor: averages one second of frames, then nudges the pixel ratio. */
+  function govern(now: number) {
+    const dt = lastFrame ? now - lastFrame : 16
+    lastFrame = now
+    if (dt > 250) return // tab switch or hitch, not load
+    frameSum += dt
+    if (++frames < 45) return
+    const avg = frameSum / frames
+    frames = frameSum = 0
+    let next = dpr
+    if (avg > 21 && dpr > minDpr) {
+      next = Math.max(minDpr, dpr - 0.25)
+      fastWindows = 0
+    } else if (avg < 17.5 && dpr < maxDpr) {
+      if (++fastWindows >= 4) {
+        next = Math.min(maxDpr, dpr + 0.25)
+        fastWindows = 0
+      }
+    } else fastWindows = 0
+    if (next !== dpr) {
+      dpr = next
+      renderer.setPixelRatio(dpr)
+      renderer.setSize(W, H, false)
+    }
+  }
+
+  function render(p: number, time: number, px: number, py: number, busy = true) {
+    govern(performance.now())
+    // Idle (nothing the user drives is moving and the laptop intro is over): 30 fps is plenty for
+    // the gentle float and for 30 fps video, and halves the GPU work while someone is just reading.
+    const introBusy = introStart < 0 || time - introStart < 3.9
+    if (!busy && !introBusy && lastDraw >= 0 && time - lastDraw < 1 / 30 - 0.004) return
+    lastDraw = time
+
     const lidOpen = poseLaptop(p, time, px, py)
+    // Cards off the laptop only depend on p and the layout: skip their vertex rewrite when neither changed.
+    const still = p === lastPoseP && !layoutDirty
+    lastPoseP = p
+    layoutDirty = false
     const total = PATH_L + cards.length * STEP
     const pr = span(p, TL.ribbon)
     const head = mix(0, total, pr)
@@ -665,6 +719,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
         u.power.value = clamp(lidOpen * 1.6 - 0.6)
         continue
       }
+      if (still && u.power.value === 1) continue
       u.flash.value = 0
       u.power.value = 1
 

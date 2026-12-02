@@ -5,9 +5,11 @@
 
 .track {
   position: relative;
-  /* Above the sections that follow, so the fixed tags inside the stage stay on top of their panels. */
+  /* Above the sections that follow while it is pinned. */
   z-index: 10;
-  height: 900svh;
+  /* Scroll length of the whole home sequence. Shorter = the gallery arrives sooner. */
+  --track-h: 500svh;
+  height: var(--track-h);
 }
 
 .stage {
@@ -28,9 +30,26 @@
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(34vmax 34vmax at var(--mx, 50%) var(--my, 45%), rgb(255 106 26 / 0.06), transparent 70%),
     radial-gradient(70% 60% at 50% 42%, rgb(255 255 255 / 0.075), transparent 72%),
     linear-gradient(rgb(237 237 239 / 0.06), transparent 42%);
+}
+
+/* Cursor light: painted once, then only translated (composited), centred on the pointer. */
+.glow {
+  position: absolute;
+  left: calc(50% - 34vmax);
+  top: calc(45% - 34vmax);
+  z-index: 0;
+  width: 68vmax;
+  height: 68vmax;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 106 26 / 0.07), transparent);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.stage:not([data-phase="hero"]):not([data-phase="dive"]) .glow {
+  visibility: hidden;
 }
 
 /* ---------- wordmark (behind the laptop) ---------- */
@@ -357,114 +376,6 @@
   background: radial-gradient(circle at 50% 50%, transparent calc(var(--iris) - 18%), #050506 var(--iris));
 }
 
-/* ---------- viewport UI ---------- */
-
-.ui {
-  /* Fixed, not absolute: the tags stay on top for the whole page, not only while the stage is pinned. */
-  position: fixed;
-  inset: 0 0 auto;
-  height: calc(64 * var(--n));
-  z-index: 50;
-  pointer-events: none;
-}
-
-.ui a,
-.ui button {
-  pointer-events: auto;
-}
-
-.tag {
-  position: absolute;
-  top: calc(10 * var(--n));
-  display: inline-flex;
-  align-items: center;
-  height: calc(37 * var(--n));
-  padding: 0 calc(18 * var(--n));
-  background: #f4f2ed;
-  color: #0d0f0e;
-  font-family: var(--font-sans);
-  font-size: calc(16.5 * var(--n));
-  font-weight: 650;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-  box-shadow:
-    0 calc(3 * var(--n)) 0 rgb(0 0 0 / 0.35),
-    0 calc(6 * var(--n)) calc(14 * var(--n)) rgb(0 0 0 / 0.3);
-  transition:
-    transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    box-shadow 0.25s cubic-bezier(0.2, 0.8, 0.2, 1),
-    background-color 0.25s;
-}
-
-@media (hover: hover) {
-  .tag:hover {
-    transform: translateY(calc(-2 * var(--n))) rotate(-1.5deg);
-    box-shadow:
-      0 calc(5 * var(--n)) 0 rgb(0 0 0 / 0.4),
-      0 calc(10 * var(--n)) calc(18 * var(--n)) rgb(0 0 0 / 0.32);
-  }
-}
-
-.tag:active {
-  transform: translateY(var(--n));
-  box-shadow: 0 var(--n) 0 rgb(0 0 0 / 0.35);
-}
-
-.t1 {
-  left: calc(30 * var(--n));
-}
-
-.t2 {
-  left: calc(122 * var(--n));
-}
-
-.t5 {
-  left: calc(240 * var(--n));
-}
-
-.t3 {
-  right: calc(216 * var(--n));
-}
-
-.t4 {
-  right: calc(32 * var(--n));
-  background: var(--color-accent);
-}
-
-/* Cursor light (global .spot): papaya on the paper tags, dark text stays legible. */
-.tag {
-  --spot-color: rgb(255 106 26 / 0.4);
-  --spot-size: 70px;
-}
-
-.tag.t4 {
-  --spot-color: rgb(255 214 186);
-}
-
-@media (hover: hover) {
-  .t4:hover {
-    background: var(--color-accent-hover);
-  }
-}
-
-.logo {
-  position: absolute;
-  left: 50%;
-  top: calc(18 * var(--n));
-  transform: translateX(-50%);
-  font-family: var(--font-sans);
-  font-size: calc(17 * var(--n));
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-.stage:not([data-phase="hero"]) .logo {
-  opacity: 1;
-}
-
 /* Scroll hint with a bead dripping down its line. */
 .hint {
   position: absolute;
@@ -583,7 +494,7 @@
 .ticket {
   position: absolute;
   right: calc(32 * var(--n));
-  top: calc(64 * var(--n));
+  top: 84px;
   z-index: 6;
   width: calc(290 * var(--n));
   padding: calc(18 * var(--n)) calc(28 * var(--n)) calc(12 * var(--n)) calc(38 * var(--n));
@@ -726,54 +637,15 @@
     --n: min(calc(100vw / 430), calc(100svh / 900));
   }
 
-  .tag {
-    top: 12px;
-    height: 30px;
-    padding: 0 12px;
-    font-size: 13px;
-  }
-
-  .t1 {
-    left: 14px;
-  }
-
-  .t2 {
-    left: auto;
-    right: 14px;
-  }
-
-  .t3,
-  .t4 {
-    top: calc(12px + 40px);
-  }
-
-  .t3 {
-    left: 14px;
-    right: auto;
-  }
-
-  .t4 {
-    right: 14px;
-  }
-
-  .logo {
-    display: none;
-  }
-
-  .stage:not([data-phase="hero"]) .t3,
-  .stage:not([data-phase="hero"]) .t4 {
-    visibility: hidden;
-  }
-
   .wordmark {
     left: 3vw;
     right: 3vw;
-    top: calc(12px + 100 * var(--n));
+    top: calc(72px + 40 * var(--n));
   }
 
   .script {
     left: 6vw;
-    top: calc(12px + 100 * var(--n) + 18vw);
+    top: calc(72px + 40 * var(--n) + 18vw);
   }
 
   .script p {
@@ -781,11 +653,9 @@
     transform: rotate(-7deg);
   }
 
+  /* No dev card on phones: the phone model is the hero there. */
   .badgeWrap {
-    --bs: 0.52;
-    right: 4vw;
-    top: calc(12px + 100 * var(--n) + 4vw);
-    z-index: 1;
+    display: none;
   }
 
   .hint {
@@ -822,8 +692,6 @@
     animation: none;
   }
 
-  .tag,
-  .logo,
   .hint,
   .chapters,
   .ticket {

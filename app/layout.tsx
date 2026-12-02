@@ -5,7 +5,7 @@ import { Cursor } from "@/components/motion/cursor";
 import { Grain } from "@/components/motion/grain";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
 import { Spotlight } from "@/components/motion/spotlight";
-import { InfiniteGrid } from "@/components/site/infinite-grid";
+import { AmbientBackdrop } from "@/components/site/ambient-backdrop";
 
 export const metadata: Metadata = {
   title: {
@@ -40,7 +40,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: jsFlag }} />
       </head>
       <body>
-        <InfiniteGrid />
+        <AmbientBackdrop />
         <Spotlight />
         <SmoothScroll>{children}</SmoothScroll>
         <Grain />

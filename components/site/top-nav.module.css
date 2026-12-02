@@ -1,0 +1,240 @@
+/*
+ * Floating top bar. Everything sits in one capsule: monogram · segmented sections · CTA.
+ * Solid fill (no backdrop-filter) so it never forces a re-blur of the WebGL stage under it.
+ */
+
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 14px var(--spacing-gutter) 0;
+  pointer-events: none;
+  animation: bar-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+}
+
+@keyframes bar-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -18px, 0);
+  }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 860px);
+  height: 52px;
+  padding: 6px;
+  border: 1px solid rgb(255 255 255 / 0.09);
+  border-radius: 999px;
+  background:
+    linear-gradient(rgb(255 255 255 / 0.045), transparent 60%),
+    rgb(14 14 17 / 0.94);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.06),
+    0 12px 32px -12px rgb(0 0 0 / 0.7);
+  pointer-events: auto;
+}
+
+/* ---------- monogram ---------- */
+
+.mark {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f4f2ed;
+  color: #0d0f0e;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  transition: transform 0.3s var(--ease-expo);
+}
+
+.mark i {
+  position: absolute;
+  right: 5px;
+  bottom: 6px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+@media (hover: hover) {
+  .mark:hover {
+    transform: rotate(-8deg) scale(1.05);
+  }
+}
+
+/* ---------- segmented sections ---------- */
+
+.links {
+  position: relative;
+  display: flex;
+  flex: 1;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  background: #f4f2ed;
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.35);
+  transition:
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  color: var(--color-fg-muted);
+  font-size: 14.5px;
+  font-weight: 550;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: color 0.3s var(--ease-expo);
+}
+
+.link.on {
+  color: #0d0f0e;
+}
+
+/* ---------- CTA ---------- */
+
+.cta {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 6px 0 18px;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 14.5px;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  --spot-color: rgb(255 214 186);
+  --spot-size: 90px;
+  transition:
+    background-color 0.25s,
+    box-shadow 0.3s var(--ease-expo);
+}
+
+.ctaIcon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--color-on-accent);
+  color: var(--color-accent);
+  transition: transform 0.4s var(--ease-expo);
+}
+
+.ctaIcon svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (hover: hover) {
+  .cta:hover {
+    background: var(--color-accent-hover);
+    box-shadow: 0 8px 28px -8px rgb(255 106 26 / 0.7);
+  }
+
+  .cta:hover .ctaIcon {
+    transform: rotate(45deg);
+  }
+}
+
+.cta:active {
+  transform: scale(0.97);
+}
+
+/* ---------- small screens: monogram replaces "início", the CTA folds to its icon ---------- */
+
+@media (max-width: 640px) {
+  .bar {
+    padding: max(10px, env(safe-area-inset-top)) 10px 0;
+  }
+
+  .inner {
+    height: 48px;
+    gap: 4px;
+    padding: 4px;
+  }
+
+  .mark {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+  }
+
+  .hideSm {
+    display: none;
+  }
+
+  .link {
+    height: 38px;
+    padding: 0 clamp(9px, 3vw, 14px);
+    font-size: 13.5px;
+  }
+
+  .cta {
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+  }
+
+  .ctaText {
+    display: none;
+  }
+
+  /* Icon-only: the arrow sits straight on the papaya fill. */
+  .ctaIcon {
+    background: none;
+    color: var(--color-on-accent);
+  }
+
+  .ctaIcon svg {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+
+  .pill,
+  .link,
+  .mark,
+  .ctaIcon {
+    transition: none;
+  }
+}
