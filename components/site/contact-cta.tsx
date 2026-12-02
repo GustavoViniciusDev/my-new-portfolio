@@ -29,7 +29,7 @@ function Marquee({ words }: { words: readonly string[] }) {
 
 export function ContactCta() {
   return (
-    <section id="contato" aria-labelledby="contato-title" className="scroll-mt-16 overflow-hidden py-[16vh]">
+    <section id="contato" aria-labelledby="contato-title" className="scroll-mt-16 overflow-hidden mx-gutter my-[6vh] panel py-[12vh]">
       <div className="px-gutter">
         <p className="label text-fg-muted">
           <span className="text-accent">05</span> — {contact.label}

@@ -4,7 +4,7 @@ import { site } from "@/lib/site"
 
 export function Manifesto() {
   return (
-    <section id="manifesto" aria-label={manifesto.label} className="grid gap-8 px-gutter py-[18vh] md:grid-cols-12">
+    <section id="manifesto" aria-label={manifesto.label} className="grid gap-8 mx-gutter my-[6vh] panel px-[clamp(1.25rem,4vw,4rem)] py-[14vh] md:grid-cols-12">
       <p className="label text-fg-muted md:col-span-3">
         <span className="text-accent">01</span> — {manifesto.label}
       </p>

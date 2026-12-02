@@ -381,24 +381,24 @@ function Stage({ onFail }: { onFail: () => void }) {
         <LanyardBadge />
 
         <nav aria-label="Principal" className={styles.ui}>
-          <button type="button" data-in="tag" className={cn(styles.tag, styles.t1, styles.pre)} onClick={() => scrollToProgress(0)}>
+          <button type="button" data-in="tag" data-spot="" className={cn("spot", styles.tag, styles.t1, styles.pre)} onClick={() => scrollToProgress(0)}>
             {home.tags.top}
           </button>
-          <button type="button" data-in="tag" className={cn(styles.tag, styles.t2, styles.pre)} onClick={() => scrollToProgress(GRID_P)}>
+          <button type="button" data-in="tag" data-spot="" className={cn("spot", styles.tag, styles.t2, styles.pre)} onClick={() => scrollToProgress(GRID_P)}>
             {home.tags.work}
           </button>
-          <a href="#planos" data-in="tag" className={cn(styles.tag, styles.t5, styles.pre)}>
+          <a href="#planos" data-in="tag" data-spot="" className={cn("spot", styles.tag, styles.t5, styles.pre)}>
             {home.tags.plans}
           </a>
-          <a href="#contato" data-in="tag" className={cn(styles.tag, styles.t3, styles.pre)}>
+          <a href="#contato" data-in="tag" data-spot="" className={cn("spot", styles.tag, styles.t3, styles.pre)}>
             {home.tags.contact}
           </a>
           <a
             href={whatsappLink(contact.whatsappMessage)}
             target="_blank"
             rel="noreferrer"
-            data-in="tag"
-            className={cn(styles.tag, styles.t4, styles.pre)}
+            data-in="tag" data-spot=""
+            className={cn("spot", styles.tag, styles.t4, styles.pre)}
           >
             {home.tags.talk}
           </a>

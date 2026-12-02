@@ -4,7 +4,7 @@ import { services } from "@/lib/content"
 /** Four compact rows: what to buy, in one glance. */
 export function Services() {
   return (
-    <section id="servicos" aria-labelledby="servicos-title" className="scroll-mt-16 px-gutter py-[14vh]">
+    <section id="servicos" aria-labelledby="servicos-title" className="scroll-mt-16 mx-gutter my-[6vh] panel px-[clamp(1.25rem,4vw,4rem)] py-[10vh]">
       <SectionHeading index="02" label={services.label} title={services.title} id="servicos-title" />
 
       <ol className="mt-[8vh] grid gap-4">
@@ -12,7 +12,7 @@ export function Services() {
           <li
             key={service.title}
             data-service
-            className="grid gap-6 rounded-card border border-line bg-surface-1 p-6 md:grid-cols-12 md:items-start md:gap-8 md:p-10"
+            className="grid gap-6 rounded-card border border-line bg-surface-2 p-6 md:grid-cols-12 md:items-start md:gap-8 md:p-10"
           >
             <p className="label text-accent md:col-span-1 md:pt-2">{String(index + 1).padStart(2, "0")}</p>
             <h3 className="font-display text-title font-medium md:col-span-5">{service.title}</h3>

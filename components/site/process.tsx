@@ -4,7 +4,7 @@ import { process } from "@/lib/content"
 /** Skeleton: static timeline. Phase 6 lights each step as it scrolls in. */
 export function Process() {
   return (
-    <section id="processo" aria-labelledby="processo-title" className="scroll-mt-16 px-gutter py-[14vh]">
+    <section id="processo" aria-labelledby="processo-title" className="scroll-mt-16 mx-gutter my-[6vh] panel px-[clamp(1.25rem,4vw,4rem)] py-[10vh]">
       <SectionHeading index="03" label={process.label} title={process.title} id="processo-title" />
 
       <ol className="mt-[8vh] grid gap-10 md:grid-cols-4 md:gap-6">

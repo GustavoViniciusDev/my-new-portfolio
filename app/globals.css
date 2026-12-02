@@ -64,7 +64,7 @@
   }
 
   body {
-    background: var(--color-base);
+    /* No fill here: the html background shows through, and the fixed grid (z-index 0) sits above it. */
     font-family: var(--font-sans);
     font-size: var(--text-body);
     line-height: var(--text-body--line-height);
@@ -232,4 +232,100 @@ a,
 button {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* ---------- infinite grid backdrop ---------- */
+.infinite-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  perspective: 420px;
+  perspective-origin: 50% 35%;
+}
+
+.infinite-grid__floor {
+  --cell: 72px;
+  position: absolute;
+  left: -50%;
+  right: -50%;
+  top: 40%;
+  height: 200%;
+  transform: rotateX(72deg);
+  transform-origin: 50% 0;
+  /* Fade into the horizon and toward the bottom edge. */
+  mask-image: linear-gradient(to bottom, transparent, #000 18%, #000 55%, transparent 90%);
+}
+
+/* The lines live on a layer one cell taller than the floor, sliding one cell per loop: a seamless run. */
+.infinite-grid__floor::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--cell));
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px);
+  background-size: var(--cell) var(--cell);
+  animation: grid-run 2.4s linear infinite;
+  will-change: transform;
+}
+
+/* A faint papaya horizon, the accent kept well under 5% of the screen. */
+.infinite-grid__glow {
+  position: absolute;
+  inset: 30% -10% auto;
+  height: 30%;
+  background: radial-gradient(50% 50% at 50% 50%, rgb(255 106 26 / 0.09), transparent 70%);
+}
+
+@keyframes grid-run {
+  to {
+    transform: translateY(calc(-1 * var(--cell)));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .infinite-grid__floor::before {
+    animation: none;
+  }
+}
+
+/* Everything readable sits above the backdrop. */
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Panel behind text blocks: a different tone from the page, so copy never fights the grid. */
+.panel {
+  border: 1px solid var(--color-line);
+  border-radius: calc(var(--radius-card) * 1.6);
+  background: rgb(15 15 18 / 0.86);
+  backdrop-filter: blur(14px);
+}
+
+/* ---------- cursor spotlight (data-spot, fed by components/motion/spotlight.tsx) ---------- */
+.spot {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.spot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(var(--spot-size, 90px) circle at var(--mx, 50%) var(--my, 50%), var(--spot-color), transparent 72%);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-expo);
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .spot:hover::before {
+    opacity: 1;
+  }
 }

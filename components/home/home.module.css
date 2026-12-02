@@ -405,6 +405,16 @@
   background: var(--color-accent);
 }
 
+/* Cursor light (global .spot): papaya on the paper tags, dark text stays legible. */
+.tag {
+  --spot-color: rgb(255 106 26 / 0.4);
+  --spot-size: 70px;
+}
+
+.tag.t4 {
+  --spot-color: rgb(255 214 186);
+}
+
 @media (hover: hover) {
   .t4:hover {
     background: var(--color-accent-hover);

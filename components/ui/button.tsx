@@ -5,13 +5,15 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "group/button relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium outline-none select-none transition-[transform,background-color,border-color,color] duration-200 ease-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+  "group/button relative inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full font-medium outline-none select-none transition-[transform,background-color,border-color,color,box-shadow] duration-200 ease-expo active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
     variants: {
       variant: {
         /** The CTA. Accent fill — one per viewport. */
-        primary: "bg-accent text-on-accent hover:bg-accent-hover",
-        ghost: "border border-line-strong text-fg hover:border-fg/40 hover:bg-white/[0.04]",
+        /** Peach light under the cursor; the dark label stays fully legible on it. */
+        primary: "spot bg-accent text-on-accent [--spot-color:rgb(255_214_186)] [--spot-size:110px] hover:shadow-[0_0_0_1px_rgb(255_106_26/0.5),0_10px_40px_-8px_rgb(255_106_26/0.6)]",
+        /** Papaya light under the cursor, translucent so the white label reads through. */
+        ghost: "spot border border-line-strong text-fg [--spot-color:rgb(255_106_26/0.42)] [--spot-size:120px] hover:border-accent/50",
         /** Text link with an underline that draws in on hover. */
         link: "rounded-none text-fg bg-[linear-gradient(currentColor,currentColor)] bg-no-repeat bg-[length:0%_1px] bg-[position:0_100%] transition-[background-size,color] duration-500 hover:bg-[length:100%_1px] active:scale-100",
       },
@@ -41,7 +43,14 @@ function Button({
   }) {
   const Comp = asChild ? Slot : "button"
 
-  return <Comp data-slot="button" className={cn(buttonVariants({ variant, size, className }))} {...props} />
+  return (
+    <Comp
+      data-slot="button"
+      data-spot={variant === "link" ? undefined : ""}
+      className={cn(buttonVariants({ variant, size, className }))}
+      {...props}
+    />
+  )
 }
 
 /** Label that rolls up on hover: the copy below slides into place. Use inside Button. */
