@@ -8,7 +8,7 @@ import { cases, concepts, projectHref, type Project } from "@/lib/projects"
 import { cn } from "@/lib/utils"
 import { drawConcept, readFonts } from "./concept-art"
 import type { GalleryScene, SceneItem } from "./gallery-scene"
-import { ProjectGrid, StaticGallery } from "./static-gallery"
+import { StaticGallery } from "./static-gallery"
 import { TL, clamp, inOutCubic, mix, outCubic, smooth, span } from "./timeline"
 import styles from "./home.module.css"
 
@@ -26,18 +26,12 @@ const chapterOf = (p: number) => (p < 0.02 ? 0 : p < 0.2 ? 1 : p < 0.8 ? 2 : 3)
 
 export function HomeExperience() {
   const reduced = useMediaQuery(REDUCED_MOTION)
-  const compact = useMediaQuery("(max-width: 820px), (max-height: 640px)")
   const [webglFailed, setWebglFailed] = useState(false)
   if (reduced || webglFailed) return <StaticGallery />
-  return (
-    <>
-      <Stage compact={compact} onFail={() => setWebglFailed(true)} />
-      {compact && <ProjectGrid />}
-    </>
-  )
+  return <Stage onFail={() => setWebglFailed(true)} />
 }
 
-function Stage({ compact, onFail }: { compact: boolean; onFail: () => void }) {
+function Stage({ onFail }: { onFail: () => void }) {
   const failRef = useRef(onFail)
   const trackRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -154,7 +148,7 @@ function Stage({ compact, onFail }: { compact: boolean; onFail: () => void }) {
       trackRun = Math.max(1, track.offsetHeight - window.innerHeight)
     }
     const readScroll = () => {
-      target = compact ? 0 : clamp((window.scrollY - trackTop) / trackRun)
+      target = clamp((window.scrollY - trackTop) / trackRun)
     }
 
     const applyDom = (pp: number) => {
@@ -275,20 +269,20 @@ function Stage({ compact, onFail }: { compact: boolean; onFail: () => void }) {
       if (disposed) return
       const fonts = readFonts()
       const items: SceneItem[] = [
-        ...(compact ? gallery.slice(0, 1) : gallery).map<SceneItem>((pr) =>
+        ...gallery.map<SceneItem>((pr) =>
           pr.media
             ? { kind: "video", src: pr.media.video, poster: pr.media.poster }
             : pr.image
               ? { kind: "image", src: pr.image.desktop }
               : { kind: "canvas", canvas: drawConcept(pr.concept!.style, fonts) },
         ),
-        ...(compact ? [] : extras),
+        ...extras,
       ]
       try {
         // The phone beside the laptop shows the same case as the laptop screen, in its mobile layout.
         const lead = gallery[0].media
         const phone = lead ? { src: lead.mobileVideo, poster: lead.mobilePoster } : undefined
-        scene = createGalleryScene(canvas, items, { reduced: false, phone, projectCount: compact ? 1 : gallery.length })
+        scene = createGalleryScene(canvas, items, { reduced: false, phone, projectCount: gallery.length })
       } catch {
         failRef.current()
         return
@@ -317,7 +311,7 @@ function Stage({ compact, onFail }: { compact: boolean; onFail: () => void }) {
       window.removeEventListener("pointercancel", onUp)
       scene?.dispose()
     }
-  }, [compact])
+  }, [])
 
   /* ---------- entrance (once): wordmark rises, script writes on ---------- */
   useEffect(() => {
@@ -389,9 +383,9 @@ function Stage({ compact, onFail }: { compact: boolean; onFail: () => void }) {
   const shown = hovered === null ? null : gallery[hovered]
 
   return (
-    <section ref={trackRef} id="inicio" aria-labelledby="home-title" className={cn(styles.track, compact && styles.compactTrack)}>
+    <section ref={trackRef} id="inicio" aria-labelledby="home-title" className={styles.track}>
       {/* Anchor target for #projetos: the scroll position where the grid has landed. */}
-      {!compact && <span id="projetos" aria-hidden="true" className="absolute left-0" style={{ top: `calc(${GRID_P} * (var(--track-h) - 100svh))` }} />}
+      <span id="projetos" aria-hidden="true" className="absolute left-0" style={{ top: `calc(${GRID_P} * (var(--track-h) - 100svh))` }} />
       {/* Tells the backdrop when the opaque stage stops covering the screen. */}
       <span data-cover-end aria-hidden="true" className="absolute bottom-0 left-0 h-px w-px" />
       <div ref={stageRef} data-phase="hero" className={styles.stage}>
@@ -491,7 +485,7 @@ function Stage({ compact, onFail }: { compact: boolean; onFail: () => void }) {
           </ul>
         </div>
 
-        <ul hidden={compact} className={styles.links} aria-label="Projetos">
+        <ul className={styles.links} aria-label="Projetos">
           {gallery.map((pr, i) => (
             <li key={pr.slug}>
               <a
