@@ -14,6 +14,8 @@ export type Project = {
   concept?: { style: ConceptStyle; language: string; effect: string }
   /** The concept has its own site under app/conceitos/<slug>/ instead of the generic project page. */
   ownPage?: boolean
+  /** Still screenshot for a real case that has no screen recording yet. */
+  image?: { desktop: string; mobile: string }
   /** Real cover image for the concept card (replaces the typographic placeholder). */
   cover?: string
 }
@@ -53,6 +55,17 @@ export const cases: Project[] = [
       mobilePoster: "/cases/karyven/scroll-mobile-poster.jpg",
     },
   },
+  {
+    slug: "vitor-hugo",
+    name: "Vitor Hugo Magalhães",
+    kind: "case",
+    niche: { id: "saude", label: "Saúde" },
+    tags: ["Odontologia", "Dente 3D", "Antes e depois"],
+    summary:
+      "Site de um cirurgião-dentista em Goiás: dente em 3D no hero, tratamentos, comparador de antes e depois e agendamento direto pelo WhatsApp.",
+    url: "https://vitorhugomagalhaes.vercel.app/",
+    image: { desktop: "/cases/vitor-hugo/hero-1440.jpg", mobile: "/cases/vitor-hugo/hero-390.jpg" },
+  },
 ]
 
 export const concepts: Project[] = [
@@ -66,18 +79,14 @@ export const concepts: Project[] = [
       "Escritório de arquitetura: um zoom contínuo da paisagem até dentro da casa, com a vista explodida das camadas no caminho.",
     concept: { style: "solum", language: "Pôr do sol, concreto e cumaru", effect: "Zoom contínuo + vista explodida" },
     ownPage: true,
+    media: {
+      video: "/cases/solum/scroll-720p.mp4",
+      poster: "/cases/solum/scroll-poster.jpg",
+      still: "/cases/solum/scroll-poster.jpg",
+      mobileVideo: "/cases/solum/scroll-mobile.mp4",
+      mobilePoster: "/cases/solum/scroll-mobile-poster.jpg",
+    },
     cover: "/concepts/solum/capa.jpg",
-  },
-  {
-    slug: "fresta",
-    name: "Fresta",
-    kind: "concept",
-    niche: { id: "arquitetura", label: "Arquitetura" },
-    tags: ["Arquitetura e interiores", "Maquete 3D", "Scroll"],
-    summary:
-      "Escritório de arquitetura e interiores: a maquete da casa se corta, se explode e anoitece conforme a leitura, com cotas e carimbo de prancha.",
-    concept: { style: "fresta", language: "Gesso, terracota, prancha técnica", effect: "Maquete 3D com corte e vista explodida" },
-    ownPage: true,
   },
   {
     slug: "aurum-residences",

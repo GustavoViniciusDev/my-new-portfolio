@@ -26,33 +26,23 @@ export function TopNav() {
   const listRef = useRef<HTMLUListElement>(null)
   const pillRef = useRef<HTMLLIElement>(null)
 
-  /* Current section: the home stage reports its phase; the sections after it are observed. */
   useEffect(() => {
-    const stage = document.querySelector<HTMLElement>("[data-phase]")
-    const visible = new Map<string, boolean>()
-    const pick = () => {
-      if (visible.get("contato")) return setActive("contato")
-      if (visible.get("planos")) return setActive("planos")
-      const phase = stage?.dataset.phase
-      if (visible.get("inicio") || phase) setActive(phase === "grid" ? "projetos" : "inicio")
+    // The project anchor can change from a point in the 3D track to an ordinary section.
+    const update = () => {
+      const middle = window.innerHeight / 2
+      const current = [...links].reverse().find(({ id }) => {
+        const section = document.getElementById(id)
+        return section && section.getBoundingClientRect().top <= middle
+      })
+      setActive(current?.id ?? "inicio")
     }
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) visible.set(e.target.id, e.isIntersecting)
-        pick()
-      },
-      // A section counts once it reaches the middle band of the screen.
-      { rootMargin: "-45% 0px -45% 0px" },
-    )
-    for (const id of ["inicio", "planos", "contato"]) {
-      const el = document.getElementById(id)
-      if (el) io.observe(el)
-    }
-    const mo = stage ? new MutationObserver(pick) : null
-    mo?.observe(stage!, { attributes: true, attributeFilter: ["data-phase"] })
+    update()
+    window.addEventListener("scroll", update, { passive: true })
+    const observer = new ResizeObserver(update)
+    observer.observe(document.body)
     return () => {
-      io.disconnect()
-      mo?.disconnect()
+      window.removeEventListener("scroll", update)
+      observer.disconnect()
     }
   }, [])
 

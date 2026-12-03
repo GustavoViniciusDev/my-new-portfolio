@@ -159,7 +159,7 @@ function studioEnvironment() {
   return room
 }
 
-export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[], opts: { reduced: boolean; phone?: { src: string; poster: string } }): GalleryScene {
+export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[], opts: { reduced: boolean; projectCount: number; phone?: { src: string; poster: string } }): GalleryScene {
   // Resolution is adaptive: start sharp (phones need ~2x for the device screens to read), step down
   // in 0.25 increments whenever frames run long, step back up only after a sustained fast stretch.
   const small = window.innerWidth < 820
@@ -477,8 +477,8 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
   let W = 1
   let H = 1
   let asp = 1
-  let cols = 3
-  let rows = 2
+  const cols = Math.min(4, opts.projectCount)
+  const rows = Math.ceil(opts.projectCount / cols)
   let tanH = Math.tan((FOV * DEG) / 2)
 
   let layoutDirty = true
@@ -493,8 +493,6 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     camera.fov = asp < 16 / 9 ? (Math.atan(0.561 / asp) * 360) / Math.PI : FOV
     camera.updateProjectionMatrix()
     tanH = Math.tan((camera.fov * DEG) / 2)
-    cols = asp < 0.9 ? 2 : 3
-    rows = asp < 0.9 ? 3 : 2
     const ys = asp < 1 ? clamp(0.9 / asp, 1, 2.2) : 1
     if (Math.abs(ys - pathYScale) > 0.05) buildPath(ys)
   }
@@ -502,16 +500,20 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
   function grid(i: number) {
     const vh = 2 * GZ * tanH
     const vw = vh * asp
-    const gw = vw * (cols === 3 ? 0.74 : 0.88)
-    const gap = gw * 0.017
-    const cw = (gw - gap * (cols - 1)) / cols
-    const ch = cw / (CARD_W / CARD_H)
-    // Room between rows for a caption on narrow screens.
-    const rg = gap * (cols === 3 ? 1.6 : 5)
-    const gh = ch * rows + rg * (rows - 1)
+    // Fit the cards between the ticket above and the chapter navigation below.
+    const top = 245
+    const bottom = 82
+    const gap = 16
+    const rowGap = 42
+    const aspect = CARD_W / CARD_H
+    const availableHeight = Math.max(rows, H - top - bottom - rowGap * (rows - 1))
+    const width = Math.min((W * 0.92 - gap * (cols - 1)) / cols, availableHeight * aspect / rows)
+    const height = width / aspect
     const c = i % cols
     const r = Math.floor(i / cols)
-    return { x: -gw / 2 + cw / 2 + c * (cw + gap), y: gh / 2 - ch / 2 - r * (ch + rg), w: cw, h: ch, vw, vh, c, r }
+    const x = (c - (cols - 1) / 2) * (width + gap)
+    const y = (bottom - top) / 2 + ((rows - 1) / 2 - r) * (height + rowGap)
+    return { x: x * vw / W, y: y * vh / H, w: width * vw / W, h: height * vh / H, vw, vh, c, r }
   }
 
   /* ---------- poses ---------- */
@@ -698,7 +700,6 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     const total = PATH_L + cards.length * STEP
     const pr = span(p, TL.ribbon)
     const head = mix(0, total, pr)
-    const nGrid = cols * rows
 
     for (const c of cards) {
       const s = head - c.i * STEP
@@ -729,7 +730,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
           ribbonInto(tmpA, s)
           write(c, tmpA)
         }
-      } else if (c.i < nGrid) {
+      } else if (c.i < opts.projectCount) {
         // Each card flies to its slot the moment it leaves the rail, so the screen is never empty.
         const st = mix(TL.ribbon[0], TL.ribbon[1], (end + c.i * STEP) / total)
         const q = outCubic(clamp((p - st) / TL.land))
@@ -771,7 +772,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     render,
     resize,
     gridRect,
-    gridCount: () => Math.min(cols * rows, cards.length),
+    gridCount: () => opts.projectCount,
     setSpin(ly, lx, py2, px2) {
       spin.ly = ly
       spin.lx = lx

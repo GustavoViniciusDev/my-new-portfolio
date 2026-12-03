@@ -13,11 +13,12 @@
  * Output per case (seamless loops):
  *   desktop: public/cases/<slug>/scroll-720p.mp4 + scroll-poster.jpg  (laptop screen, case pages)
  *   mobile:  public/cases/<slug>/scroll-mobile.mp4 + scroll-mobile-poster.jpg  (phone screen)
+ * For Solum, start the portfolio locally or set PORTFOLIO_URL to its origin.
  * Needs ffmpeg on PATH.
  */
 import { chromium } from "@playwright/test"
 import { execFileSync } from "node:child_process"
-import { mkdtempSync, rmSync } from "node:fs"
+import { mkdirSync, mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 
@@ -34,6 +35,13 @@ const FADE = 0.6 // seconds of crossfade back to the first frame, for a seamless
 const CASES = [
   { slug: "vesuno", url: "https://vesuno.com.br", distance: { desktop: 5200, mobile: 4200 }, seconds: 11, hold: 1.2 },
   { slug: "karyven", url: "https://karyven.com", distance: { desktop: 4400, mobile: 3800 }, seconds: 10, hold: 1.2 },
+  {
+    slug: "solum",
+    url: new URL("/sites/solum/index.html", process.env.PORTFOLIO_URL ?? "http://127.0.0.1:3000").href,
+    distance: { desktop: 9000, mobile: 8440 },
+    seconds: 12,
+    hold: 1.2,
+  },
 ]
 
 // Keep the capture out of the clients' analytics.
@@ -83,7 +91,8 @@ async function capture(browser, site, formatName) {
 
     const page = await context.newPage()
     await page.clock.install()
-    await page.goto(site.url, { waitUntil: "networkidle", timeout: 60000 })
+    const response = await page.goto(site.url, { waitUntil: "networkidle", timeout: 60000 })
+    if (!response?.ok()) throw new Error(`${tag}: page returned ${response?.status()}`)
     await page.clock.runFor(1500)
     await dismissCookies(page)
     // Let intro animations settle (JS ones via the clock, CSS ones in real time).
@@ -98,6 +107,7 @@ async function capture(browser, site, formatName) {
     await cdp.send("Animation.enable")
 
     const maxScroll = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight)
+    if (maxScroll <= 0) throw new Error(`${tag}: no scrollable content at ${site.url}`)
     const distance = Math.min(site.distance[formatName], maxScroll)
     const holdFrames = Math.round(site.hold * FPS)
     const scrollFrames = Math.round(site.seconds * FPS)
@@ -120,6 +130,7 @@ async function capture(browser, site, formatName) {
     }
 
     const target = join("public", "cases", site.slug)
+    mkdirSync(target, { recursive: true })
     const seconds = total / FPS
     const scale = `scale=${format.out.width}:${format.out.height}:flags=lanczos`
     console.log(`• ${tag}: encoding`)
@@ -133,7 +144,7 @@ async function capture(browser, site, formatName) {
       "-movflags", "+faststart",
       join(target, `${format.file}.mp4`),
     ])
-    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", join(dir, "00000.jpg"), "-vf", scale, "-q:v", "3", join(target, `${format.file}-poster.jpg`)])
+    execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", join(dir, "00000.jpg"), "-vf", scale, "-q:v", "3", join(target, format.mobile ? "scroll-mobile-poster.jpg" : "scroll-poster.jpg")])
     console.log(`✓ ${tag}: ${target}/${format.file}.mp4 (${seconds.toFixed(1)}s)`)
   } finally {
     await context.close()

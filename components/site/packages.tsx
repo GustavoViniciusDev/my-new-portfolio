@@ -8,15 +8,15 @@ export function Packages() {
     <section id="planos" aria-labelledby="planos-title" className="scroll-mt-16 mx-gutter my-[6vh] panel px-[clamp(1.25rem,4vw,4rem)] py-[10vh]">
       <SectionHeading index="04" label={packages.label} title={packages.title} intro={packages.intro} id="planos-title" />
 
-      <ul className="mt-[8vh] grid gap-4 lg:grid-cols-3 lg:items-stretch">
+      <ul className="mt-[8vh] grid gap-4 xl:grid-cols-3 xl:items-stretch">
         {packages.items.map((pack) => (
           <li
             key={pack.name}
             data-package
             data-spot=""
             className={cn(
-              "spot [--spot-color:rgb(255_106_26/0.13)] [--spot-size:340px] transition-colors duration-300 hover:border-accent/35 relative flex flex-col gap-8 rounded-card border p-6 md:p-8",
-              pack.featured ? "border-accent/60 bg-[#1d1d22] lg:-my-4 lg:py-12" : "border-line bg-surface-2",
+              "spot [--spot-color:rgb(255_106_26/0.13)] [--spot-size:340px] transition-colors duration-300 hover:border-accent/35 relative flex flex-col gap-8 rounded-card border p-4 sm:p-6 xl:p-8",
+              pack.featured ? "border-accent/60 bg-[#1d1d22] xl:-my-4 xl:py-12" : "border-line bg-surface-2",
             )}
           >
             {pack.featured && "badge" in pack ? (

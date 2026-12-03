@@ -143,17 +143,6 @@ export const home = {
   bottomText: "Direção de arte, 3D e movimento para marcas que querem ser lembradas.",
   chapters: ["Mesa", "Mergulho", "Fita", "Galeria"],
   galleryLabel: "Galeria",
-  badge: {
-    title: ["DEV", "CARD"],
-    year: "2026",
-    role: "DESIGN // 3D // MOTION // DEV",
-    rows: [
-      ["NOME", "GUSTAVO VINICIUS"],
-      ["FOCO", "SITES · 3D · MOTION"],
-      ["BASE", `${site.city.toUpperCase()}, ${site.region}`],
-      ["STACK", "NEXT · THREE · GSAP"],
-    ],
-  },
   caseCta: "Ver case",
   conceptCta: "Ver conceito",
 }

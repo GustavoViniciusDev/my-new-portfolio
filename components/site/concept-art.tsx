@@ -13,7 +13,12 @@ const copy: Record<ConceptStyle, { title: string; sub: string; menu: string[] }>
 
 /** Typographic poster of a concept site in its own visual language (placeholder until Phase 7 captures). */
 export function ConceptArt({ project, className }: { project: Project; className?: string }) {
-  if (!project.concept) return null
+  if (!project.concept) {
+    if (!project.image) return null
+    // A real case without a screen recording yet: its live-site screenshot.
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={project.image.desktop} alt={`Página inicial do site ${project.name}`} loading="lazy" decoding="async" className={cn("block size-full object-cover object-top", className)} />
+  }
   const style = project.concept.style
   const text = copy[style]
 

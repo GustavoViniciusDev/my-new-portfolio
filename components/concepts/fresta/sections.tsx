@@ -303,7 +303,7 @@ export function Process() {
         gsap.utils.toArray<HTMLElement>("[data-step]").forEach((step) => {
           gsap.from(step, {
             autoAlpha: 0,
-            x: 24,
+            x: 16,
             duration: 0.9,
             scrollTrigger: { trigger: step, start: "top 80%", once: true },
           });
@@ -504,7 +504,7 @@ export function Outro() {
           )}
         >
           <span>Conceito fictício · fotos Pexels</span>
-          <Link href="/#conceitos" className={styles.back}>
+          <Link href="/#projetos" className={styles.back}>
             ← Site por Gustavo Vinicius
           </Link>
         </div>
