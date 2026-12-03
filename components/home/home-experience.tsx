@@ -68,6 +68,8 @@ function Stage({ onFail }: { onFail: () => void }) {
       progress: q("progress"),
       bottom: q("bottom"),
       veil: q("veil"),
+      ring: q("ring"),
+      solid: q("solid"),
       glow: q("glow"),
     }
     const chapters = [...stage.querySelectorAll<HTMLElement>("[data-chapter]")]
@@ -139,13 +141,21 @@ function Stage({ onFail }: { onFail: () => void }) {
     window.addEventListener("pointercancel", onUp)
 
     // Track geometry is cached on resize, so the per-frame read is scrollY only (no forced layout).
+    // Mobile toolbars grow and shrink the viewport during the first swipe. Treat those as noise: the
+    // scroll math keeps the tallest height seen at this width, so p never jumps under the finger.
     let trackTop = 0
     let trackRun = 1
+    let viewW = 0
+    let viewH = 0
     const measure = () => {
+      if (window.innerWidth !== viewW) {
+        viewW = window.innerWidth
+        viewH = window.innerHeight
+      } else viewH = Math.max(viewH, window.innerHeight)
       let y = 0
       for (let n: HTMLElement | null = track; n; n = n.offsetParent as HTMLElement | null) y += n.offsetTop
       trackTop = y
-      trackRun = Math.max(1, track.offsetHeight - window.innerHeight)
+      trackRun = Math.max(1, track.offsetHeight - viewH)
     }
     const readScroll = () => {
       target = clamp((window.scrollY - trackTop) / trackRun)
@@ -171,12 +181,17 @@ function Stage({ onFail }: { onFail: () => void }) {
 
       // One continuous move: the camera pushes into the screen, the iris closes before the video is
       // blown up past its resolution, and opens again on the headline. No cut, no zoomed pixels.
+      // Composited only (transform + opacity): a soft vignette tightens around the screen, goes black for
+      // a beat, then rushes outward past the edges while the view settles from a slight zoom.
       const close = inOutCubic(span(pp, TL.irisClose))
-      const open = inOutCubic(span(pp, TL.irisOpen))
-      const iris = open > 0 ? mix(0, 150, open) : mix(150, 0, close)
-      el.veil.style.setProperty("--iris", `${iris}%`)
-      el.veil.style.visibility = iris >= 150 ? "hidden" : "visible"
-      canvas.style.transform = open > 0 ? `scale(${mix(1.14, 1, open)})` : `scale(${1 + close * 0.14})`
+      const open = smooth(span(pp, TL.irisOpen))
+      const opening = open > 0
+      const ring = opening ? mix(0.55, 3.4, outCubic(open)) : mix(2.8, 0.55, close)
+      const dark = opening ? 1 - smooth(clamp(open / 0.4)) : smooth(clamp((close - 0.5) / 0.5))
+      el.ring.style.transform = `translate(-50%,-50%) scale(${ring})`
+      el.solid.style.opacity = String(dark)
+      el.veil.style.visibility = open >= 1 || (!opening && close <= 0) ? "hidden" : "visible"
+      canvas.style.transform = opening ? `scale(${mix(1.12, 1, outCubic(open))})` : `scale(${1 + close * 0.12})`
       el.bottom.style.opacity = String(Math.min(span(pp, [0.2, 0.26]), 1 - span(pp, [0.78, 0.84])))
 
       const ph = phaseOf(pp)
@@ -201,10 +216,19 @@ function Stage({ onFail }: { onFail: () => void }) {
       })
     }
 
+    // The canvas is sized to the large viewport (100lvh), so a toolbar sliding away changes nothing
+    // here; only a real resize reallocates the WebGL buffers.
+    let sceneW = 0
+    let sceneH = 0
     const resize = () => {
       measure()
       if (!scene) return
-      scene.resize(stage.clientWidth, stage.clientHeight)
+      const w = canvas.clientWidth
+      const h = canvas.clientHeight
+      if (w === sceneW && h === sceneH) return
+      sceneW = w
+      sceneH = h
+      scene.resize(w, h)
       placeLinks()
       lastP = -1
     }
@@ -279,16 +303,19 @@ function Stage({ onFail }: { onFail: () => void }) {
         ...extras,
       ]
       try {
-        // The phone beside the laptop shows the same case as the laptop screen, in its mobile layout.
-        const lead = gallery[0].media
-        const phone = lead ? { src: lead.mobileVideo, poster: lead.mobilePoster } : undefined
-        scene = createGalleryScene(canvas, items, { reduced: false, phone, projectCount: gallery.length })
+        // Each visit, the laptop and the phone beside it play a random project (the same one, in its
+        // desktop and mobile layouts).
+        const withMedia = gallery.flatMap((pr, i) => (pr.media ? [i] : []))
+        const lead = withMedia[Math.floor(Math.random() * withMedia.length)] ?? 0
+        const media = gallery[lead].media
+        const phone = media ? { src: media.mobileVideo, poster: media.mobilePoster } : undefined
+        scene = createGalleryScene(canvas, items, { reduced: false, phone, lead, projectCount: gallery.length })
       } catch {
         failRef.current()
         return
       }
       resize()
-      ro.observe(stage)
+      ro.observe(canvas)
       io.observe(track)
       document.addEventListener("visibilitychange", onVisibility)
       setRunning(true)
@@ -413,7 +440,10 @@ function Stage({ onFail }: { onFail: () => void }) {
 
         <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
         {/* Iris for the one-shot move into the screen (plano-sequência): closes on the device, opens on the headline. */}
-        <div data-el="veil" className={styles.veil} aria-hidden="true" />
+        <div data-el="veil" className={styles.veil} aria-hidden="true">
+          <div data-el="ring" className={styles.veilRing} />
+          <div data-el="solid" className={styles.veilSolid} />
+        </div>
 
         <div data-el="script" className={styles.script} aria-hidden="true">
           <p data-in="script" className={styles.pre}>
