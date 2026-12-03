@@ -98,6 +98,39 @@
   .clear.gl-on .clear-text{opacity:0}
   .clear-facts{position:absolute; left:0; right:0; bottom:9vh; display:flex; justify-content:center; gap:clamp(18px,4vw,60px); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:rgba(243,240,234,.6)}
   .clear-facts span::before{content:"●"; color:#8fa394; margin-right:10px; font-size:8px; vertical-align:2px}
+  .stats{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; padding:12vh 0; border-bottom:1px solid var(--line)}
+  .stat b{display:block; font-family:Inter, sans-serif; font-weight:200; font-size:clamp(48px,6vw,96px); letter-spacing:-.04em; line-height:1}
+  .stat span{display:block; margin-top:12px; font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--mute); max-width:20ch}
+  .place{display:grid; grid-template-columns:1.25fr 1fr; gap:clamp(14px,2vw,28px); margin-top:6vh; align-items:end}
+  .place .frame{aspect-ratio:4/3} .place-in .frame{aspect-ratio:4/5}
+  .place figcaption{display:flex; gap:14px; align-items:baseline; margin-top:14px; font-size:13px; color:var(--mute)}
+  .place figcaption b{font-family:"Instrument Serif", serif; font-weight:400; font-size:24px; color:var(--ink)}
+  .place-facts{display:flex; flex-wrap:wrap; gap:10px; margin-top:4vh}
+  .place-facts span{font-size:12px; padding:9px 14px; border:1px solid var(--line); border-radius:99px; color:var(--mute)}
+  .reviews{padding:16vh 0 8vh}
+  .g-badge{display:flex; align-items:center; gap:12px; padding:12px 18px; border:1px solid var(--line); border-radius:99px}
+  .g-badge b{font-family:Inter, sans-serif; font-weight:300; font-size:30px; letter-spacing:-.03em} .g-badge small{font-size:11px; color:var(--mute); letter-spacing:.06em}
+  .stars{display:flex; gap:2px; color:#b8964e}
+  .rev-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,2vw,28px); margin-top:6vh}
+  .rev{padding:28px; border-radius:18px; background:#fff; border:1px solid var(--line); display:flex; flex-direction:column; gap:22px}
+  .rev p{font-family:"Instrument Serif", serif; font-size:clamp(21px,1.8vw,26px); line-height:1.25; flex:1}
+  .who{display:flex; align-items:center; gap:12px} .av{width:40px; height:40px; border-radius:50%; background:var(--deep); color:var(--deep-ink); display:flex; align-items:center; justify-content:center; font-family:"Instrument Serif", serif; font-size:20px}
+  .who b{display:block; font-size:14px; font-weight:500} .who small{font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--sage)}
+  .note{margin-top:20px; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--mute)}
+  .blog{padding:10vh 0}
+  .post-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:clamp(14px,2vw,28px); margin-top:6vh}
+  .post{display:flex; flex-direction:column; gap:18px; padding:26px 0 30px; border-top:1px solid var(--ink); text-decoration:none; color:var(--ink)}
+  .post .cat{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage)}
+  .post h3{font-size:clamp(26px,2.4vw,36px); line-height:1.1; font-weight:400; transition:transform .5s cubic-bezier(.22,1,.36,1)}
+  .post .read{font-size:13px; color:var(--mute)} .post .read i{font-style:normal; display:inline-block; transition:transform .4s}
+  .post:hover h3{transform:translateX(6px)} .post:hover .read i{transform:translateX(5px)}
+  .hdr-right{display:flex; align-items:center; gap:14px}
+  .hdr-ig{display:flex; width:40px; height:40px; border-radius:50%; align-items:center; justify-content:center; border:1px solid var(--line); color:inherit; transition:background .3s}
+  .hdr-ig:hover{background:rgba(27,33,29,.06)}
+  .ig{display:inline-flex; align-items:center; gap:10px; margin-top:26px; color:var(--deep-ink); text-decoration:none; font-size:14px; padding:10px 16px; border:1px solid rgba(243,240,234,.25); border-radius:99px}
+  .map{position:relative; margin-top:10vh; height:clamp(260px,40vh,420px); border-radius:18px; overflow:hidden; border:1px solid rgba(243,240,234,.15)}
+  .map iframe{width:100%; height:100%; border:0; filter:grayscale(1) contrast(.95) brightness(.85)}
+  .map-pin{position:absolute; left:18px; top:18px; padding:8px 14px; border-radius:99px; background:var(--deep-ink); color:var(--deep); font-size:12px; letter-spacing:.06em}
   .details{padding:16vh 0; background:var(--bg)}
   .detail-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:6vh; border-top:1px solid var(--line)}
   .detail-grid>div{padding:34px 28px 38px 0; border-bottom:1px solid var(--line)}
@@ -220,7 +253,9 @@
     .visit-stage{grid-template-columns:1fr; grid-template-rows:55% 45%}
     .visit-copy{padding:26px 6vw 30px; justify-content:flex-start} .visit-steps{margin-top:16px; min-height:0; flex:1} .visit-steps h2{font-size:12vw} .visit-steps p{font-size:15px; margin-top:12px} .visit-steps small{margin-top:14px}
     .visit-bar{margin-top:auto}
-    .detail-grid{grid-template-columns:1fr 1fr} .hero-foot span:first-child{display:none}
+    .detail-grid{grid-template-columns:1fr 1fr}
+    .stats{grid-template-columns:1fr 1fr; row-gap:40px; padding:9vh 0} .place{grid-template-columns:1fr} .place-in .frame{aspect-ratio:4/3}
+    .rev-grid,.post-grid{grid-template-columns:1fr} .g-badge{align-self:flex-start} .hdr-ig{display:none} .hero-foot span:first-child{display:none}
     .hero-type{top:104px} .hero-type .l1{font-size:12.4vw} .hero-type .l2{font-size:16vw}
     .hero-window{box-shadow:0 20px 50px rgba(27,33,29,.2)}
     .hero-side{left:6vw; right:6vw; max-width:none; bottom:64px} .hero-side p{display:none}
@@ -235,8 +270,9 @@
 <div id="loader"><div class="logo">Alva<small>Odontologia</small></div><div class="bar"><i></i></div></div>
 <header>
   <a class="logo" href="#">Alva<small>Odontologia</small></a>
-  <nav class="links"><a href="#visita">Primeira visita</a><a href="#tratamentos">Tratamentos</a><a href="#clinica">A clínica</a><a href="#duvidas">Dúvidas</a></nav>
-  <a class="btn" href="#agendar">Agendar avaliação <i class="arr"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+  <nav class="links"><a href="#visita">Primeira visita</a><a href="#tratamentos">Tratamentos</a><a href="#clinica">A clínica</a><a href="#depoimentos">Depoimentos</a><a href="#blog">Blog</a></nav>
+  <div class="hdr-right"><a class="hdr-ig" href="#" onclick="return false" aria-label="Instagram da clínica"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a class="btn" href="#agendar">Agendar avaliação <i class="arr"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
+</div>
 </header>
 
 <section class="hero" id="topo">
@@ -249,6 +285,13 @@
     <div class="hero-side"><p>Uma casa para poucos pacientes por vez.</p><a class="btn" href="#agendar">Agendar avaliação <i class="arr"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
     <div class="hero-foot"><span>Implantes · Lentes · Alinhadores</span><span class="scrollcue">Role<i></i></span></div>
   </div>
+</section>
+
+<section class="stats wrap">
+  <div class="stat up"><b data-count="15">0</b><span>anos de clínica</span></div>
+  <div class="stat up"><b data-count="4800" data-fmt="k">0</b><span>pacientes atendidos</span></div>
+  <div class="stat up"><b data-count="49" data-fmt="dec">0</b><span>nota no Google · 320 avaliações</span></div>
+  <div class="stat up"><b data-count="3">0</b><span>especialistas na mesma equipe</span></div>
 </section>
 
 <section class="visit" id="visita">
@@ -313,13 +356,12 @@
   </section>
 
   <section id="clinica" class="clinic wrap">
-    <div class="sec-head up"><div><div class="eyebrow">A clínica</div><h2 class="serif">A casa Alva</h2></div><p>Uma casa no Jardim Europa, com luz natural em todas as salas.</p></div>
-    <div class="gallery">
-      <div class="a"><div class="frame reveal" data-hover style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1704455306251-b4634215d98f?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">recepção</div></div><div class="caption">Sala de avaliação</div></div>
-      <div class="b"><div class="frame reveal" data-hover style="aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">espera</div></div><div class="caption">Sala com claraboia</div></div>
-      <div class="c"><div class="frame reveal" data-hover style="aspect-ratio:2/3"><img src="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">instrumentos</div></div><div class="caption">Instrumental</div></div>
-      <div class="d"><div class="frame reveal" data-hover style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">consultório</div></div><div class="caption">Sala de procedimentos</div></div>
+    <div class="sec-head up"><div><div class="eyebrow">A clínica</div><h2 class="serif">A casa Alva</h2></div><p>Uma casa no Jardim Europa, com estacionamento e luz natural em todas as salas.</p></div>
+    <div class="place">
+      <figure class="place-out"><div class="frame reveal" data-hover><img src="https://images.unsplash.com/photo-1597807037496-c56a1d8bc29a?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1597807037496-c56a1d8bc29a?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1597807037496-c56a1d8bc29a?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 50vw" loading="lazy" decoding="async" alt="Fachada da clínica: prédio branco sob céu azul"></div><figcaption><b>Por fora</b>Rua Fictícia, 456 · Jardim Europa</figcaption></figure>
+      <figure class="place-in"><div class="frame reveal" data-hover><img src="https://images.unsplash.com/photo-1762625570087-6d98fca29531?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1762625570087-6d98fca29531?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1762625570087-6d98fca29531?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 50vw" loading="lazy" decoding="async" alt="Recepção e sala de espera da clínica"></div><figcaption><b>Por dentro</b>Recepção e sala de espera</figcaption></figure>
     </div>
+    <div class="place-facts up"><span>Estacionamento com manobrista</span><span>Acessível para cadeira de rodas</span><span>Café e wi-fi na espera</span></div>
   </section>
 
   <section id="equipe" class="team wrap">
@@ -329,6 +371,17 @@
       <div class="name-row"><span class="giant">RAFAEL</span><div class="card"><b class="serif">R</b><div><strong>Dr. Rafael Moura</strong><small>Lentes de porcelana</small></div></div></div>
       <div class="name-row"><span class="giant">CLARA</span><div class="card"><b class="serif">C</b><div><strong>Dra. Clara Nunes</strong><small>Ortodontia e alinhadores</small></div></div></div>
     </div>
+  </section>
+
+  <section id="depoimentos" class="reviews wrap">
+    <div class="sec-head up"><div><div class="eyebrow">Depoimentos</div><h2 class="serif">Quem já veio</h2></div><div class="g-badge"><b>4,9</b><div class="stars"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg></div><small>320 avaliações no Google</small></div></div>
+    <div class="rev-grid"><article class="rev up"><div class="stars"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg></div><p>“Eu tinha vergonha de sorrir em foto. O plano veio por escrito, com prazo, e foi exatamente o que aconteceu.”</p><div class="who"><span class="av">M</span><div><b>Marina S.</b><small>Lentes de porcelana</small></div></div></article><article class="rev up"><div class="stars"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg></div><p>“Tinha pavor de dentista. A conversa antes de qualquer exame mudou tudo. Nem senti o procedimento.”</p><div class="who"><span class="av">R</span><div><b>Roberto A.</b><small>Implante</small></div></div></article><article class="rev up"><div class="stars"><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg><svg viewBox="0 0 20 20" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M10 1.8l2.5 5.2 5.7.8-4.1 4 1 5.6L10 14.8 4.9 17.4l1-5.6-4.1-4 5.7-.8z"/></svg></div><p>“Vi a simulação do resultado antes de começar. Em nove meses estava pronto, sem surpresa no valor.”</p><div class="who"><span class="av">J</span><div><b>Júlia P.</b><small>Alinhadores</small></div></div></article></div>
+    <p class="note">Depoimentos ilustrativos · clínica fictícia</p>
+  </section>
+
+  <section id="blog" class="blog wrap">
+    <div class="sec-head up"><div><div class="eyebrow">Blog</div><h2 class="serif">Para ler antes</h2></div><p>Respostas curtas, escritas pela equipe.</p></div>
+    <div class="post-grid"><a class="post up" href="#" onclick="return false"><span class="cat">Lentes de porcelana</span><h3 class="serif">Lente de contato dental desgasta o dente?</h3><span class="read">Leitura de 4 min <i>→</i></span></a><a class="post up" href="#" onclick="return false"><span class="cat">Implantes</span><h3 class="serif">Quanto tempo dura um implante, de verdade</h3><span class="read">Leitura de 6 min <i>→</i></span></a><a class="post up" href="#" onclick="return false"><span class="cat">Clareamento</span><h3 class="serif">Clareamento sem sensibilidade: o que muda no protocolo</h3><span class="read">Leitura de 5 min <i>→</i></span></a></div>
   </section>
 
   <section id="duvidas" class="faq wrap">
@@ -347,6 +400,7 @@
     <div class="book-grid">
       <div class="up">
         <a class="wa" href="#agendar" onclick="return false">Conversar no WhatsApp <span>→</span></a>
+        <a class="ig" href="#" onclick="return false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg><span>@alvaodontologia</span></a>
         <div class="info"><b>Endereço</b>Rua Fictícia, 456 · Jardim Europa · São Paulo<b>Horário</b>Segunda a sexta, 8h às 20h · Sábado, 8h às 13h<b>Responsável técnica</b>Dra. Helena Prado · CRO-SP 000000 (fictício)</div>
       </div>
       <form class="up" id="form" onsubmit="event.preventDefault(); document.getElementById('sent').textContent='Recebemos seu pedido. Entraremos em contato em breve. (demonstração)'; this.reset();">
@@ -357,6 +411,7 @@
         <div class="sent" id="sent"></div>
       </form>
     </div>
+    <div class="map"><iframe title="Mapa: Jardim Europa, São Paulo" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Jardim+Europa,+S%C3%A3o+Paulo+-+SP&z=15&output=embed"></iframe><span class="map-pin">Alva · Jardim Europa</span></div>
     <div class="wordmark serif" aria-hidden="true">Alva</div>
     <div class="legal"><span>© 2026 Alva Odontologia · clínica fictícia</span><span>Site conceitual · fotos temporárias do Unsplash</span></div>
   </footer>
@@ -476,6 +531,11 @@ if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches){
 }
 let ticking=false; addEventListener("scroll",()=>{ if(!ticking){ ticking=true; requestAnimationFrame(()=>{ heroFx(); visitFx(); clearFx(); teamFx(); headerFx(); ticking=false; }); } },{passive:true}); addEventListener("resize",()=>{ heroFx(); clearFx(); }); heroFx(); visitFx(); clearFx(); teamFx(); headerFx();
 setTimeout(()=>document.getElementById("loader").classList.add("done"),400);
+// números contam até o valor
+const fmt=(el,v)=>{ const f=el.dataset.fmt; el.textContent = f==="k" ? (v>=1000? (v/1000).toFixed(1).replace(".",",")+" mil" : v) : f==="dec" ? (v/10).toFixed(1).replace(".",",") : v; };
+const cio=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; const el=e.target, n=+el.dataset.count, t0=performance.now(); cio.unobserve(el);
+  (function f(t){ const k=Math.min(1,(t-t0)/1600), v=Math.round(n*(1-Math.pow(1-k,3))); fmt(el,v); if(k<1) requestAnimationFrame(f); })(t0); }),{threshold:.5});
+document.querySelectorAll("[data-count]").forEach(el=>{ fmt(el,0); cio.observe(el); });
 // títulos sobem palavra por palavra
 document.querySelectorAll(".hero-type .l1, .hero-type .l2, .sec-head h2, .visit-steps h2, .book h2").forEach(h=>{ let i=0;
   const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const frag=document.createDocumentFragment();
