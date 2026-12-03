@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Alva Odontologia — Conceito</title>
 <meta name="description" content="Site conceitual para uma clínica odontológica premium: um implante em 3D se desmonta conforme a leitura.">
-<meta name="theme-color" content="#f5f2ed">
+<meta name="theme-color" content="#f8f6f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://images.unsplash.com">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
-  :root{ --bg:#f5f2ed; --ink:#1e2421; --mute:#6d746f; --sage:#7c8f80; --line:rgba(30,36,33,.14); --stone:#e7e1d6; }
+  :root{ --bg:#f8f6f2; --ink:#1b211d; --mute:#5f6862; --sage:#8fa394; --line:rgba(27,33,29,.13); --stone:#ece7df; --deep:#26302a; --deep-ink:#f3f0ea; }
   *{box-sizing:border-box; margin:0; padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--bg); color:var(--ink); font-family:Inter, system-ui, sans-serif; -webkit-font-smoothing:antialiased}
@@ -35,14 +36,15 @@
 
 
   /* hero */
-  .hero{position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden; color:#fff}
+  .hero{position:relative; height:100vh; height:100svh; min-height:560px; overflow:hidden; color:var(--ink)}
   .hero-media{position:absolute; inset:0}
-  .hero-media img{width:100%; height:100%; object-fit:cover; transform:scale(1.12); animation:heroIn 2.6s cubic-bezier(.22,1,.36,1) .2s forwards; will-change:transform}
-  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,22,20,.35) 0%, rgba(20,22,20,0) 30%, rgba(20,22,20,.05) 55%, rgba(20,22,20,.55) 100%)}
-  @keyframes heroIn{to{transform:scale(1)}}
+  .hero-media img{width:100%; height:100%; object-fit:cover; opacity:0; animation:fadeIn 1.4s ease .15s forwards}
+  .hero::after{content:""; position:absolute; inset:0; background:linear-gradient(90deg, rgba(248,246,242,.92) 0%, rgba(248,246,242,.55) 38%, rgba(248,246,242,0) 65%)}
+  @keyframes fadeIn{to{opacity:1}}
   .hero-copy{position:absolute; left:0; right:0; bottom:clamp(90px,16vh,170px); z-index:2}
   .hero-copy h1{font-size:clamp(56px,9vw,150px); line-height:.9; letter-spacing:-.015em; margin-top:18px}
-  .hero-copy h1 em{font-style:italic}
+  .hero-copy h1 em{font-style:italic; color:#5d7364}
+  .hero-copy .btn{margin-top:34px}
   .hero-copy p{max-width:40ch; margin-top:22px; font-size:15.5px; line-height:1.65; opacity:.9}
   .hero-copy>*{opacity:0; transform:translateY(22px); animation:rise 1.3s cubic-bezier(.22,1,.36,1) forwards}
   .hero-copy>*:nth-child(1){animation-delay:.9s} .hero-copy>*:nth-child(2){animation-delay:1.05s} .hero-copy>*:nth-child(3){animation-delay:1.25s}
@@ -51,32 +53,33 @@
   .scrollcue{display:flex; align-items:center; gap:10px} .scrollcue i{width:40px; height:1px; background:currentColor; transform-origin:left; animation:cue 2.2s ease-in-out infinite}
   @keyframes cue{0%{transform:scaleX(0)}50%{transform:scaleX(1)}100%{transform:scaleX(0); transform-origin:right}}
   .eyebrow.light{color:rgba(255,255,255,.85)}
+  header.over-deep{color:var(--deep-ink); background:rgba(38,48,42,.82)!important; border-color:rgba(243,240,234,.1)!important} header.over-deep .logo small{color:rgba(243,240,234,.6)} header.over-deep .btn{background:var(--deep-ink); color:var(--deep)}
   header.on-dark:not(.solid){color:#fff} header.on-dark:not(.solid) .logo small{color:rgba(255,255,255,.75)} header.on-dark:not(.solid) .btn{background:#fff; color:var(--ink)}
 
   /* primeira visita */
-  .visit{position:relative; height:520vh}
+  .visit{position:relative; height:400vh; background:var(--deep); color:var(--deep-ink)}
   .visit-stage{position:sticky; top:0; height:100vh; height:100svh; display:grid; grid-template-columns:1.25fr 1fr; overflow:hidden}
-  .visit-media{position:relative; overflow:hidden; background:var(--stone)}
-  .visit-media figure{position:absolute; inset:0; clip-path:inset(100% 0 0 0); transition:clip-path 1.2s cubic-bezier(.77,0,.18,1)}
-  .visit-media figure.on{clip-path:inset(0 0 0 0)} .visit-media figure.past{clip-path:inset(0 0 0 0)}
-  .visit-media img{width:100%; height:100%; object-fit:cover; transform:scale(1.14); transition:transform 2.4s cubic-bezier(.22,1,.36,1)}
-  .visit-media figure.on img{transform:scale(1.02)}
+  .visit-media{position:relative; overflow:hidden; background:#1c241f}
+  .visit-media figure{position:absolute; inset:0; clip-path:inset(100% 0 0 0); will-change:clip-path}
+  .visit-media figure:first-child{clip-path:inset(0 0 0 0)}
+  .visit-media img{width:100%; height:100%; object-fit:cover; transform:scale(1.1); will-change:transform}
   .visit-copy{position:relative; display:flex; flex-direction:column; justify-content:center; padding:12vh clamp(28px,5vw,90px) 10vh}
-  .visit-steps{position:relative; margin-top:5vh; min-height:330px}
+  .visit-steps{position:relative; margin-top:5vh; min-height:280px}
   .visit-steps article{position:absolute; inset:0; opacity:0; transform:translateY(24px); transition:opacity .7s, transform .9s cubic-bezier(.22,1,.36,1); pointer-events:none}
   .visit-steps article.on{opacity:1; transform:none}
   .visit-steps .num{font-size:12px; letter-spacing:.2em; color:var(--sage)}
+  .visit .eyebrow{color:rgba(243,240,234,.6)}
   .visit-steps h2{font-size:clamp(46px,5vw,84px); line-height:.95; margin-top:14px}
-  .visit-steps p{margin-top:22px; font-size:16px; line-height:1.7; color:var(--mute); max-width:36ch}
-  .visit-steps small{display:inline-block; margin-top:24px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; padding:7px 12px; border:1px solid var(--line); border-radius:99px}
-  .visit-bar{height:1px; background:var(--line); margin-top:4vh; max-width:360px} .visit-bar i{display:block; height:100%; background:var(--ink); transform-origin:left; transform:scaleX(0)}
+  .visit-steps p{margin-top:22px; font-size:17px; line-height:1.6; color:rgba(243,240,234,.72); max-width:30ch}
+  .visit-steps small{display:inline-block; margin-top:24px; font-size:11px; letter-spacing:.2em; text-transform:uppercase; padding:7px 12px; border:1px solid rgba(243,240,234,.25); border-radius:99px; color:rgba(243,240,234,.8)}
+  .visit-bar{height:1px; background:rgba(243,240,234,.2); margin-top:4vh; max-width:360px} .visit-bar i{display:block; height:100%; background:var(--deep-ink); transform-origin:left; transform:scaleX(0)}
 
   .statement{padding:22vh 0 16vh}
   .statement p{font-size:clamp(32px,4vw,62px); line-height:1.12; max-width:24ch}
   .statement .actions{display:flex; gap:12px; margin-top:44px; flex-wrap:wrap}
 
-  .details{padding:16vh 0; background:#ebe6dd}
-  .detail-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:0; margin-top:6vh; border-top:1px solid var(--line)}
+  .details{padding:16vh 0; background:var(--bg)}
+  .detail-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:6vh; border-top:1px solid var(--line)}
   .detail-grid>div{padding:34px 28px 38px 0; border-bottom:1px solid var(--line)}
   .detail-grid b{font-family:"Instrument Serif", serif; font-weight:400; font-size:clamp(26px,2.4vw,36px); display:block}
   .detail-grid p{margin-top:10px; font-size:14.5px; line-height:1.65; color:var(--mute); max-width:30ch}
@@ -93,7 +96,7 @@
   /* seções */
   main{position:relative; background:var(--bg)}
   .frame{position:relative; overflow:hidden; background:var(--stone); border-radius:4px}
-  .frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.08); transition:transform 1.8s cubic-bezier(.2,.7,.2,1)}
+  .frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.04); transition:transform 1.6s cubic-bezier(.22,1,.36,1)}
   .frame.in img{transform:scale(1)}
   .frame .ph{position:absolute; inset:0; display:none; align-items:center; justify-content:center; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:var(--mute); background:linear-gradient(135deg,#ece6db,#dfd8cb)}
   .frame.missing .ph{display:flex} .frame.missing img{display:none}
@@ -134,7 +137,11 @@
   .doc .role{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); margin-top:6px}
   .doc p{font-size:14px; line-height:1.7; color:var(--mute); margin-top:14px}
 
-  .book{padding:18vh 0 8vh; border-top:1px solid var(--line)}
+  .book{padding:18vh 5vw 8vh; width:auto; max-width:none; margin:0; background:var(--deep); color:var(--deep-ink)}
+  .book>*{max-width:1320px; margin-left:auto; margin-right:auto}
+  .book .eyebrow{color:rgba(243,240,234,.6)} .book .info{color:rgba(243,240,234,.7)} .book .info b{color:var(--deep-ink)}
+  .book form label{color:rgba(243,240,234,.6)} .book form input,.book form select{color:var(--deep-ink); border-color:rgba(243,240,234,.25)} .book form select option{color:#000}
+  .book .btn{background:var(--deep-ink); color:var(--deep)} .book .legal{color:rgba(243,240,234,.5)} .book .wa{background:#8fa394; color:#1b211d}
   .book h2{font-size:clamp(52px,9vw,150px); line-height:.9; margin-top:20px}
   .book-grid{display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,5vw,90px); margin-top:8vh; align-items:start}
   .book .wa{display:inline-flex; align-items:center; gap:14px; padding:20px 28px; border-radius:99px; background:var(--sage); color:#fff; text-decoration:none; font-size:16px; transition:transform .3s, background .3s}
@@ -168,7 +175,8 @@
     .visit-stage{grid-template-columns:1fr; grid-template-rows:55% 45%}
     .visit-copy{padding:26px 6vw 30px; justify-content:flex-start} .visit-steps{margin-top:16px; min-height:0; flex:1} .visit-steps h2{font-size:12vw} .visit-steps p{font-size:15px; margin-top:12px} .visit-steps small{margin-top:14px}
     .visit-bar{margin-top:auto}
-    .detail-grid{grid-template-columns:1fr} .hero-foot span:first-child{display:none}
+    .detail-grid{grid-template-columns:1fr 1fr} .hero-foot span:first-child{display:none}
+    .hero::after{background:linear-gradient(0deg, rgba(248,246,242,.96) 0%, rgba(248,246,242,.7) 38%, rgba(248,246,242,0) 68%)}
   }
 </style>
 </head>
@@ -181,11 +189,11 @@
 </header>
 
 <section class="hero">
-  <div class="hero-media"><img src="https://images.unsplash.com/photo-1783685157642-ec5a1b54b922?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1783685157642-ec5a1b54b922?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1783685157642-ec5a1b54b922?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="Banco de pedra e sombras de folhas em uma parede clara" fetchpriority="high"></div>
+  <div class="hero-media"><img src="https://images.unsplash.com/photo-1601993957728-1e56ab70c5a8?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1601993957728-1e56ab70c5a8?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1601993957728-1e56ab70c5a8?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" decoding="async" alt="Escada minimalista de concreto branco com um vaso" fetchpriority="high"></div>
   <div class="hero-copy wrap">
-    <div class="eyebrow light">Jardim Europa · São Paulo</div>
+    <div class="eyebrow">Jardim Europa · São Paulo</div>
     <h1 class="serif">Odontologia<br>sem <em>pressa.</em></h1>
-    <p>Uma casa pensada para receber poucos pacientes por vez. Do primeiro café ao último ajuste, cada etapa tem seu tempo.</p>
+    <a class="btn" href="#agendar">Agendar avaliação</a>
   </div>
   <div class="hero-foot wrap"><span>Implantes · Lentes de porcelana · Alinhadores</span><span class="scrollcue">Role<i></i></span></div>
 </section>
@@ -193,20 +201,20 @@
 <section class="visit" id="visita">
   <div class="visit-stage">
     <div class="visit-media">
-      <figure data-i="0"><img src="https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="Poltrona e vaso em sala clara"></figure>
-      <figure data-i="1"><img src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="Dentista conversando com paciente"></figure>
-      <figure data-i="2"><img src="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="Espelho e sonda odontológica sobre superfície branca"></figure>
-      <figure data-i="3"><img src="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="Implante e coroa em mãos com luva"></figure>
-      <figure data-i="4"><img src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="Cadeira odontológica branca perto de uma janela"></figure>
+      <figure data-i="0"><img src="https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="Poltrona e vaso em sala clara"></figure>
+      <figure data-i="1"><img src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="Dentista conversando com paciente"></figure>
+      <figure data-i="2"><img src="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="Espelho e sonda odontológica sobre superfície branca"></figure>
+      <figure data-i="3"><img src="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="Implante e coroa em mãos com luva"></figure>
+      <figure data-i="4"><img src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="Cadeira odontológica branca perto de uma janela"></figure>
     </div>
     <div class="visit-copy">
       <div class="eyebrow">Sua primeira visita</div>
       <div class="visit-steps">
-        <article data-i="0"><span class="num">01</span><h2 class="serif">Chegada</h2><p>Você é recebido pelo nome, sem fila e sem prancheta. A ficha já foi preenchida pelo celular.</p><small>10 min</small></article>
-        <article data-i="1"><span class="num">02</span><h2 class="serif">Conversa</h2><p>Antes de qualquer exame, uma conversa sobre o que te incomoda e o que você espera do tratamento.</p><small>20 min</small></article>
-        <article data-i="2"><span class="num">03</span><h2 class="serif">Exame e escaneamento</h2><p>Exame clínico completo e escaneamento 3D da boca, sem moldeira e sem desconforto.</p><small>25 min</small></article>
-        <article data-i="3"><span class="num">04</span><h2 class="serif">Plano</h2><p>Você sai com o plano por escrito: etapas, prazos e valores. Sem surpresa no meio do caminho.</p><small>15 min</small></article>
-        <article data-i="4"><span class="num">05</span><h2 class="serif">Primeira sessão</h2><p>O tratamento começa só quando você aprovar o plano, no seu ritmo.</p><small>no dia que você escolher</small></article>
+        <article data-i="0"><span class="num">01</span><h2 class="serif">Chegada</h2><p>Recebido pelo nome. A ficha você já preencheu pelo celular.</p><small>10 min</small></article>
+        <article data-i="1"><span class="num">02</span><h2 class="serif">Conversa</h2><p>Antes de qualquer exame, ouvimos o que você espera.</p><small>20 min</small></article>
+        <article data-i="2"><span class="num">03</span><h2 class="serif">Exame e escaneamento</h2><p>Escaneamento 3D da boca, sem moldeira.</p><small>25 min</small></article>
+        <article data-i="3"><span class="num">04</span><h2 class="serif">Plano</h2><p>Etapas, prazos e valores por escrito.</p><small>15 min</small></article>
+        <article data-i="4"><span class="num">05</span><h2 class="serif">Primeira sessão</h2><p>Só começa quando você aprovar, no seu ritmo.</p><small>no dia que você escolher</small></article>
       </div>
       <div class="visit-bar"><i></i></div>
     </div>
@@ -214,59 +222,54 @@
 </section>
 
 <main>
-  <section class="statement wrap">
-    <p class="serif up">Poucos pacientes por dia, salas silenciosas e um plano claro antes de qualquer procedimento. É assim que a Alva trabalha desde a primeira consulta.</p>
-    <div class="actions up"><a class="btn" href="#agendar">Agendar avaliação</a><a class="btn ghost" href="#tratamentos">Ver tratamentos</a></div>
-  </section>
+  
 
   <section id="tratamentos" class="treat wrap">
-    <div class="sec-head up"><div><div class="eyebrow">Tratamentos</div><h2 class="serif">O que fazemos</h2></div><p>Do implante unitário à reabilitação completa, cada plano é feito sob medida e apresentado antes do primeiro procedimento.</p></div>
+    <div class="sec-head up"><div><div class="eyebrow">Tratamentos</div><h2 class="serif">O que fazemos</h2></div><p>Cada plano é feito sob medida e apresentado antes de começar.</p></div>
     <div class="treat-grid">
       <ul class="treat-list" id="treatList">
-        <li class="on" data-img="0"><button><span class="n">01</span><h3>Implantes</h3><span class="arrow">+</span></button><div class="desc"><div><p>Implantes de titânio com cirurgia guiada por planejamento 3D: menos tempo de cadeira e recuperação mais rápida.</p></div></div></li>
-        <li data-img="1"><button><span class="n">02</span><h3>Lentes de porcelana</h3><span class="arrow">+</span></button><div class="desc"><div><p>Facetas ultrafinas feitas à mão no laboratório, com cor e forma desenhadas para o seu rosto.</p></div></div></li>
-        <li data-img="2"><button><span class="n">03</span><h3>Alinhadores invisíveis</h3><span class="arrow">+</span></button><div class="desc"><div><p>Ortodontia sem bráquetes, com simulação do resultado final antes de começar.</p></div></div></li>
-        <li data-img="3"><button><span class="n">04</span><h3>Clareamento</h3><span class="arrow">+</span></button><div class="desc"><div><p>Protocolos combinados de consultório e caseiro, com controle de sensibilidade.</p></div></div></li>
+        <li class="on" data-img="0"><button><span class="n">01</span><h3>Implantes</h3><span class="arrow">+</span></button><div class="desc"><div><p>Cirurgia guiada por planejamento 3D e recuperação mais rápida.</p></div></div></li>
+        <li data-img="1"><button><span class="n">02</span><h3>Lentes de porcelana</h3><span class="arrow">+</span></button><div class="desc"><div><p>Facetas ultrafinas, desenhadas para o seu rosto.</p></div></div></li>
+        <li data-img="2"><button><span class="n">03</span><h3>Alinhadores invisíveis</h3><span class="arrow">+</span></button><div class="desc"><div><p>Sem bráquetes, com simulação do resultado.</p></div></div></li>
+        <li data-img="3"><button><span class="n">04</span><h3>Clareamento</h3><span class="arrow">+</span></button><div class="desc"><div><p>Consultório e caseiro, com controle de sensibilidade.</p></div></div></li>
       </ul>
       <div class="treat-view">
-        <div class="frame show"><img src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="" loading="lazy" onerror="this.parentNode.classList.add('missing')"><div class="ph">consultório</div></div>
-        <div class="frame"><img src="https://images.unsplash.com/photo-1772442364499-52f96e8fc4d4?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1772442364499-52f96e8fc4d4?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1772442364499-52f96e8fc4d4?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="" loading="lazy" onerror="this.parentNode.classList.add('missing')"><div class="ph">lentes de porcelana</div></div>
-        <div class="frame"><img src="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="" loading="lazy" onerror="this.parentNode.classList.add('missing')"><div class="ph">planejamento</div></div>
-        <div class="frame"><img src="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="" loading="lazy" onerror="this.parentNode.classList.add('missing')"><div class="ph">instrumentos</div></div>
+        <div class="frame show"><img src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">consultório</div></div>
+        <div class="frame"><img src="https://images.unsplash.com/photo-1772442364499-52f96e8fc4d4?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1772442364499-52f96e8fc4d4?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1772442364499-52f96e8fc4d4?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">lentes de porcelana</div></div>
+        <div class="frame"><img src="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1771442873035-474765b40ac6?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">planejamento</div></div>
+        <div class="frame"><img src="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">instrumentos</div></div>
       </div>
     </div>
   </section>
 
   <section id="detalhes" class="details">
     <div class="wrap">
-      <div class="sec-head up"><div><div class="eyebrow">Detalhes</div><h2 class="serif">O que muda aqui</h2></div><p>O que diferencia a experiência não é o discurso. São escolhas concretas, que você percebe já na primeira visita.</p></div>
+      <div class="sec-head up"><div><div class="eyebrow">Detalhes</div><h2 class="serif">O que muda aqui</h2></div><p>Escolhas concretas, que você percebe na primeira visita.</p></div>
       <div class="detail-grid">
-        <div class="up"><b>Um paciente por vez</b><p>A agenda tem intervalos entre consultas. Você não divide a sala de espera.</p></div>
-        <div class="up"><b>Escaneamento 3D</b><p>Moldes digitais no lugar da massa. Mais preciso e sem ânsia.</p></div>
-        <div class="up"><b>Plano por escrito</b><p>Etapas, prazos e valores definidos antes de começar.</p></div>
-        <div class="up"><b>Laboratório parceiro</b><p>Lentes e coroas feitas sob medida, com prova antes do definitivo.</p></div>
-        <div class="up"><b>Sedação consciente</b><p>Disponível para quem tem medo ou para procedimentos longos.</p></div>
-        <div class="up"><b>Retorno incluído</b><p>Revisões de acompanhamento já fazem parte do plano.</p></div>
+        <div class="up"><b>Um paciente por vez</b><p>Sem sala de espera cheia.</p></div>
+        <div class="up"><b>Escaneamento 3D</b><p>Molde digital, sem massa.</p></div>
+        <div class="up"><b>Plano por escrito</b><p>Prazos e valores antes de começar.</p></div>
+        <div class="up"><b>Sedação consciente</b><p>Para quem tem medo de dentista.</p></div>
       </div>
     </div>
   </section>
 
   <section id="clinica" class="clinic wrap">
-    <div class="sec-head up"><div><div class="eyebrow">A clínica</div><h2 class="serif">A casa Alva</h2></div><p>Uma casa no Jardim Europa reformada para receber poucos pacientes por vez, com salas silenciosas e luz natural em todos os ambientes.</p></div>
+    <div class="sec-head up"><div><div class="eyebrow">A clínica</div><h2 class="serif">A casa Alva</h2></div><p>Uma casa no Jardim Europa, com luz natural em todas as salas.</p></div>
     <div class="gallery">
-      <div class="a"><div class="frame reveal" data-hover style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="" loading="lazy" onerror="this.parentNode.classList.add('missing')"><div class="ph">recepção</div></div><div class="caption">Recepção</div></div>
-      <div class="b"><div class="frame reveal" data-hover style="aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1719760518176-e124a5bcd025?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1719760518176-e124a5bcd025?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1719760518176-e124a5bcd025?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="" loading="lazy" onerror="this.parentNode.classList.add('missing')"><div class="ph">espera</div></div><div class="caption">Sala de espera</div></div>
-      <div class="c"><div class="frame reveal" data-hover style="aspect-ratio:2/3"><img src="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="" loading="lazy" onerror="this.parentNode.classList.add('missing')"><div class="ph">instrumentos</div></div><div class="caption">Sala de procedimentos</div></div>
-      <div class="d"><div class="frame reveal" data-hover style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1800&q=75" srcset="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=900&q=75 900w, https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1800&q=75 1800w" sizes="(max-width:860px) 100vw, 60vw" alt="" loading="lazy" onerror="this.parentNode.classList.add('missing')"><div class="ph">consultório</div></div><div class="caption">Consultório</div></div>
+      <div class="a"><div class="frame reveal" data-hover style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1761330439316-72229b71798f?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">recepção</div></div><div class="caption">Recepção</div></div>
+      <div class="b"><div class="frame reveal" data-hover style="aspect-ratio:4/5"><img src="https://images.unsplash.com/photo-1719760518176-e124a5bcd025?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1719760518176-e124a5bcd025?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1719760518176-e124a5bcd025?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">espera</div></div><div class="caption">Sala de espera</div></div>
+      <div class="c"><div class="frame reveal" data-hover style="aspect-ratio:2/3"><img src="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">instrumentos</div></div><div class="caption">Sala de procedimentos</div></div>
+      <div class="d"><div class="frame reveal" data-hover style="aspect-ratio:3/2"><img src="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1728342057953-94bfad8f0e7e?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">consultório</div></div><div class="caption">Consultório</div></div>
     </div>
   </section>
 
   <section id="equipe" class="team wrap">
-    <div class="sec-head up"><div><div class="eyebrow">Equipe</div><h2 class="serif">Quem cuida</h2></div><p>Especialistas que trabalham juntos no mesmo plano, do diagnóstico à manutenção.</p></div>
+    <div class="sec-head up"><div><div class="eyebrow">Equipe</div><h2 class="serif">Quem cuida</h2></div><p>Três especialistas no mesmo plano.</p></div>
     <div class="team-grid">
-      <div class="doc up"><div class="mono">H</div><h3>Dra. Helena Prado</h3><div class="role">Reabilitação oral e implantes</div><p>Fundadora da Alva, com 18 anos de experiência em cirurgia guiada e prótese sobre implantes.</p></div>
-      <div class="doc up"><div class="mono">R</div><h3>Dr. Rafael Moura</h3><div class="role">Estética e lentes de porcelana</div><p>Responsável pelo desenho digital do sorriso e pelo laboratório de cerâmica da clínica.</p></div>
-      <div class="doc up"><div class="mono">C</div><h3>Dra. Clara Nunes</h3><div class="role">Ortodontia e alinhadores</div><p>Planeja tratamentos ortodônticos com simulação 3D do resultado antes do início.</p></div>
+      <div class="doc up"><div class="mono">H</div><h3>Dra. Helena Prado</h3><div class="role">Reabilitação oral e implantes</div></div>
+      <div class="doc up"><div class="mono">R</div><h3>Dr. Rafael Moura</h3><div class="role">Estética e lentes de porcelana</div></div>
+      <div class="doc up"><div class="mono">C</div><h3>Dra. Clara Nunes</h3><div class="role">Ortodontia e alinhadores</div></div>
     </div>
   </section>
 
@@ -280,7 +283,7 @@
       <details class="up"><summary>Tenho medo de dentista. E agora?<i></i></summary><p>Conte isso na conversa inicial. Ajustamos o ritmo, explicamos cada passo e oferecemos sedação consciente quando indicada.</p></details>
     </div>
   </section>
-  <footer id="agendar" class="book wrap">
+  <footer id="agendar" class="book">
     <div class="eyebrow up">Agendar</div>
     <h2 class="serif up">Comece pela<br>avaliação.</h2>
     <div class="book-grid">
@@ -303,6 +306,7 @@
 
 
 
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 // ---------- seções ----------
 const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{ threshold:0.15 });
@@ -311,20 +315,30 @@ document.querySelectorAll(".reveal,.up,.frame").forEach(el=>io.observe(el));
 const items=[...document.querySelectorAll("#treatList li")], views=[...document.querySelectorAll(".treat-view .frame")];
 items.forEach(li=>{ const open=()=>{ items.forEach(x=>x.classList.toggle("on", x===li)); views.forEach((v,i)=>v.classList.toggle("show", i==li.dataset.img)); };
   li.querySelector("button").addEventListener("click", open); li.addEventListener("mouseenter", ()=>{ if(matchMedia("(pointer:fine)").matches) open(); }); });
-// primeira visita: troca de etapa conforme a rolagem
+// primeira visita: cada foto sobe acompanhando a rolagem; o texto troca no meio da transição
 const visit=document.getElementById("visita"), figs=[...visit.querySelectorAll("figure")], steps=[...visit.querySelectorAll("article")], bar=visit.querySelector(".visit-bar i");
-let step=-1;
-function visitFx(){ const r=visit.getBoundingClientRect(), k=Math.max(0,Math.min(0.9999,-r.top/(r.height-innerHeight)));
-  const i=Math.floor(k*figs.length); bar.style.transform=`scaleX(${k})`;
-  if(i!==step){ step=i; figs.forEach((f,j)=>{ f.classList.toggle("on", j===i); f.classList.toggle("past", j<i); f.style.zIndex = j===i ? 3 : (j<i ? 1 : 2); });
-    steps.forEach((s,j)=>s.classList.toggle("on", j===i)); } }
+const imgsV=figs.map(f=>f.querySelector("img")); let step=-1;
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+function visitFx(){ const r=visit.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return;
+  const k=Math.max(0,Math.min(1,-r.top/(r.height-innerHeight))), n=figs.length, x=k*(n-1);
+  figs.forEach((f,i)=>{ if(i===0) return; const t=ease(Math.max(0,Math.min(1,(x-(i-1))/0.85))); f.style.clipPath=`inset(${(1-t)*100}% 0 0 0)`; });
+  imgsV.forEach((im,i)=>{ const d=Math.max(-1,Math.min(1,x-i)); im.style.transform=`scale(${1.06-0.06*Math.max(0,1-Math.abs(d))}) translateY(${d*-3}%)`; });
+  bar.style.transform=`scaleX(${k})`;
+  const i=Math.min(n-1,Math.round(x)); if(i!==step){ step=i; steps.forEach((s,j)=>s.classList.toggle("on", j===i)); } }
 const hdr=document.querySelector("header"), hero=document.querySelector(".hero");
-function headerFx(){ const hb=hero.getBoundingClientRect().bottom; hdr.classList.toggle("on-dark", hb>80); hdr.classList.toggle("solid", hb<=80); }
-addEventListener("scroll",()=>{ visitFx(); headerFx(); },{passive:true}); visitFx(); headerFx();
+function headerFx(){ const hb=hero.getBoundingClientRect().bottom, vr=visit.getBoundingClientRect(); hdr.classList.toggle("solid", hb<=80); hdr.classList.toggle("over-deep", vr.top<=60 && vr.bottom>60); }
+// rolagem suave
+let lenis=null;
+if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  lenis=new Lenis({ lerp:0.085, smoothWheel:true, syncTouch:false });
+  (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
+  document.documentElement.style.scrollBehavior="auto";
+}
+let ticking=false; addEventListener("scroll",()=>{ if(!ticking){ ticking=true; requestAnimationFrame(()=>{ visitFx(); headerFx(); ticking=false; }); } },{passive:true}); visitFx(); headerFx();
 setTimeout(()=>document.getElementById("loader").classList.add("done"),400);
 // links internos
 document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#"]'); if(!a || a.getAttribute("onclick")) return; e.preventDefault();
-  const id=a.getAttribute("href").slice(1); if(!id){ scrollTo({top:0,behavior:"smooth"}); return; } document.getElementById(id)?.scrollIntoView({behavior:"smooth"}); });
+  const id=a.getAttribute("href").slice(1); if(!id){ lenis ? lenis.scrollTo(0) : scrollTo({top:0,behavior:"smooth"}); return; } const el=document.getElementById(id); if(!el) return; if(lenis) lenis.scrollTo(el,{offset:-60, duration:1.4}); else el.scrollIntoView({behavior:"smooth"}); });
 // cursor
 const cur=document.getElementById("cursor"); let mx=-99,my=-99,cx=-99,cy=-99;
 if (matchMedia("(pointer:fine)").matches){ addEventListener("mousemove",e=>{ mx=e.clientX; my=e.clientY; });
