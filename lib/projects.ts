@@ -98,7 +98,14 @@ export const concepts: Project[] = [
       "Clínica odontológica premium: a primeira visita contada em etapas, um clareamento que acontece no scroll e agendamento direto pelo WhatsApp.",
     concept: { style: "alva", language: "Pedra clara, verde-oliva e luz natural", effect: "Clareamento em WebGL + jornada em etapas" },
     ownPage: true,
-    cover: "https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=960&h=1200&q=75",
+    media: {
+      video: "/cases/alva/scroll-720p.mp4",
+      poster: "/cases/alva/scroll-poster.jpg",
+      still: "/cases/alva/scroll-poster.jpg",
+      mobileVideo: "/cases/alva/scroll-mobile.mp4",
+      mobilePoster: "/cases/alva/scroll-mobile-poster.jpg",
+    },
+    cover: "/concepts/alva/capa.jpg",
   },
 ]
 

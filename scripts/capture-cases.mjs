@@ -13,7 +13,7 @@
  * Output per case (seamless loops):
  *   desktop: public/cases/<slug>/scroll-720p.mp4 + scroll-poster.jpg  (laptop screen, case pages)
  *   mobile:  public/cases/<slug>/scroll-mobile.mp4 + scroll-mobile-poster.jpg  (phone screen)
- * For Solum, start the portfolio locally or set PORTFOLIO_URL to its origin.
+ * For Solum and Alva, start the portfolio locally or set PORTFOLIO_URL to its origin.
  * Needs ffmpeg on PATH.
  */
 import { chromium } from "@playwright/test"
@@ -40,6 +40,13 @@ const CASES = [
     url: new URL("/sites/solum/index.html", process.env.PORTFOLIO_URL ?? "http://127.0.0.1:3000").href,
     distance: { desktop: 9000, mobile: 8440 },
     seconds: 12,
+    hold: 1.2,
+  },
+  {
+    slug: "alva",
+    url: new URL("/sites/alva/index.html", process.env.PORTFOLIO_URL ?? "http://127.0.0.1:3000").href,
+    distance: { desktop: 9000, mobile: 9000 },
+    seconds: 13,
     hold: 1.2,
   },
 ]
