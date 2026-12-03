@@ -198,3 +198,39 @@
 .fresta .sub {
   color: #b4532a;
 }
+
+/* Atelier Solum: real cover photo under a warm dusk veil */
+.cover {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.solum {
+  background: #120d0a;
+  color: #f4efe8;
+}
+
+.solum::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(18 13 10 / 0.55), rgb(18 13 10 / 0) 30%, rgb(18 13 10 / 0) 55%, rgb(18 13 10 / 0.7));
+}
+
+.solum .title {
+  font-family: "Cormorant Garamond", "Instrument Serif", Georgia, serif;
+  font-size: 15cqi;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  line-height: 1;
+}
+
+.solum .sub {
+  letter-spacing: 0.4em;
+  opacity: 0.85;
+}

@@ -8,6 +8,7 @@ const copy: Record<ConceptStyle, { title: string; sub: string; menu: string[] }>
   brasa: { title: "BRASA", sub: "Cozinha de fogo", menu: ["Menu", "Reservas"] },
   velocita: { title: "VELOCITÀ", sub: "Motors", menu: ["Modelos", "Test drive"] },
   fresta: { title: "Fresta", sub: "Arquitetura & Interiores", menu: ["Projetos", "Processo", "Contato"] },
+  solum: { title: "SOLUM", sub: "Atelier de arquitetura", menu: ["Projetos", "Estúdio", "Contato"] },
 }
 
 /** Typographic poster of a concept site in its own visual language (placeholder until Phase 7 captures). */
@@ -18,6 +19,10 @@ export function ConceptArt({ project, className }: { project: Project; className
 
   return (
     <div role="img" aria-label={`Prévia do conceito ${project.name}`} className={cn(styles.art, styles[style], className)}>
+      {project.cover && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={project.cover} alt="" aria-hidden="true" loading="lazy" decoding="async" className={styles.cover} />
+      )}
       <div className={cn(styles.bar, "font-mono")} aria-hidden="true">
         <span translate="no">{project.name}</span>
         <span className={styles.menu}>

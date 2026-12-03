@@ -1,4 +1,4 @@
-export type ConceptStyle = "aurum" | "lumiere" | "brasa" | "velocita" | "fresta"
+export type ConceptStyle = "aurum" | "lumiere" | "brasa" | "velocita" | "fresta" | "solum"
 
 export type Project = {
   slug: string
@@ -14,6 +14,8 @@ export type Project = {
   concept?: { style: ConceptStyle; language: string; effect: string }
   /** The concept has its own site under app/conceitos/<slug>/ instead of the generic project page. */
   ownPage?: boolean
+  /** Real cover image for the concept card (replaces the typographic placeholder). */
+  cover?: string
 }
 
 export const cases: Project[] = [
@@ -54,6 +56,18 @@ export const cases: Project[] = [
 ]
 
 export const concepts: Project[] = [
+  {
+    slug: "solum",
+    name: "Atelier Solum",
+    kind: "concept",
+    niche: { id: "arquitetura", label: "Arquitetura" },
+    tags: ["Arquitetura", "Fotorrealismo", "Scroll cinematográfico"],
+    summary:
+      "Escritório de arquitetura: um zoom contínuo da paisagem até dentro da casa, com a vista explodida das camadas no caminho.",
+    concept: { style: "solum", language: "Pôr do sol, concreto e cumaru", effect: "Zoom contínuo + vista explodida" },
+    ownPage: true,
+    cover: "/concepts/solum/capa.jpg",
+  },
   {
     slug: "fresta",
     name: "Fresta",
@@ -106,7 +120,7 @@ export const concepts: Project[] = [
 /** Featured strip on the home: both cases, then three concepts (brief §8). */
 export const featured: Project[] = [
   ...cases,
-  ...concepts.filter((c) => ["aurum-residences", "clinica-lumiere", "velocita-motors"].includes(c.slug)),
+  ...concepts.filter((c) => ["solum", "clinica-lumiere", "velocita-motors"].includes(c.slug)),
 ]
 
 export const projectHref = (project: Project) =>
