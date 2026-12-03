@@ -2,12 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alva Odontologia — Conceito</title>
 <meta name="description" content="Site conceitual para uma clínica odontológica premium: um implante em 3D se desmonta conforme a leitura.">
 <meta name="theme-color" content="#f8f6f2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://images.unsplash.com" crossorigin>
+<link rel="preload" as="image" imagesrcset="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=900&q=70 900w, https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1600&q=70 1600w, https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=2200&q=70 2200w" imagesizes="100vw" fetchpriority="high">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 
 <style>
@@ -240,7 +241,7 @@
   .sent{font-size:14px; color:var(--sage); min-height:20px}
   .legal{display:flex; justify-content:space-between; gap:12px; margin-top:12vh; font-size:11px; letter-spacing:.1em; color:var(--mute)}
 
-  .wa-float{position:fixed; right:22px; bottom:22px; z-index:40; display:flex; align-items:center; gap:0; text-decoration:none; color:#fff; opacity:0; transform:translateY(16px) scale(.9); transition:opacity .6s, transform .7s cubic-bezier(.22,1,.36,1)}
+  .wa-float{position:fixed; z-index:40; display:flex; align-items:center; gap:0; text-decoration:none; color:#fff; opacity:0; transform:translateY(16px) scale(.9); transition:opacity .6s, transform .7s cubic-bezier(.22,1,.36,1)}
   .wa-float.show{opacity:1; transform:none}
   .wa-icon{width:58px; height:58px; border-radius:50%; background:#25d366; display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(20,60,35,.28); flex:none}
   .wa-label{max-width:0; overflow:hidden; white-space:nowrap; font-size:13px; color:var(--ink); background:#fff; border:1px solid var(--line); border-radius:99px; padding:10px 0; margin-right:10px; opacity:0; transition:max-width .6s cubic-bezier(.22,1,.36,1), padding .6s, opacity .4s; box-shadow:0 8px 24px rgba(0,0,0,.08)}
@@ -260,6 +261,27 @@
   @keyframes load{0%{transform:translateX(-100%)}100%{transform:translateX(340%)}}
 
   footer.book .info{color:rgba(243,240,234,.8)} footer.book .info b{color:#cfdcd1; opacity:1} footer.book .legal{color:rgba(243,240,234,.62)} footer.book .eyebrow{color:#cfdcd1}
+
+  /* ---------- celular ---------- */
+  html{-webkit-tap-highlight-color:transparent; text-size-adjust:100%; -webkit-text-size-adjust:100%}
+  .menu-btn{display:none; position:relative; width:44px; height:44px; border:1px solid var(--line); border-radius:50%; background:transparent; cursor:pointer; color:inherit}
+  .menu-btn i{position:absolute; left:13px; right:13px; height:1.5px; background:currentColor; transition:transform .5s cubic-bezier(.22,1,.36,1), top .5s}
+  .menu-btn i:first-child{top:17px} .menu-btn i:last-child{top:25px}
+  .menu-open .menu-btn i:first-child{top:21px; transform:rotate(45deg)} .menu-open .menu-btn i:last-child{top:21px; transform:rotate(-45deg)}
+  .mnav{position:fixed; inset:0; z-index:19; background:#1f2823; color:var(--deep-ink); display:flex; flex-direction:column; justify-content:space-between; padding:calc(110px + env(safe-area-inset-top)) 7vw calc(40px + env(safe-area-inset-bottom));
+    clip-path:inset(0 0 100% 0); transition:clip-path .8s cubic-bezier(.77,0,.18,1); visibility:hidden}
+  .menu-open .mnav{clip-path:inset(0 0 0 0); visibility:visible}
+  .mnav-links a{display:block; font-family:"Instrument Serif", serif; font-size:clamp(34px,9.5vw,52px); line-height:1.18; color:var(--deep-ink); text-decoration:none; opacity:0; transform:translateY(24px); transition:opacity .6s, transform .8s cubic-bezier(.22,1,.36,1)}
+  .menu-open .mnav-links a{opacity:1; transform:none}
+  .mnav-links a:nth-child(1){transition-delay:.18s} .mnav-links a:nth-child(2){transition-delay:.23s} .mnav-links a:nth-child(3){transition-delay:.28s} .mnav-links a:nth-child(4){transition-delay:.33s} .mnav-links a:nth-child(5){transition-delay:.38s} .mnav-links a:nth-child(6){transition-delay:.43s} .mnav-links a:nth-child(7){transition-delay:.48s}
+  .mnav-foot{display:flex; flex-direction:column; gap:16px; font-size:13px; color:rgba(243,240,234,.6)}
+  .mnav-foot .btn{align-self:flex-start; background:var(--deep-ink); color:var(--deep); padding:13px 22px}
+  .menu-open header{background:transparent!important; color:var(--deep-ink); border-color:transparent!important} .menu-open header .logo small{color:rgba(243,240,234,.6)}
+  .menu-open header .btn{opacity:0; pointer-events:none}
+  /* seções fora da tela não são desenhadas até chegarem perto */
+  #detalhes, #clinica, #depoimentos, #blog, #duvidas, .site-foot{content-visibility:auto; contain-intrinsic-size:auto 900px}
+  header{padding-top:max(20px, env(safe-area-inset-top))}
+  .wa-float{right:max(22px, env(safe-area-inset-right)); bottom:max(22px, calc(env(safe-area-inset-bottom) + 12px))}
   @media (max-width:860px), (pointer:coarse){
     header{backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(248,246,242,.97)}
     header.over-deep{background:#26302a!important}
@@ -269,7 +291,11 @@
     .wa-icon{box-shadow:0 6px 16px rgba(20,60,35,.25)}
   }
   @media (max-width:860px){
-    header nav.links{display:none} header .btn{padding:10px 16px; font-size:12px}
+    header nav.links{display:none} header .btn{padding:6px 6px 6px 14px; font-size:12px; min-height:40px} header .btn .arr{width:28px; height:28px}
+    .menu-btn{display:block} header{gap:10px} header .logo{margin-right:auto}
+    header .btn{white-space:nowrap}
+  }
+  @media (max-width:389px){ header .hdr-right .btn{display:none} 
     .welcome,.treat-grid,.digital-grid,.book-grid{grid-template-columns:1fr}
     .treat-view{position:relative; top:0; order:-1; aspect-ratio:4/3}
     .sec-head{flex-direction:column; align-items:start}
@@ -301,8 +327,13 @@
   <nav class="links"><a href="#visita">Primeira visita</a><a href="#tratamentos">Tratamentos</a><a href="#clinica">A clínica</a><a href="#depoimentos">Depoimentos</a><a href="#blog">Blog</a></nav>
   <div class="hdr-right"><a class="hdr-ig" href="#" onclick="return false" aria-label="Instagram da clínica"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a><a class="btn" href="#agendar">Agendar avaliação <i class="arr"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
 </div>
+  <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i></button>
 </header>
 
+<nav class="mnav" aria-hidden="true">
+  <div class="mnav-links"><a href="#visita">Primeira visita</a><a href="#tratamentos">Tratamentos</a><a href="#clinica">A clínica</a><a href="#equipe">Equipe</a><a href="#depoimentos">Depoimentos</a><a href="#blog">Blog</a><a href="#duvidas">Dúvidas</a></div>
+  <div class="mnav-foot"><a class="btn" href="#agendar">Agendar avaliação</a><span>Rua Fictícia, 456 · Jardim Europa</span></div>
+</nav>
 <section class="hero" id="topo">
   <div class="hero-stage">
     <div class="hero-type">
@@ -367,8 +398,8 @@
   <section class="clear" id="claras">
   <div class="clear-stage">
     <div class="clear-head"><div class="eyebrow">Clareamento</div><h2 class="serif">Do amarelado ao seu <em>branco natural.</em></h2></div>
-    <img class="clear-fallback" src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=1600&q=70" alt="Close de um sorriso" loading="lazy" decoding="async">
-    <canvas class="clear-gl" aria-hidden="true" data-src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=1800&q=70"></canvas>
+    <img class="clear-fallback" data-src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=1200&q=70" alt="Close de um sorriso" decoding="async">
+    <canvas class="clear-gl" aria-hidden="true" data-src="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=1800&q=70" data-src-m="https://images.unsplash.com/photo-1677026010083-78ec7f1b84ed?auto=format&fit=crop&w=1000&q=70"></canvas>
     <div class="clear-facts"><span>Consultório e caseiro</span><span>Sem sensibilidade</span><span>Até 3 sessões</span></div>
   </div>
 </section>
@@ -486,8 +517,10 @@ const clamp01=v=>Math.max(0,Math.min(1,v)), eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+
 function heroFx(){ const r=hero.getBoundingClientRect(); if(r.bottom<0) return; const k=clamp01(-r.top/(r.height-VH));
   const W=innerWidth, H=VH, mob=W<860;
   // a miniatura começa abaixo do título (sem encostar) e cresce até a tela inteira
-  const titleBottom=htype.offsetTop+htype.offsetHeight, s0=mob?.5:.4, gap=mob?28:34;
-  const c0=Math.min(.78, (titleBottom+gap)/H + s0/2);
+  const titleBottom=htype.offsetTop+htype.offsetHeight, gap=mob?22:34;
+  const limit=mob ? hside.offsetTop-gap : H-60;                      // a miniatura cabe entre o título e o botão
+  const s0=Math.max(.22, Math.min(mob?.5:.4, (limit-(titleBottom+gap))/H, (W*(mob?.62:.5))/W));
+  const c0=(titleBottom+gap)/H + s0/2;
   const g=eio(clamp01((k-.08)/.92)), sc=s0+(1-s0)*g, cy=c0+(.5-c0)*g;
   win.style.transform=`translate3d(0,${((cy-.5)*H).toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
   win.style.borderRadius=(22*(1-g)/sc).toFixed(1)+"px";
@@ -499,7 +532,8 @@ function heroFx(){ const r=hero.getBoundingClientRect(); if(r.bottom<0) return; 
 const clear=document.getElementById("claras"), glc=clear.querySelector(".clear-gl");
 let lensT=0, lensP=0, clearVisible=false, glReady=false, glDraw=()=>{};
 (function initLens(){
-  const gl=glc.getContext("webgl",{ antialias:false }); if(!gl) return;
+  const fb=clear.querySelector(".clear-fallback"), useFb=()=>{ fb.src=fb.dataset.src; };
+  const gl=glc.getContext("webgl",{ antialias:false, powerPreference:"high-performance" }); if(!gl){ useFb(); return; }
   const vs=`attribute vec2 p; varying vec2 v; void main(){ v=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;
   const fs=`precision highp float; varying vec2 v; uniform sampler2D t; uniform vec2 res, rc, rs, img, foc; uniform float cx, hw, rad, zoom, time; uniform vec3 bg;
     float rbox(vec2 p, vec2 b, float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
@@ -530,7 +564,7 @@ let lensT=0, lensP=0, clearVisible=false, glReady=false, glDraw=()=>{};
       col=mix(bg, col, m);
       gl_FragColor=vec4(col,1.); }`;
   const sh=(type,src)=>{ const o=gl.createShader(type); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
-  let prog; try{ prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog); }catch(e){ return; }
+  let prog; try{ prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog); }catch(e){ useFb(); return; }
   gl.useProgram(prog);
   const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(prog,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
@@ -549,9 +583,9 @@ let lensT=0, lensP=0, clearVisible=false, glReady=false, glDraw=()=>{};
   glDraw=function(){ if(!W) return; const hw=Math.max(22*dpr, RW*(innerWidth<860?.07:.045));
     const x=RL-hw*3+(RW+hw*6)*eio(lensP); gl.uniform1f(uCx,x); gl.uniform1f(uHw,hw); gl.uniform1f(uTime,performance.now()/1000); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
   const im=new Image(); im.crossOrigin="anonymous"; im.decoding="async";
-  im.onload=()=>{ try{ gl.bindTexture(gl.TEXTURE_2D,tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im); }catch(e){ return; }
+  im.onerror=useFb; im.onload=()=>{ try{ gl.bindTexture(gl.TEXTURE_2D,tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im); }catch(e){ useFb(); return; }
     iw=im.naturalWidth; ih=im.naturalHeight; layout(); glReady=true; clear.classList.add("gl-on"); glDraw(); };
-  const io2=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ im.src=glc.dataset.src; io2.disconnect(); } },{ rootMargin:"600px" }); io2.observe(clear);
+  const io2=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ im.src= innerWidth<860 ? glc.dataset.srcM : glc.dataset.src; io2.disconnect(); } },{ rootMargin:"600px" }); io2.observe(clear);
   let rz, lw=innerWidth; addEventListener("resize",()=>{ if(innerWidth===lw) return; lw=innerWidth; clearTimeout(rz); rz=setTimeout(()=>{ if(glReady){ layout(); glDraw(); } },150); });
 })();
 function clearFx(){ const r=clear.getBoundingClientRect(); clearVisible = r.bottom>0 && r.top<innerHeight; if(!clearVisible) return;
@@ -591,6 +625,13 @@ const wa=document.querySelector(".wa-float"); let waHinted=false;
 function waFx(){ const show=scrollY>innerHeight*1.4; wa.classList.toggle("show",show);
   if(show && !waHinted){ waHinted=true; wa.classList.add("hint"); setTimeout(()=>wa.classList.remove("hint"),3200); } }
 addEventListener("scroll",waFx,{passive:true}); waFx();
+// menu do celular
+const mbtn=document.querySelector(".menu-btn"), mnav=document.querySelector(".mnav");
+function setMenu(open){ document.documentElement.classList.toggle("menu-open",open); mbtn.setAttribute("aria-expanded",open); mnav.setAttribute("aria-hidden",!open);
+  if(typeof lenis!=="undefined" && lenis){ open? lenis.stop() : lenis.start(); } document.body.style.overflow=open?"hidden":""; }
+mbtn.addEventListener("click",()=>setMenu(!document.documentElement.classList.contains("menu-open")));
+mnav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>setMenu(false)));
+addEventListener("keydown",e=>{ if(e.key==="Escape") setMenu(false); });
 // links internos
 document.addEventListener("click",e=>{ const a=e.target.closest('a[href^="#"]'); if(!a || a.getAttribute("onclick")) return; e.preventDefault();
   const id=a.getAttribute("href").slice(1); if(!id){ lenis ? lenis.scrollTo(0) : scrollTo({top:0,behavior:"smooth"}); return; } const el=document.getElementById(id); if(!el) return; if(lenis) lenis.scrollTo(el,{offset:-60, duration:1.4}); else el.scrollIntoView({behavior:"smooth"}); });
