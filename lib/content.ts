@@ -25,7 +25,7 @@ export const manifesto = {
 export const projectsSection = {
   label: "Projetos",
   title: "Projetos em destaque",
-  intro: "Dois lançamentos reais e três conceitos que mostram até onde um site pode ir.",
+  intro: "Três projetos reais e um conceito que mostra até onde um site pode ir.",
   caseCta: "Ver case",
   conceptCta: "Ver conceito",
   conceptBadge: "Conceito",

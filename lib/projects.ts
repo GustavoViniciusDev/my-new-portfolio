@@ -88,48 +88,12 @@ export const concepts: Project[] = [
     },
     cover: "/concepts/solum/capa.jpg",
   },
-  {
-    slug: "aurum-residences",
-    name: "Aurum Residences",
-    kind: "concept",
-    niche: { id: "imobiliario", label: "Imobiliário" },
-    tags: ["Alto padrão", "Maquete 3D", "Scroll"],
-    summary: "Lançamento imobiliário de alto padrão: preto e dourado, tipografia monumental, o prédio girando no scroll.",
-    concept: { style: "aurum", language: "Preto + dourado, tipografia monumental", effect: "Prédio 3D girando no scroll" },
-  },
-  {
-    slug: "clinica-lumiere",
-    name: "Clínica Lumière",
-    kind: "concept",
-    niche: { id: "saude", label: "Saúde" },
-    tags: ["Estética", "Editorial", "Liquid"],
-    summary: "Clínica de estética premium: clara, calma e editorial, com uma forma líquida suave acompanhando a leitura.",
-    concept: { style: "lumiere", language: "Claro, calmo, editorial", effect: "Liquid sculpture suave" },
-  },
-  {
-    slug: "brasa",
-    name: "Brasa",
-    kind: "concept",
-    niche: { id: "gastronomia", label: "Gastronomia" },
-    tags: ["Restaurante autoral", "Fotografia", "Editorial"],
-    summary: "Restaurante autoral: fotografia em tela cheia e um editorial quente, com o prato crescendo até ocupar a tela.",
-    concept: { style: "brasa", language: "Foto em tela cheia, editorial quente", effect: "Media expansion + zoom parallax" },
-  },
-  {
-    slug: "velocita-motors",
-    name: "Velocità Motors",
-    kind: "concept",
-    niche: { id: "automotivo", label: "Automotivo" },
-    tags: ["Concessionária", "360°", "Performance"],
-    summary: "Concessionária de esportivos: preto puro, uma faixa de cor e o carro girando 360° guiado pelo scroll.",
-    concept: { style: "velocita", language: "Preto puro + faixa de acento", effect: "Hero scrub 360° do carro" },
-  },
 ]
 
-/** Featured strip on the home: both cases, then three concepts (brief §8). */
+/** Featured strip on the home: the cases, then the concepts. */
 export const featured: Project[] = [
   ...cases,
-  ...concepts.filter((c) => ["solum", "clinica-lumiere", "velocita-motors"].includes(c.slug)),
+  ...concepts.filter((c) => ["solum"].includes(c.slug)),
 ]
 
 export const projectHref = (project: Project) =>
