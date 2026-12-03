@@ -217,7 +217,45 @@ function fresta(ctx: CanvasRenderingContext2D, w: number, h: number, f: Fonts) {
   tag(ctx, f, 56, h - 76, "#1d1b18", "rgba(29,27,24,.4)")
 }
 
-const painters: Record<ConceptStyle, typeof aurum> = { aurum, lumiere, brasa, velocita, fresta }
+function solum(ctx: CanvasRenderingContext2D, w: number, h: number, f: Fonts) {
+  // Dusk sky over a hill line, and the long concrete slab of the house on the horizon.
+  const sky = ctx.createLinearGradient(0, 0, 0, h)
+  sky.addColorStop(0, "#3b2a3f")
+  sky.addColorStop(0.45, "#c9706a")
+  sky.addColorStop(0.62, "#f0a85a")
+  sky.addColorStop(0.63, "#2a2a1e")
+  sky.addColorStop(1, "#120d0a")
+  ctx.fillStyle = sky
+  ctx.fillRect(0, 0, w, h)
+  ctx.fillStyle = "rgba(20,24,16,.85)"
+  ctx.beginPath()
+  ctx.moveTo(0, h * 0.6)
+  ctx.bezierCurveTo(w * 0.25, h * 0.55, w * 0.45, h * 0.62, w * 0.7, h * 0.57)
+  ctx.bezierCurveTo(w * 0.85, h * 0.55, w * 0.95, h * 0.6, w, h * 0.59)
+  ctx.lineTo(w, h)
+  ctx.lineTo(0, h)
+  ctx.fill()
+  const x0 = w * 0.46, x1 = w * 0.92, top = h * 0.5
+  ctx.fillStyle = "#cbbfae"
+  ctx.fillRect(x0, top, x1 - x0, 12)
+  ctx.fillStyle = "#8a4a26"
+  ctx.fillRect(x0 + 18, top + 12, (x1 - x0) * 0.36, 70)
+  ctx.fillRect(x1 - 18 - (x1 - x0) * 0.36, top + 12, (x1 - x0) * 0.36, 70)
+  ctx.fillStyle = "rgba(255,200,130,.75)"
+  ctx.fillRect(x0 + 24 + (x1 - x0) * 0.36, top + 12, (x1 - x0) * 0.28 - 12, 70)
+  ctx.fillStyle = "#6b3e22"
+  ctx.fillRect(x0 - 10, top + 82, x1 - x0 + 20, 8)
+  nav(ctx, f, w, "#f4efe8", ["Projetos", "Estúdio", "Contato"], "SOLUM")
+  ctx.fillStyle = "#f4efe8"
+  ctx.font = `500 120px "Cormorant Garamond", "Instrument Serif", Georgia, serif`
+  ctx.fillText("Atelier Solum", 52, h * 0.36)
+  ctx.font = `500 22px ${f.mono}`
+  ctx.fillStyle = "rgba(244,239,232,.75)"
+  ctx.fillText("ARQUITETURA QUE NASCE DO LUGAR", 58, h * 0.36 + 46)
+  tag(ctx, f, 56, h - 76, "#f4efe8", "rgba(244,239,232,.45)")
+}
+
+const painters: Record<ConceptStyle, typeof aurum> = { aurum, lumiere, brasa, velocita, fresta, solum }
 
 export function drawConcept(style: ConceptStyle, fonts: Fonts) {
   const canvas = document.createElement("canvas")
