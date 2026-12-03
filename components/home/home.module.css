@@ -159,6 +159,8 @@
   display: block;
   width: 100%;
   height: 100%;
+  /* Large viewport: the toolbar sliding away on mobile must not resize the WebGL buffer. */
+  height: 100lvh;
   pointer-events: none;
 }
 
@@ -207,15 +209,35 @@
   user-select: none;
 }
 
-/* Iris: a soft black circle closing to the centre (--iris from 150% to 0) and opening again. */
+/* Transition between the device and the headline: a vignette ring scaled around the centre plus a
+   solid layer, so only transform and opacity change per frame (no full-screen repaint on phones). */
 .veil {
-  --iris: 150%;
   position: absolute;
   inset: 0;
   z-index: 2;
+  overflow: hidden;
   pointer-events: none;
   visibility: hidden;
-  background: radial-gradient(circle at 50% 50%, transparent calc(var(--iris) - 18%), #050506 var(--iris));
+}
+
+.veilRing {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 200vmax;
+  height: 200vmax;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, transparent 30%, #050506 72%);
+  transform: translate(-50%, -50%) scale(2.8);
+  will-change: transform;
+}
+
+.veilSolid {
+  position: absolute;
+  inset: 0;
+  background: #050506;
+  opacity: 0;
+  will-change: opacity;
 }
 
 /* Scroll hint with a bead dripping down its line. */

@@ -159,7 +159,7 @@ function studioEnvironment() {
   return room
 }
 
-export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[], opts: { reduced: boolean; projectCount: number; phone?: { src: string; poster: string } }): GalleryScene {
+export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[], opts: { reduced: boolean; projectCount: number; phone?: { src: string; poster: string }; lead?: number }): GalleryScene {
   // Resolution is adaptive: start sharp (phones need ~2x for the device screens to read), step down
   // in 0.25 increments whenever frames run long, step back up only after a sustained fast stretch.
   const small = window.innerWidth < 820
@@ -297,7 +297,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
       })
       if (!opts.reduced) {
         const v = document.createElement("video")
-        Object.assign(v, { muted: true, loop: true, playsInline: true, preload: i === 0 ? "auto" : "metadata", src: item.src })
+        Object.assign(v, { muted: true, loop: true, playsInline: true, preload: i === 0 || i === opts.lead ? "auto" : "metadata", src: item.src })
         v.setAttribute("playsinline", "")
         v.setAttribute("muted", "")
         const vt = raw(new THREE.VideoTexture(v))
@@ -308,6 +308,11 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     }
     return card
   })
+
+  // The laptop screen may play another project than card 0 (picked per visit); card 0 takes back its
+  // own material once the iris has shut, before it detaches onto the rail.
+  const leadCard = opts.lead ? cards[opts.lead] : undefined
+  const card0Mat = cards[0].mesh.material
 
   /* ---------- laptop ---------- */
   // The model is built with its lid upright (90°): that is the pivot's zero, as the pose below expects.
@@ -708,11 +713,14 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     for (const c of cards) {
       const s = head - c.i * STEP
       const end = PATH_L - CARD_W
-      const u = c.mesh.material.uniforms
+      let u = c.mesh.material.uniforms
 
       if (c.i === 0 && p < TL.detach[1] && asp >= 0.9) {
         // The laptop screen, then the detach onto the rail. Hidden until the laptop it sits in has loaded.
         c.mesh.visible = laptopReady || p > TL.dive[0]
+        const mat = leadCard && p < TL.detach[0] ? leadCard.mesh.material : card0Mat
+        if (c.mesh.material !== mat) c.mesh.material = mat
+        u = mat.uniforms
         screenInto(tmpA)
         const q = inOutCubic(span(p, TL.detach))
         if (q > 0) {
@@ -722,6 +730,11 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
         const fl = span(p, TL.flash)
         u.flash.value = Math.sin(fl * Math.PI) * 0.15
         u.power.value = clamp(lidOpen * 1.6 - 0.6)
+        continue
+      }
+      if (c === leadCard && c.mesh.material === cards[0].mesh.material) {
+        // Its material is on the laptop screen right now; the card itself is still off the rail.
+        c.mesh.visible = false
         continue
       }
       if (still && u.power.value === 1) continue
@@ -754,7 +767,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     // Only cards on screen decode video.
     for (const c of cards) {
       if (!c.video) continue
-      const want = active && c.mesh.visible
+      const want = active && (c.mesh.visible || (c === leadCard && cards[0].mesh.visible && cards[0].mesh.material === c.mesh.material))
       if (want && c.video.paused) c.video.play().catch(() => {})
       else if (!want && !c.video.paused) c.video.pause()
     }
@@ -791,6 +804,7 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
       }
     },
     dispose() {
+      cards[0].mesh.material = card0Mat
       for (const c of cards) {
         c.video?.pause()
         c.video?.removeAttribute("src")
