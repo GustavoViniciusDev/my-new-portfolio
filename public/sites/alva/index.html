@@ -348,10 +348,10 @@
         <li data-img="3"><button><span class="n">04</span><h3>Clareamento</h3><span class="arrow">+</span></button><div class="desc"><div><p>Começa no consultório e termina em casa, com moldeira feita para você e gel na concentração certa.</p></div></div></li>
       </ul>
       <div class="treat-view">
-        <div class="frame show"><img src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">consultório</div></div>
-        <div class="frame"><img src="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1606811856475-5e6fcdc6e509?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">lentes de porcelana</div></div>
-        <div class="frame"><img src="https://images.unsplash.com/photo-1770321119305-f191c09c5801?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1770321119305-f191c09c5801?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1770321119305-f191c09c5801?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">planejamento</div></div>
-        <div class="frame"><img src="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" loading="lazy" decoding="async" alt="" onerror="this.parentNode.classList.add('missing')"><div class="ph">instrumentos</div></div>
+        <div class="frame show"><img src="https://images.unsplash.com/photo-1787303856266-8c4f0b61ecf1?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1787303856266-8c4f0b61ecf1?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1787303856266-8c4f0b61ecf1?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 45vw" loading="lazy" decoding="async" alt="Modelo de implante com pino de metal e coroa" onerror="this.parentNode.classList.add('missing')"><div class="ph">consultório</div></div>
+        <div class="frame"><img src="https://images.unsplash.com/photo-1654373535457-383a0a4d00f9?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1654373535457-383a0a4d00f9?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1654373535457-383a0a4d00f9?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 45vw" loading="lazy" decoding="async" alt="Close de sorriso com dentes brancos" onerror="this.parentNode.classList.add('missing')"><div class="ph">lentes de porcelana</div></div>
+        <div class="frame"><img src="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1777793636393-a0fec488f3fb?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 45vw" loading="lazy" decoding="async" alt="Mulher colocando alinhador transparente" onerror="this.parentNode.classList.add('missing')"><div class="ph">planejamento</div></div>
+        <div class="frame"><img src="https://images.unsplash.com/photo-1564420228450-d9a5bc8d6565?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1564420228450-d9a5bc8d6565?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1564420228450-d9a5bc8d6565?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 45vw" loading="lazy" decoding="async" alt="Kit de clareamento com moldeiras e gel" onerror="this.parentNode.classList.add('missing')"><div class="ph">instrumentos</div></div>
       </div>
     </div>
   </section>
@@ -493,44 +493,51 @@ let lensT=0, lensP=0, clearVisible=false, glReady=false, glDraw=()=>{};
 (function initLens(){
   const gl=glc.getContext("webgl",{ antialias:false }); if(!gl) return;
   const vs=`attribute vec2 p; varying vec2 v; void main(){ v=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;
-  const fs=`precision highp float; varying vec2 v; uniform sampler2D t; uniform vec2 res, c, rc, rs, img; uniform float R, rad; uniform vec3 bg;
+  const fs=`precision highp float; varying vec2 v; uniform sampler2D t; uniform vec2 res, rc, rs, img, foc; uniform float cx, hw, rad, zoom; uniform vec3 bg;
     float rbox(vec2 p, vec2 b, float r){ vec2 q=abs(p)-b+r; return length(max(q,0.))+min(max(q.x,q.y),0.)-r; }
     vec3 photo(vec2 px, float w, out float inside){
       vec2 p=px-rc; float dd=rbox(p, rs*.5, rad); inside=1.-smoothstep(-1.,1.,dd); if(inside<=0.) return bg;
-      vec2 uv=p/rs+.5; float ra=rs.x/rs.y, ia=img.x/img.y; vec2 sc=ra>ia? vec2(1., ia/ra) : vec2(ra/ia, 1.); uv=(uv-.5)*sc+.5;
+      vec2 uv=p/rs; float ra=rs.x/rs.y, ia=img.x/img.y; vec2 sc=(ra>ia? vec2(1., ia/ra) : vec2(ra/ia, 1.))/zoom;
+      vec2 f=clamp(foc, sc*.5, 1.-sc*.5); uv=uv*sc+f;
       vec3 c0=texture2D(t, vec2(uv.x, 1.-uv.y)).rgb;
       float l=dot(c0,vec3(.299,.587,.114)), mx=max(c0.r,max(c0.g,c0.b)), mn=min(c0.r,min(c0.g,c0.b)), sat=(mx-mn)/max(mx,.001);
-      float teeth=smoothstep(.42,.62,l)*(1.-smoothstep(.2,.36,sat))*(1.-smoothstep(.08,.16,c0.r-c0.g));
-      vec3 yel=mix(c0, c0*vec3(1.,.9,.66)+vec3(.015,.0,-.03), teeth*.9);
-      vec3 whi=mix(c0, vec3(min(1., l*1.07+.05))*vec3(.995,1.,1.01), teeth);
-      return mix(bg, mix(yel, whi, w), inside); }
-    void main(){ vec2 px=v*res; vec2 d=(px-c)/R; float r=length(d), ins;
-      float w=smoothstep(c.x+R*.15, c.x-R*1.1, px.x);
-      vec3 outside=photo(px, w, ins);
-      if(r>=1.){ gl_FragColor=vec4(outside,1.); return; }
-      float z=sqrt(1.-r*r), k=1.-z, s=.8+.4*k*k, ca=.016*k; vec2 o=px-c;
-      vec3 col=vec3(photo(c+o*(s-ca),1.,ins).r, photo(c+o*s,1.,ins).g, photo(c+o*(s+ca),1.,ins).b);
-      col=mix(col, vec3(1.), .04+.22*pow(k,3.));
-      vec2 h=d-vec2(-.38,.42); col+=vec3(1.)*.4*exp(-dot(h,h)*14.);
-      col+=vec3(.85,1.,.92)*.07*smoothstep(.7,1.,-d.y)*smoothstep(.98,.6,r);
-      gl_FragColor=vec4(mix(outside,col,smoothstep(1.,.985,r)),1.); }`;
+      float teeth=smoothstep(.40,.6,l)*(1.-smoothstep(.93,.985,l))*(1.-smoothstep(.16,.3,sat))*(1.-smoothstep(.06,.14,c0.r-c0.b-.04));
+      vec3 stain=c0*vec3(1.,.945,.80)*.965;                        // amarelado discreto, mantém a textura do dente
+      vec3 bright=clamp(mix(c0, vec3(l), .55)*1.05+.035, 0., 1.);   // branco natural
+      vec3 col=mix(mix(c0, stain, teeth*.92), mix(c0, bright, teeth), w);
+      return mix(bg, col, inside); }
+    void main(){ vec2 px=v*res; float ins;
+      float dx=px.x-cx, w=smoothstep(hw*.6, -hw*.6, dx);           // à esquerda da fenda: dentes brancos
+      vec3 col=photo(px, w, ins);
+      float tt=dx/hw;
+      if(abs(tt)<1. && ins>0.){                                     // a fenda refrata como uma lente cilíndrica
+        float z=sqrt(1.-tt*tt), k=1.-z, s=.72+.28*k; float ca=1.5*k;
+        vec2 q=vec2(cx+dx*s, px.y); float i2;
+        col=vec3(photo(q-vec2(ca,0.),w,i2).r, photo(q,w,i2).g, photo(q+vec2(ca,0.),w,i2).b);
+        col=mix(col, vec3(1.), .05+.18*pow(k,2.));
+        col+=vec3(1.,.99,.96)*.28*exp(-tt*tt*18.);
+        col+=vec3(1.)*.35*exp(-pow(1.-abs(tt),2.)*600.); }
+      col+=vec3(1.,.98,.94)*.07*exp(-pow(dx/(hw*4.),2.))*ins;     // luz espalhada em volta
+      gl_FragColor=vec4(col,1.); }`;
   const sh=(type,src)=>{ const o=gl.createShader(type); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
   let prog; try{ prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog); }catch(e){ return; }
   gl.useProgram(prog);
   const buf=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,buf); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const loc=gl.getAttribLocation(prog,"p"); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
-  const U=n=>gl.getUniformLocation(prog,n), uRes=U("res"), uC=U("c"), uR=U("R"), uBg=U("bg"), uRc=U("rc"), uRs=U("rs"), uImg=U("img"), uRad=U("rad");
+  const U=n=>gl.getUniformLocation(prog,n), uRes=U("res"), uCx=U("cx"), uHw=U("hw"), uBg=U("bg"), uRc=U("rc"), uRs=U("rs"), uImg=U("img"), uRad=U("rad"), uFoc=U("foc"), uZoom=U("zoom");
   const tex=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,tex);
   [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR));
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   let W=0,H=0,dpr=1, iw=1, ih=1;
+  const head=clear.querySelector(".clear-head"), facts=clear.querySelector(".clear-facts"); let RL=0, RW=0;
   function layout(){ dpr=Math.min(devicePixelRatio||1, innerWidth<860?1.3:1.75); W=Math.round(glc.clientWidth*dpr); H=Math.round(glc.clientHeight*dpr);
     glc.width=W; glc.height=H; gl.viewport(0,0,W,H);
-    const mob=innerWidth<860, rw=Math.min(W*(mob?.9:.84), 1100*dpr), rh=H*(mob?.46:.56), cy=H*(mob?.55:.56);
-    gl.uniform2f(uRes,W,H); gl.uniform3f(uBg,31/255,40/255,35/255); gl.uniform2f(uRc,W/2,H-cy); gl.uniform2f(uRs,rw,rh); gl.uniform1f(uRad,22*dpr); gl.uniform2f(uImg,iw,ih); }
-  glDraw=function(){ if(!W) return; const d=Math.min(W,H)*(innerWidth<860?0.46:0.36), R=d/2;
-    const e=eio(lensP), x=-R*1.2+(W+R*2.4)*e, y=H*0.56+Math.sin(lensP*Math.PI*2)*H*0.04;
-    gl.uniform2f(uC,x,H-y); gl.uniform1f(uR,R); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
+    const mob=innerWidth<860, top=(head.offsetTop+head.offsetHeight+(mob?24:36))*dpr, bot=(facts.offsetTop-(mob?20:30))*dpr;
+    const rw=Math.min(W*(mob?.9:.84), 1180*dpr), rh=Math.max(140*dpr, bot-top), cy=top+rh/2; RL=(W-rw)/2; RW=rw;
+    gl.uniform2f(uRes,W,H); gl.uniform3f(uBg,31/255,40/255,35/255); gl.uniform2f(uRc,W/2,H-cy); gl.uniform2f(uRs,rw,rh); gl.uniform1f(uRad,22*dpr);
+    gl.uniform2f(uImg,iw,ih); gl.uniform2f(uFoc,.64,.48); gl.uniform1f(uZoom,1.15); }
+  glDraw=function(){ if(!W) return; const hw=Math.max(18*dpr, RW*(innerWidth<860?.06:.035));
+    const x=RL-hw*2+(RW+hw*4)*eio(lensP); gl.uniform1f(uCx,x); gl.uniform1f(uHw,hw); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
   const im=new Image(); im.crossOrigin="anonymous"; im.decoding="async";
   im.onload=()=>{ try{ gl.bindTexture(gl.TEXTURE_2D,tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im); }catch(e){ return; }
     iw=im.naturalWidth; ih=im.naturalHeight; layout(); glReady=true; clear.classList.add("gl-on"); glDraw(); };
