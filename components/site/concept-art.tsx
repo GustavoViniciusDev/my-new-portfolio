@@ -9,6 +9,7 @@ const copy: Record<ConceptStyle, { title: string; sub: string; menu: string[] }>
   velocita: { title: "VELOCITÀ", sub: "Motors", menu: ["Modelos", "Test drive"] },
   fresta: { title: "Fresta", sub: "Arquitetura & Interiores", menu: ["Projetos", "Processo", "Contato"] },
   solum: { title: "SOLUM", sub: "Atelier de arquitetura", menu: ["Projetos", "Estúdio", "Contato"] },
+  alva: { title: "Alva", sub: "Odontologia", menu: ["Tratamentos", "A clínica", "Agendar"] },
 }
 
 /** Typographic poster of a concept site in its own visual language (placeholder until Phase 7 captures). */
