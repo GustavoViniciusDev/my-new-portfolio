@@ -255,7 +255,52 @@ function solum(ctx: CanvasRenderingContext2D, w: number, h: number, f: Fonts) {
   tag(ctx, f, 56, h - 76, "#f4efe8", "rgba(244,239,232,.45)")
 }
 
-const painters: Record<ConceptStyle, typeof aurum> = { aurum, lumiere, brasa, velocita, fresta, solum }
+function alva(ctx: CanvasRenderingContext2D, w: number, h: number, f: Fonts) {
+  // Warm off-white page, a rounded photo window with a smile line, and the olive accent.
+  ctx.fillStyle = "#f8f6f2"
+  ctx.fillRect(0, 0, w, h)
+  nav(ctx, f, w, "#1b211d", ["Tratamentos", "A clínica", "Agendar"], "Alva")
+  ctx.fillStyle = "#1b211d"
+  ctx.font = `200 92px ${f.mono}`
+  ctx.textAlign = "center"
+  ctx.fillText("SORRIA COM", w / 2, h * 0.3)
+  ctx.fillStyle = "#4f6656"
+  ctx.font = `italic 400 128px "Instrument Serif", Georgia, serif`
+  ctx.fillText("confiança.", w / 2, h * 0.3 + 112)
+  ctx.textAlign = "left"
+  const x = w * 0.27, y = h * 0.5, ww = w * 0.46, hh = h * 0.36, r = 26
+  ctx.save()
+  ctx.beginPath()
+  ctx.roundRect(x, y, ww, hh, r)
+  ctx.clip()
+  const g = ctx.createLinearGradient(0, y, 0, y + hh)
+  g.addColorStop(0, "#26302a")
+  g.addColorStop(1, "#1a211d")
+  ctx.fillStyle = g
+  ctx.fillRect(x, y, ww, hh)
+  // a row of teeth: yellowish on the right, white on the left of a liquid line
+  const n = 7, tw = ww * 0.09, gap = ww * 0.012, tx0 = x + (ww - (n * tw + (n - 1) * gap)) / 2, ty = y + hh * 0.38
+  for (let i = 0; i < n; i++) {
+    const tx = tx0 + i * (tw + gap)
+    ctx.fillStyle = tx < x + ww * 0.55 ? "#fbfaf6" : "#d8c18e"
+    ctx.beginPath()
+    ctx.roundRect(tx, ty, tw, hh * 0.26, 10)
+    ctx.fill()
+  }
+  ctx.strokeStyle = "rgba(255,255,255,.75)"
+  ctx.lineWidth = 3
+  ctx.beginPath()
+  for (let k = 0; k <= 20; k++) {
+    const yy = y + (hh * k) / 20
+    const xx = x + ww * 0.56 + Math.sin(k * 0.9) * 10
+    k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy)
+  }
+  ctx.stroke()
+  ctx.restore()
+  tag(ctx, f, 56, h - 76, "#1b211d", "rgba(27,33,29,.35)")
+}
+
+const painters: Record<ConceptStyle, typeof aurum> = { aurum, lumiere, brasa, velocita, fresta, solum, alva }
 
 export function drawConcept(style: ConceptStyle, fonts: Fonts) {
   const canvas = document.createElement("canvas")

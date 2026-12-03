@@ -234,3 +234,30 @@
   letter-spacing: 0.4em;
   opacity: 0.85;
 }
+
+/* Alva Odontologia: real cover photo under a soft olive veil */
+.alva {
+  background: #f8f6f2;
+  color: #f3f0ea;
+}
+
+.alva::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(38 48 42 / 0.6), rgb(38 48 42 / 0) 32%, rgb(38 48 42 / 0) 55%, rgb(38 48 42 / 0.72));
+}
+
+.alva .title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 17cqi;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 1;
+}
+
+.alva .sub {
+  letter-spacing: 0.42em;
+  opacity: 0.85;
+}

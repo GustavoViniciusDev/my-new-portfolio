@@ -1,4 +1,4 @@
-export type ConceptStyle = "aurum" | "lumiere" | "brasa" | "velocita" | "fresta" | "solum"
+export type ConceptStyle = "aurum" | "lumiere" | "brasa" | "velocita" | "fresta" | "solum" | "alva"
 
 export type Project = {
   slug: string
@@ -88,12 +88,24 @@ export const concepts: Project[] = [
     },
     cover: "/concepts/solum/capa.jpg",
   },
+  {
+    slug: "alva",
+    name: "Alva Odontologia",
+    kind: "concept",
+    niche: { id: "saude", label: "Saúde" },
+    tags: ["Odontologia", "Clareamento interativo", "Jornada do paciente"],
+    summary:
+      "Clínica odontológica premium: a primeira visita contada em etapas, um clareamento que acontece no scroll e agendamento direto pelo WhatsApp.",
+    concept: { style: "alva", language: "Pedra clara, verde-oliva e luz natural", effect: "Clareamento em WebGL + jornada em etapas" },
+    ownPage: true,
+    cover: "https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=960&h=1200&q=75",
+  },
 ]
 
 /** Featured strip on the home: the cases, then the concepts. */
 export const featured: Project[] = [
   ...cases,
-  ...concepts.filter((c) => ["solum"].includes(c.slug)),
+  ...concepts.filter((c) => ["solum", "alva"].includes(c.slug)),
 ]
 
 export const projectHref = (project: Project) =>
