@@ -17,6 +17,8 @@
   position: sticky;
   top: 0;
   height: 100svh;
+  /* Follows the browser toolbar (Brave hides its bottom bar on scroll): no gap under the stage. */
+  height: 100dvh;
   overflow: hidden;
   isolation: isolate;
   background: var(--color-base);
