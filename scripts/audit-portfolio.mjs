@@ -3,7 +3,7 @@ import { chromium } from "@playwright/test"
 const baseURL = process.env.PORTFOLIO_URL ?? "http://127.0.0.1:3000"
 const shotsDir = process.env.SHOTS_DIR ?? "/tmp"
 const viewports = [390, 768, 1440]
-const pages = ["/", "/styleguide", "/projetos/vesuno", "/conceitos/brasa"]
+const pages = ["/", "/styleguide", "/projetos/vesuno", "/conceitos/solum"]
 const errors = []
 const browser = await chromium.launch({ headless: true })
 
