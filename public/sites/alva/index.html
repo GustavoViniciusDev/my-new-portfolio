@@ -88,15 +88,15 @@
   .statement p{font-size:clamp(32px,4vw,62px); line-height:1.12; max-width:24ch}
   .statement .actions{display:flex; gap:12px; margin-top:44px; flex-wrap:wrap}
 
-  .clear{position:relative; height:240vh; background:var(--bg)}
+  .clear{position:relative; height:240vh; background:#1f2823; color:var(--deep-ink)}
   .clear-stage{position:sticky; top:0; height:100vh; height:100svh; overflow:hidden}
   .clear-text{position:absolute; left:0; top:0; width:100vw; height:100vh; height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; pointer-events:none}
-  .clear-text h2{font-family:Inter, sans-serif; font-weight:300; text-transform:uppercase; font-size:clamp(64px,15vw,300px); line-height:.9; letter-spacing:-.04em; color:var(--ink)}
-  .clear-text h2 .serif{text-transform:none; font-style:italic; letter-spacing:-.02em; color:#4f6656}
-  .clear-text p{margin-top:3vh; font-size:clamp(14px,1.5vw,22px); letter-spacing:.04em; color:var(--mute)}
+  .clear-text h2{font-family:Inter, sans-serif; font-weight:300; text-transform:uppercase; font-size:clamp(64px,15vw,300px); line-height:.9; letter-spacing:-.04em; color:#d8c18e}
+  .clear-text h2 .serif{text-transform:none; font-style:italic; letter-spacing:-.02em; color:#d8c18e}
+  .clear-text p{margin-top:3vh; font-size:clamp(14px,1.5vw,22px); letter-spacing:.04em; color:rgba(243,240,234,.6)}
   .clear-gl{position:absolute; inset:0; width:100%; height:100%; display:block}
   .clear.gl-on .clear-text{opacity:0}
-  .clear-facts{position:absolute; left:0; right:0; bottom:9vh; display:flex; justify-content:center; gap:clamp(18px,4vw,60px); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--mute)}
+  .clear-facts{position:absolute; left:0; right:0; bottom:9vh; display:flex; justify-content:center; gap:clamp(18px,4vw,60px); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:rgba(243,240,234,.6)}
   .clear-facts span::before{content:"●"; color:#8fa394; margin-right:10px; font-size:8px; vertical-align:2px}
   .details{padding:16vh 0; background:var(--bg)}
   .detail-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:6vh; border-top:1px solid var(--line)}
@@ -287,9 +287,9 @@
 
   <section class="clear" id="claras">
   <div class="clear-stage">
-    <div class="clear-text"><h2>ÀS <span class="serif">claras</span></h2><p>[ &nbsp; preço e prazo combinados antes de começar &nbsp; ]</p></div>
+    <div class="clear-text"><h2>ÀS <span class="serif">claras</span></h2><p>[ &nbsp; clareamento com controle de sensibilidade &nbsp; ]</p></div>
     <canvas class="clear-gl" aria-hidden="true"></canvas>
-    <div class="clear-facts"><span>Plano por escrito</span><span>Valores antes de começar</span><span>Retornos incluídos</span></div>
+    <div class="clear-facts"><span>Consultório e caseiro</span><span>Sem sensibilidade</span><span>Resultado acompanhado</span></div>
   </div>
 </section>
 <section id="detalhes" class="details">
@@ -397,18 +397,20 @@ let lensT=0, lensP=0, clearVisible=false, glReady=false, glDraw=()=>{};
   const gl=glc.getContext("webgl",{ premultipliedAlpha:false, antialias:false }); if(!gl) return;
   const vs=`attribute vec2 p; varying vec2 v; void main(){ v=p*.5+.5; gl_Position=vec4(p,0.,1.); }`;
   const fs=`precision highp float; varying vec2 v; uniform sampler2D t; uniform vec2 res; uniform vec2 c; uniform float R; uniform vec3 bg;
-    vec4 tx(vec2 px){ vec2 uv=px/res; if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.) return vec4(bg,1.); return texture2D(t,vec2(uv.x,1.-uv.y)); }
+    const vec3 YEL=vec3(.847,.757,.557), WHI=vec3(.995,.99,.975), SUBY=vec3(.62,.6,.55), SUBW=vec3(.93,.92,.9);
+    vec2 m(vec2 px){ vec2 uv=px/res; if(uv.x<0.||uv.y<0.||uv.x>1.||uv.y>1.) return vec2(0.); return texture2D(t,vec2(uv.x,1.-uv.y)).rg; }
+    vec3 shade(vec2 mk, float w){ vec3 col=bg; col=mix(col, mix(SUBY,SUBW,w), mk.g); col=mix(col, mix(YEL,WHI,w), mk.r); col+=WHI*.10*w*mk.r; return col; }
     void main(){ vec2 px=v*res; vec2 d=(px-c)/R; float r=length(d);
-      if(r>=1.){ gl_FragColor=tx(px); float sh=smoothstep(1.35,1.0,length((px-c-vec2(0.,-R*.18))/R)); gl_FragColor.rgb*=1.-.06*sh; return; }
-      float z=sqrt(1.-r*r), k=1.-z;
-      float s=.78+.42*k*k;                             // centro ampliado, bordas comprimidas
-      vec2 o=px-c; float ca=.018*k;
-      vec3 col=vec3(tx(c+o*(s-ca)).r, tx(c+o*s).g, tx(c+o*(s+ca)).b);
-      col=mix(col, vec3(1.), .10+.18*pow(k,3.));       // vidro leitoso e borda clara (fresnel)
-      vec2 h=d-vec2(-.38,.42); col+=vec3(1.)*.55*exp(-dot(h,h)*14.);   // reflexo de luz
-      col+=vec3(1.)*.16*smoothstep(.7,1.,-d.y)*smoothstep(.98,.6,r);    // luz refletida embaixo
-      col*=1.-.05*smoothstep(.85,1.,r);
-      float edge=smoothstep(1.,.985,r); gl_FragColor=vec4(mix(tx(px).rgb,col,edge),1.); }`;
+      float w=smoothstep(c.x+R*.15, c.x-R*1.1, px.x);              // o que a lente já atravessou fica branco
+      vec3 outside=shade(m(px), w);
+      float halo=smoothstep(1.6,1.,r)*(1.-smoothstep(1.,1.02,r)); outside+=vec3(.9,1.,.95)*.035*halo;
+      if(r>=1.){ gl_FragColor=vec4(outside,1.); return; }
+      float z=sqrt(1.-r*r), k=1.-z, s=.78+.42*k*k, ca=.02*k; vec2 o=px-c;
+      vec3 col=vec3(shade(m(c+o*(s-ca)),1.).r, shade(m(c+o*s),1.).g, shade(m(c+o*(s+ca)),1.).b);
+      col=mix(col, vec3(1.), .05+.22*pow(k,3.));                    // borda do vidro (fresnel)
+      vec2 h=d-vec2(-.38,.42); col+=vec3(1.)*.42*exp(-dot(h,h)*14.); // reflexo de luz
+      col+=vec3(.85,1.,.92)*.08*smoothstep(.7,1.,-d.y)*smoothstep(.98,.6,r);
+      float edge=smoothstep(1.,.985,r); gl_FragColor=vec4(mix(outside,col,edge),1.); }`;
   const sh=(type,src)=>{ const o=gl.createShader(type); gl.shaderSource(o,src); gl.compileShader(o); if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)) throw gl.getShaderInfoLog(o); return o; };
   let prog; try{ prog=gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(prog); }catch(e){ return; }
   gl.useProgram(prog);
@@ -422,19 +424,19 @@ let lensT=0, lensP=0, clearVisible=false, glReady=false, glDraw=()=>{};
   let W=0,H=0,dpr=1;
   function paintText(){ dpr=Math.min(devicePixelRatio||1, innerWidth<860?2:1.75); W=Math.round(glc.clientWidth*dpr); H=Math.round(glc.clientHeight*dpr);
     glc.width=off.width=W; glc.height=off.height=H; gl.viewport(0,0,W,H);
-    g.fillStyle="#f8f6f2"; g.fillRect(0,0,W,H);
+    g.fillStyle="#000"; g.fillRect(0,0,W,H);
     const vw=W/100, big=Math.max(64*dpr, Math.min(300*dpr, 15*vw)), mob=innerWidth<860;
     const f1=`300 ${big}px Inter, system-ui, sans-serif`, f2=`italic 400 ${big*1.02}px "Instrument Serif", Georgia, serif`;
     g.textBaseline="alphabetic";
     g.font=f1; const sp=-0.04*big; const chars=["À","S"]; const cw=chars.map(ch=>g.measureText(ch).width+sp); const wA=cw.reduce((a,b)=>a+b,0);
     const gap=big*0.26; g.font=f2; const wB=g.measureText("claras").width;
     const total=wA+gap+wB; let x=(W-total)/2; const base=H*0.5+big*0.3;
-    g.font=f1; g.fillStyle="#1b211d"; chars.forEach((ch,i)=>{ g.fillText(ch,x,base); x+=cw[i]; }); x+=gap;
-    g.font=f2; g.fillStyle="#4f6656"; g.fillText("claras",x,base);
-    const fs2=Math.max(14*dpr, Math.min(22*dpr, 1.5*vw)); g.font=`400 ${fs2}px Inter, system-ui, sans-serif`; g.fillStyle="#5f6862"; g.textAlign="center";
-    g.fillText("[   preço e prazo combinados antes de começar   ]", W/2, base+big*0.32+fs2); g.textAlign="left";
+    g.font=f1; g.fillStyle="#f00"; chars.forEach((ch,i)=>{ g.fillText(ch,x,base); x+=cw[i]; }); x+=gap;
+    g.font=f2; g.fillStyle="#f00"; g.fillText("claras",x,base);
+    const fs2=Math.max(14*dpr, Math.min(22*dpr, 1.5*vw)); g.font=`400 ${fs2}px Inter, system-ui, sans-serif`; g.fillStyle="#0f0"; g.textAlign="center";
+    g.fillText("[   clareamento com controle de sensibilidade   ]", W/2, base+big*0.32+fs2); g.textAlign="left";
     gl.bindTexture(gl.TEXTURE_2D,tex); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,off);
-    gl.uniform2f(uRes,W,H); gl.uniform3f(uBg,248/255,246/255,242/255); }
+    gl.uniform2f(uRes,W,H); gl.uniform3f(uBg,31/255,40/255,35/255); }
   glDraw=function(){ if(!W) return; const d=Math.min(W,H)*(innerWidth<860?0.5:0.4), R=d/2;
     const e=eio(lensP), x=-R*1.2+(W+R*2.4)*e, y=H*0.5+Math.sin(lensP*Math.PI*2)*H*0.05;
     gl.uniform2f(uC,x,H-y); gl.uniform1f(uR,R); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); };
@@ -450,7 +452,7 @@ const rows=[...document.querySelectorAll(".name-row")];
 function teamFx(){ rows.forEach((row,i)=>{ const r=row.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; const k=(r.top+r.height/2)/innerHeight-0.5;
   row.querySelector(".giant").style.setProperty("--x", (k*(i%2?-1:1)*18)+"vw"); row.querySelector(".card").style.setProperty("--r", (k*(i%2?6:-6))+"deg"); }); }
 const hdr=document.querySelector("header");
-function headerFx(){ const hb=hero.getBoundingClientRect().bottom, vr=visit.getBoundingClientRect(); hdr.classList.toggle("solid", hb<=80); hdr.classList.toggle("over-deep", vr.top<=60 && vr.bottom>60); }
+function headerFx(){ const hb=hero.getBoundingClientRect().bottom, vr=visit.getBoundingClientRect(); hdr.classList.toggle("solid", hb<=80); const cr=clear.getBoundingClientRect(); hdr.classList.toggle("over-deep", (vr.top<=60 && vr.bottom>60) || (cr.top<=60 && cr.bottom>60)); }
 // rolagem suave
 let lenis=null;
 if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches){
