@@ -30,28 +30,34 @@
   header nav a:hover::after{transform:scaleX(1); transform-origin:left}
   .logo{font-family:"Instrument Serif", serif; font-size:30px; letter-spacing:.02em; text-decoration:none; line-height:1}
   .logo small{display:block; font-family:Inter, sans-serif; font-size:8.5px; letter-spacing:.42em; text-transform:uppercase; color:var(--mute); margin-top:3px}
-  .btn{display:inline-flex; align-items:center; gap:10px; padding:12px 20px; border-radius:99px; background:var(--ink); color:var(--bg); text-decoration:none; font-size:13px; letter-spacing:.02em; transition:transform .3s, background .3s}
+  .btn{display:inline-flex; align-items:center; gap:12px; padding:7px 7px 7px 20px; min-height:44px; border-radius:99px; background:var(--ink); color:var(--bg); text-decoration:none; font-size:13px; letter-spacing:.02em; transition:transform .3s, background .3s}
+  .btn .arr{width:30px; height:30px; border-radius:50%; background:var(--bg); color:var(--ink); display:flex; align-items:center; justify-content:center; transition:transform .45s cubic-bezier(.22,1,.36,1)}
+  .btn:hover .arr{transform:translateX(3px) rotate(-45deg)}
+  .btn.ghost{padding:12px 20px}
   .btn:hover{background:#34403a; transform:translateY(-1px)}
   .btn.ghost{background:transparent; color:var(--ink); border:1px solid var(--line)}
 
 
   /* hero */
-  .hero{position:relative; min-height:100vh; min-height:100svh; display:grid; grid-template-columns:44% 56%; background:var(--bg)}
-  .hero-media{position:relative; overflow:hidden; margin:96px 0 0; border-radius:0}
-  .hero-media img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scale(1.08); opacity:0; animation:heroImg 2.2s cubic-bezier(.22,1,.36,1) .25s forwards}
-  @keyframes heroImg{to{opacity:1; transform:scale(1)}}
-  .hero-copy{grid-column:1; grid-row:1; align-self:end; padding:0 4vw clamp(70px,12vh,130px) 5vw}
-  .hero-media{grid-column:2; grid-row:1}
-  .hero-copy h1{font-size:clamp(56px,7.4vw,128px); line-height:.92; letter-spacing:-.015em; margin-top:22px}
-  .hero-copy h1 em{font-style:italic; color:#4f6656}
-  .hero-copy .lead{max-width:30ch; margin-top:22px; font-size:15.5px; line-height:1.6; color:var(--mute)}
-  .hero-copy .btn{margin-top:30px}
-  .hero-copy>.eyebrow,.hero-copy>.lead,.hero-copy>.btn{opacity:0; transform:translateY(18px); animation:rise 1.2s cubic-bezier(.22,1,.36,1) forwards}
-  .hero-copy>.eyebrow{animation-delay:.35s} .hero-copy>.lead{animation-delay:1s} .hero-copy>.btn{animation-delay:1.15s}
-  @keyframes rise{to{opacity:1; transform:none}}
+  .hero{position:relative; height:230vh; background:var(--bg)}
+  .hero-stage{position:sticky; top:0; height:100vh; height:100svh; overflow:hidden}
+  .hero-type{position:absolute; left:0; right:0; top:clamp(96px,15vh,150px); text-align:center; will-change:transform,opacity}
+  .hero-type .eyebrow{justify-content:center}
+  .hero-type h1{margin-top:2.2vh; font-weight:300; line-height:.86; letter-spacing:-.035em}
+  .hero-type .l1{display:block; font-family:Inter, sans-serif; font-weight:200; text-transform:uppercase; font-size:clamp(46px,10.6vw,206px)}
+  .hero-type .l2{display:block; font-size:clamp(58px,13vw,252px); letter-spacing:-.02em; margin-top:-.06em}
+  .hero-type .l2 em{font-style:italic; color:#4f6656}
+  .hero-window{position:absolute; left:50%; top:67%; width:28vw; height:42vh; transform:translate(-50%,-50%); border-radius:22px; overflow:hidden; box-shadow:0 30px 80px rgba(27,33,29,.18)}
+  .hero-window img{width:100%; height:100%; object-fit:cover; transform:scale(1.15); will-change:transform}
+  .hero-side{position:absolute; left:5vw; bottom:clamp(60px,10vh,110px); max-width:260px}
+  .hero-side p{font-size:15px; line-height:1.6; color:var(--mute)}
+  .hero-side .btn{margin-top:20px}
   .hero-foot{position:absolute; left:5vw; right:5vw; bottom:26px; display:flex; justify-content:space-between; font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--mute)}
-  .hero-foot span:last-child{color:var(--bg); mix-blend-mode:difference}
   .scrollcue{display:flex; align-items:center; gap:10px} .scrollcue i{width:40px; height:1px; background:currentColor; transform-origin:left; animation:cue 2.2s ease-in-out infinite}
+  .hero-type .eyebrow,.hero-side,.hero-foot{opacity:0; animation:rise 1.2s cubic-bezier(.22,1,.36,1) forwards} .hero-type .eyebrow{animation-delay:.3s} .hero-side{animation-delay:1.1s} .hero-foot{animation-delay:1.3s}
+  .hero-window{clip-path:inset(100% 0 0 0 round 22px); animation:winIn 1.6s cubic-bezier(.77,0,.18,1) .55s forwards}
+  @keyframes winIn{to{clip-path:inset(0 0 0 0 round 22px)}}
+  @keyframes rise{from{opacity:0; transform:translateY(16px)} to{opacity:1; transform:none}}
   @keyframes cue{0%{transform:scaleX(0)}50%{transform:scaleX(1)}100%{transform:scaleX(0); transform-origin:right}}
   .eyebrow.light{color:rgba(255,255,255,.85)}
   header.over-deep{color:var(--deep-ink); background:rgba(38,48,42,.82)!important; border-color:rgba(243,240,234,.1)!important} header.over-deep .logo small{color:rgba(243,240,234,.6)} header.over-deep .btn{background:var(--deep-ink); color:var(--deep)}
@@ -82,6 +88,19 @@
   .statement p{font-size:clamp(32px,4vw,62px); line-height:1.12; max-width:24ch}
   .statement .actions{display:flex; gap:12px; margin-top:44px; flex-wrap:wrap}
 
+  .clear{position:relative; height:240vh; background:var(--bg)}
+  .clear-stage{position:sticky; top:0; height:100vh; height:100svh; overflow:hidden}
+  .clear-text{position:absolute; left:0; top:0; width:100vw; height:100vh; height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; pointer-events:none}
+  .clear-text h2{font-family:Inter, sans-serif; font-weight:300; text-transform:uppercase; font-size:clamp(64px,15vw,300px); line-height:.9; letter-spacing:-.04em; color:var(--ink)}
+  .clear-text h2 .serif{text-transform:none; font-style:italic; letter-spacing:-.02em; color:#4f6656}
+  .clear-text p{margin-top:3vh; font-size:clamp(14px,1.5vw,22px); letter-spacing:.04em; color:var(--mute)}
+  .lens{position:absolute; left:0; top:0; width:38vmin; height:38vmin; border-radius:50%; overflow:hidden; will-change:transform;
+    box-shadow:inset 0 0 0 1px rgba(255,255,255,.7), inset 0 -20px 40px rgba(255,255,255,.35), inset 0 18px 30px rgba(27,33,29,.08), 0 30px 60px rgba(27,33,29,.12);
+    background:radial-gradient(120% 120% at 30% 25%, rgba(255,255,255,.55), rgba(255,255,255,.08) 45%, rgba(220,230,224,.18) 100%)}
+  .lens-inner{position:absolute; left:0; top:0; width:100vw; height:100vh; height:100svh; filter:url(#refract); will-change:transform}
+  .lens .glint{position:absolute; inset:0; border-radius:50%; background:radial-gradient(40% 22% at 34% 18%, rgba(255,255,255,.95), rgba(255,255,255,0) 70%), radial-gradient(60% 40% at 70% 92%, rgba(255,255,255,.5), rgba(255,255,255,0) 70%)}
+  .clear-facts{position:absolute; left:0; right:0; bottom:9vh; display:flex; justify-content:center; gap:clamp(18px,4vw,60px); font-size:11px; letter-spacing:.22em; text-transform:uppercase; color:var(--mute)}
+  .clear-facts span::before{content:"●"; color:#8fa394; margin-right:10px; font-size:8px; vertical-align:2px}
   .details{padding:16vh 0; background:var(--bg)}
   .detail-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:0; margin-top:6vh; border-top:1px solid var(--line)}
   .detail-grid>div{padding:34px 28px 38px 0; border-bottom:1px solid var(--line)}
@@ -144,6 +163,13 @@
   .doc .role{font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--sage); margin-top:6px}
   .doc p{font-size:14px; line-height:1.7; color:var(--mute); margin-top:14px}
 
+  .names{margin-top:6vh}
+  .name-row{position:relative; display:flex; align-items:center; justify-content:center; height:clamp(150px,22vw,330px); border-top:1px solid var(--line); overflow:hidden}
+  .name-row:last-child{border-bottom:1px solid var(--line)}
+  .giant{font-family:Inter, sans-serif; font-weight:200; font-size:clamp(78px,19vw,330px); letter-spacing:-.05em; line-height:1; color:var(--ink); transform:translateX(var(--x,0)); will-change:transform; white-space:nowrap}
+  .card{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%) rotate(var(--r,0deg)); width:clamp(150px,17vw,250px); height:86%; border-radius:18px; background:linear-gradient(160deg,#33403a,#1f2823); color:var(--deep-ink); display:flex; flex-direction:column; justify-content:space-between; padding:18px; box-shadow:0 24px 60px rgba(27,33,29,.25)}
+  .card b{font-size:clamp(60px,7vw,110px); line-height:.9; font-weight:400; color:#cfdcd1}
+  .card strong{display:block; font-weight:500; font-size:14px} .card small{display:block; margin-top:4px; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:rgba(243,240,234,.6)}
   .book{padding:18vh 5vw 8vh; width:auto; max-width:none; margin:0; background:var(--deep); color:var(--deep-ink)}
   .book>*{max-width:1320px; margin-left:auto; margin-right:auto}
   .book .eyebrow{color:rgba(243,240,234,.6)} .book .info{color:rgba(243,240,234,.7)} .book .info b{color:var(--deep-ink)}
@@ -161,6 +187,7 @@
   form input:focus, form select:focus{border-color:var(--ink)}
   form .btn{justify-self:start; margin-top:12px; border:0; cursor:pointer}
   .sent{font-size:14px; color:var(--sage); min-height:20px}
+  .wordmark{font-size:clamp(130px,34vw,620px); line-height:.8; letter-spacing:-.04em; text-align:center; margin-top:12vh; color:var(--deep-ink)}
   .legal{display:flex; justify-content:space-between; gap:12px; margin-top:12vh; font-size:11px; letter-spacing:.1em; color:var(--mute)}
 
   .wa-float{position:fixed; right:22px; bottom:22px; z-index:40; display:flex; align-items:center; gap:0; text-decoration:none; color:#fff; opacity:0; transform:translateY(16px) scale(.9); transition:opacity .6s, transform .7s cubic-bezier(.22,1,.36,1)}
@@ -189,10 +216,12 @@
     .visit-copy{padding:26px 6vw 30px; justify-content:flex-start} .visit-steps{margin-top:16px; min-height:0; flex:1} .visit-steps h2{font-size:12vw} .visit-steps p{font-size:15px; margin-top:12px} .visit-steps small{margin-top:14px}
     .visit-bar{margin-top:auto}
     .detail-grid{grid-template-columns:1fr 1fr} .hero-foot span:first-child{display:none}
-    .hero{grid-template-columns:1fr; grid-template-rows:auto auto; min-height:0}
-    .hero-media{grid-column:1; grid-row:1; margin:72px 0 0; height:52svh}
-    .hero-copy{grid-column:1; grid-row:2; padding:32px 6vw 70px} .hero-copy h1{font-size:15vw}
-    .hero-foot{position:static; grid-row:3; padding:0 6vw 26px} .hero-foot span:last-child{display:none}
+    .hero-type{top:110px} .hero-type .l1{font-size:12.4vw} .hero-type .l2{font-size:16vw}
+    .hero-window{width:72vw; height:38vh; top:62%}
+    .hero-side{left:6vw; right:6vw; max-width:none; bottom:64px} .hero-side p{display:none}
+    .hero-foot span:first-child{display:none}
+    .clear-facts{flex-direction:column; align-items:center; gap:10px; bottom:7vh}
+    .card{width:34vw} .name-row{height:44vw}
     .wa-icon{width:54px; height:54px} .wa-float{right:16px; bottom:16px}
   }
 </style>
@@ -202,18 +231,19 @@
 <header>
   <a class="logo" href="#">Alva<small>Odontologia</small></a>
   <nav class="links"><a href="#visita">Primeira visita</a><a href="#tratamentos">Tratamentos</a><a href="#clinica">A clínica</a><a href="#duvidas">Dúvidas</a></nav>
-  <a class="btn" href="#agendar">Agendar avaliação</a>
+  <a class="btn" href="#agendar">Agendar avaliação <i class="arr"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a>
 </header>
 
-<section class="hero">
-  <div class="hero-media"><img src="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1200&q=70" srcset="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=800&q=70 800w, https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1200&q=70 1200w" sizes="(max-width:860px) 100vw, 60vw" decoding="async" alt="Consultório com cadeira odontológica sob uma claraboia" fetchpriority="high"></div>
-  <div class="hero-copy">
-    <div class="eyebrow">Jardim Europa · São Paulo</div>
-    <h1 class="serif">Odontologia<br>sem <em>pressa.</em></h1>
-    <p class="lead">Uma casa no Jardim Europa para poucos pacientes por vez.</p>
-    <a class="btn" href="#agendar">Agendar avaliação</a>
+<section class="hero" id="topo">
+  <div class="hero-stage">
+    <div class="hero-type">
+      <div class="eyebrow">Jardim Europa · São Paulo</div>
+      <h1><span class="l1">Odontologia</span><span class="l2 serif">sem <em>pressa.</em></span></h1>
+    </div>
+    <div class="hero-window"><img src="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1600&q=70" srcset="https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=900&q=70 900w, https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=1600&q=70 1600w, https://images.unsplash.com/photo-1643916800611-1302e8d27c38?auto=format&fit=crop&w=2200&q=70 2200w" sizes="100vw" decoding="async" fetchpriority="high" alt="Consultório com cadeira odontológica sob uma claraboia"></div>
+    <div class="hero-side"><p>Uma casa para poucos pacientes por vez.</p><a class="btn" href="#agendar">Agendar avaliação <i class="arr"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></div>
+    <div class="hero-foot"><span>Implantes · Lentes · Alinhadores</span><span class="scrollcue">Role<i></i></span></div>
   </div>
-  <div class="hero-foot"><span>Implantes · Lentes de porcelana · Alinhadores</span><span class="scrollcue">Role<i></i></span></div>
 </section>
 
 <section class="visit" id="visita">
@@ -258,7 +288,15 @@
     </div>
   </section>
 
-  <section id="detalhes" class="details">
+  <section class="clear" id="claras">
+  <div class="clear-stage">
+    <div class="clear-text"><h2>ÀS <span class="serif">claras</span></h2><p>[ &nbsp; preço e prazo combinados antes de começar &nbsp; ]</p></div>
+    <div class="lens" aria-hidden="true"><div class="lens-inner"><div class="clear-text"><h2>ÀS <span class="serif">claras</span></h2><p>[ &nbsp; preço e prazo combinados antes de começar &nbsp; ]</p></div></div><i class="glint"></i></div>
+    <div class="clear-facts"><span>Plano por escrito</span><span>Valores antes de começar</span><span>Retornos incluídos</span></div>
+  </div>
+  <svg width="0" height="0" style="position:absolute"><filter id="refract" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.008 0.012" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+</section>
+<section id="detalhes" class="details">
     <div class="wrap">
       <div class="sec-head up"><div><div class="eyebrow">Detalhes</div><h2 class="serif">O que muda aqui</h2></div><p>Escolhas concretas, que você percebe na primeira visita.</p></div>
       <div class="detail-grid">
@@ -282,10 +320,10 @@
 
   <section id="equipe" class="team wrap">
     <div class="sec-head up"><div><div class="eyebrow">Equipe</div><h2 class="serif">Quem cuida</h2></div><p>Três especialistas no mesmo plano.</p></div>
-    <div class="team-grid">
-      <div class="doc up"><div class="mono">H</div><h3>Dra. Helena Prado</h3><div class="role">Reabilitação oral e implantes</div></div>
-      <div class="doc up"><div class="mono">R</div><h3>Dr. Rafael Moura</h3><div class="role">Estética e lentes de porcelana</div></div>
-      <div class="doc up"><div class="mono">C</div><h3>Dra. Clara Nunes</h3><div class="role">Ortodontia e alinhadores</div></div>
+    <div class="names">
+      <div class="name-row"><span class="giant">HELENA</span><div class="card"><b class="serif">H</b><div><strong>Dra. Helena Prado</strong><small>Implantes e reabilitação</small></div></div></div>
+      <div class="name-row"><span class="giant">RAFAEL</span><div class="card"><b class="serif">R</b><div><strong>Dr. Rafael Moura</strong><small>Lentes de porcelana</small></div></div></div>
+      <div class="name-row"><span class="giant">CLARA</span><div class="card"><b class="serif">C</b><div><strong>Dra. Clara Nunes</strong><small>Ortodontia e alinhadores</small></div></div></div>
     </div>
   </section>
 
@@ -311,10 +349,11 @@
         <label>Nome<input required name="nome" autocomplete="name"></label>
         <label>WhatsApp<input required name="tel" inputmode="tel" autocomplete="tel"></label>
         <label>Interesse<select name="interesse"><option>Implantes</option><option>Lentes de porcelana</option><option>Alinhadores invisíveis</option><option>Clareamento</option><option>Avaliação geral</option></select></label>
-        <button class="btn" type="submit">Solicitar avaliação</button>
+        <button class="btn" type="submit">Solicitar avaliação <i class="arr"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></button>
         <div class="sent" id="sent"></div>
       </form>
     </div>
+    <div class="wordmark serif" aria-hidden="true">Alva</div>
     <div class="legal"><span>© 2026 Alva Odontologia · clínica fictícia</span><span>Site conceitual · fotos temporárias do Unsplash</span></div>
   </footer>
 </main>
@@ -345,7 +384,27 @@ function visitFx(){ const r=visit.getBoundingClientRect(); if(r.bottom<0||r.top>
   imgsV.forEach((im,i)=>{ const d=Math.max(-1,Math.min(1,x-i)); im.style.transform=`scale(${1.06-0.06*Math.max(0,1-Math.abs(d))}) translateY(${d*-3}%)`; });
   bar.style.transform=`scaleX(${k})`;
   const i=Math.min(n-1,Math.round(x)); if(i!==step){ step=i; steps.forEach((s,j)=>s.classList.toggle("on", j===i)); } }
-const hdr=document.querySelector("header"), hero=document.querySelector(".hero");
+const hero=document.querySelector(".hero"), win=hero.querySelector(".hero-window"), winImg=win.querySelector("img"), htype=hero.querySelector(".hero-type"), hside=hero.querySelector(".hero-side"), hfoot=hero.querySelector(".hero-foot");
+const clamp01=v=>Math.max(0,Math.min(1,v)), eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+// abertura: a janela cresce até ocupar a tela; o título sobe e some
+function heroFx(){ const r=hero.getBoundingClientRect(); if(r.bottom<0) return; const k=clamp01(-r.top/(r.height-innerHeight)), e=eio(k);
+  const W=innerWidth, H=innerHeight, mob=W<860, w0=mob?.72*W:.28*W, h0=mob?.38*H:.42*H, t0=mob?.62:.67;
+  win.style.width=(w0+(W-w0)*e)+"px"; win.style.height=(h0+(H-h0)*e)+"px"; win.style.top=((t0+(.5-t0)*e)*100)+"%"; win.style.borderRadius=(22*(1-e))+"px";
+  if(k>0.001){ win.style.animation="none"; win.style.clipPath="none"; }
+  winImg.style.transform=`scale(${1.15-0.15*e})`;
+  htype.style.transform=`translateY(${-e*18}vh)`; htype.style.opacity=1-clamp01(k*1.6);
+  const o=1-clamp01(k*3); hside.style.opacity=o; hfoot.style.opacity=o; if(k>0.001){ hside.style.animation=hfoot.style.animation="none"; } }
+// às claras: a lente de vidro atravessa o texto e o distorce
+const clear=document.getElementById("claras"), lens=clear.querySelector(".lens"), lensIn=clear.querySelector(".lens-inner");
+function clearFx(){ const r=clear.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; const k=clamp01(-r.top/(r.height-innerHeight));
+  const W=innerWidth, H=innerHeight, d=lens.offsetWidth, x=-d*0.6+(W+d*0.2)*eio(k), y=H*0.5-d*0.5+Math.sin(k*Math.PI*2)*H*0.06;
+  lens.style.transform=`translate(${x}px,${y}px)`;
+  lensIn.style.transformOrigin=`${x+d/2}px ${y+d/2}px`; lensIn.style.transform=`translate(${-x}px,${-y}px) scale(1.12)`; }
+// equipe: nomes deslizam em sentidos opostos, cartões giram de leve
+const rows=[...document.querySelectorAll(".name-row")];
+function teamFx(){ rows.forEach((row,i)=>{ const r=row.getBoundingClientRect(); if(r.bottom<0||r.top>innerHeight) return; const k=(r.top+r.height/2)/innerHeight-0.5;
+  row.querySelector(".giant").style.setProperty("--x", (k*(i%2?-1:1)*18)+"vw"); row.querySelector(".card").style.setProperty("--r", (k*(i%2?6:-6))+"deg"); }); }
+const hdr=document.querySelector("header");
 function headerFx(){ const hb=hero.getBoundingClientRect().bottom, vr=visit.getBoundingClientRect(); hdr.classList.toggle("solid", hb<=80); hdr.classList.toggle("over-deep", vr.top<=60 && vr.bottom>60); }
 // rolagem suave
 let lenis=null;
@@ -354,20 +413,20 @@ if (window.Lenis && !matchMedia("(prefers-reduced-motion: reduce)").matches){
   (function raf(t){ lenis.raf(t); requestAnimationFrame(raf); })(performance.now());
   document.documentElement.style.scrollBehavior="auto";
 }
-let ticking=false; addEventListener("scroll",()=>{ if(!ticking){ ticking=true; requestAnimationFrame(()=>{ visitFx(); headerFx(); ticking=false; }); } },{passive:true}); visitFx(); headerFx();
+let ticking=false; addEventListener("scroll",()=>{ if(!ticking){ ticking=true; requestAnimationFrame(()=>{ heroFx(); visitFx(); clearFx(); teamFx(); headerFx(); ticking=false; }); } },{passive:true}); addEventListener("resize",()=>{ heroFx(); clearFx(); }); heroFx(); visitFx(); clearFx(); teamFx(); headerFx();
 setTimeout(()=>document.getElementById("loader").classList.add("done"),400);
 // títulos sobem palavra por palavra
-document.querySelectorAll(".hero-copy h1, .sec-head h2, .visit-steps h2, .book h2").forEach(h=>{ let i=0;
+document.querySelectorAll(".hero-type .l1, .hero-type .l2, .sec-head h2, .visit-steps h2, .book h2").forEach(h=>{ let i=0;
   const walk=n=>{ [...n.childNodes].forEach(c=>{ if(c.nodeType===3){ const frag=document.createDocumentFragment();
       c.textContent.split(/(\s+)/).forEach(t=>{ if(!t) return; if(/^\s+$/.test(t)){ frag.appendChild(document.createTextNode(t)); return; }
         const w=document.createElement("span"); w.className="w"; const inner=document.createElement("span"); inner.textContent=t; inner.style.setProperty("--i",i++); w.appendChild(inner); frag.appendChild(w); });
       c.replaceWith(frag); } else if(c.nodeType===1 && c.tagName!=="BR") walk(c); }); };
   walk(h); h.classList.add("split"); });
-const heroH=document.querySelector(".hero-copy h1"); setTimeout(()=>heroH.classList.add("in"),500);
+setTimeout(()=>document.querySelectorAll(".hero-type .split").forEach(h=>h.classList.add("in")),350);
 document.querySelectorAll(".sec-head h2, .book h2").forEach(h=>io.observe(h));
 // botão do WhatsApp aparece depois do hero e mostra o rótulo uma vez
 const wa=document.querySelector(".wa-float"); let waHinted=false;
-function waFx(){ const show=scrollY>innerHeight*0.6; wa.classList.toggle("show",show);
+function waFx(){ const show=scrollY>innerHeight*1.4; wa.classList.toggle("show",show);
   if(show && !waHinted){ waHinted=true; wa.classList.add("hint"); setTimeout(()=>wa.classList.remove("hint"),3200); } }
 addEventListener("scroll",waFx,{passive:true}); waFx();
 // links internos
