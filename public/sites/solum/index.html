@@ -25,22 +25,22 @@
     background:linear-gradient(to bottom, rgba(10,6,4,.45), rgba(10,6,4,0) 26%),
                linear-gradient(to top, rgba(10,6,4,.55), rgba(10,6,4,0) 40%); }
   header { position:fixed; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center;
-    padding:28px 5vw; font-size:13px; letter-spacing:.04em; }
+    padding:28px 5vw; font-size:16px; letter-spacing:.04em; }
   header nav { display:flex; gap:clamp(16px,3vw,44px); }
   header a { color:var(--ink); text-decoration:none; opacity:.85; }
   .mark { font-family:"Cormorant Garamond", serif; font-size:clamp(24px,2.4vw,34px); letter-spacing:.32em; font-weight:500; }
-  .mark small { display:block; font-family:Inter, sans-serif; font-size:9px; letter-spacing:.5em; opacity:.8; margin-top:2px; }
+  .mark small { display:block; font-family:Inter, sans-serif; font-size:12px; letter-spacing:.25em; opacity:.8; margin-top:2px; }
   .copy { position:fixed; left:5vw; bottom:clamp(28px,7vh,72px); max-width:760px; }
-  .label { font-size:11px; letter-spacing:.3em; text-transform:uppercase; opacity:.85; display:flex; align-items:center; gap:12px; transition:opacity .5s; }
+  .label { font-size:13px; letter-spacing:.3em; text-transform:uppercase; opacity:.85; display:flex; align-items:center; gap:12px; transition:opacity .5s; }
   .label::before { content:""; width:28px; height:1px; background:var(--ink); }
   h1 { font-family:"Cormorant Garamond", serif; font-weight:400; font-size:clamp(40px,6vw,96px); line-height:.98; letter-spacing:-.01em; margin-top:14px;
     text-shadow:0 2px 30px rgba(0,0,0,.25); transition:opacity .6s, transform .6s; }
   h1.out { opacity:0; transform:translateY(14px); }
-  .meter { position:fixed; right:5vw; bottom:clamp(28px,7vh,72px); text-align:right; font-size:12px; letter-spacing:.2em; opacity:.85; }
+  .meter { position:fixed; right:5vw; bottom:clamp(28px,7vh,72px); text-align:right; font-size:14px; letter-spacing:.2em; opacity:.85; }
   .meter b { display:block; font-family:"Cormorant Garamond", serif; font-weight:400; font-size:44px; letter-spacing:0; }
-  .hint { position:fixed; left:50%; bottom:28px; transform:translateX(-50%); font-size:10px; letter-spacing:.35em; opacity:.8; transition:opacity .6s; }
-  .tag { position:fixed; left:0; top:0; opacity:0; pointer-events:none; display:flex; flex-direction:column; gap:2px; padding:8px 12px; border-left:1px solid rgba(244,239,232,.8); background:rgba(14,9,6,.42); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); font-size:12px; line-height:1.35; }
-  .tag b { font-weight:500; letter-spacing:.08em; text-transform:uppercase; font-size:10px; opacity:.85; }
+  .hint { position:fixed; left:50%; bottom:28px; transform:translateX(-50%); font-size:13px; letter-spacing:.35em; opacity:.8; transition:opacity .6s; }
+  .tag { position:fixed; left:0; top:0; opacity:0; pointer-events:none; display:flex; flex-direction:column; gap:2px; padding:8px 12px; border-left:1px solid rgba(244,239,232,.8); background:rgba(14,9,6,.42); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); font-size:14px; line-height:1.35; }
+  .tag b { font-weight:500; letter-spacing:.08em; text-transform:uppercase; font-size:13px; opacity:.85; }
   .debug { position:fixed; top:90px; right:5vw; font:11px/1.5 ui-monospace, monospace; background:rgba(0,0,0,.45); padding:8px 10px; border-radius:6px; display:none; }
 
   /* ---------- camadas fixas da abertura ---------- */
@@ -59,7 +59,7 @@
   main{position:relative; z-index:5; background:#120d0a}
   main::before{content:""; position:absolute; left:0; right:0; top:-40vh; height:40vh; background:linear-gradient(to bottom, rgba(18,13,10,0), #120d0a); pointer-events:none}
   .wrap{width:min(1320px, 90vw); margin:0 auto}
-  .eyebrow{font-size:11px; letter-spacing:.3em; text-transform:uppercase; opacity:.7; display:flex; align-items:center; gap:12px}
+  .eyebrow{font-size:13px; letter-spacing:.3em; text-transform:uppercase; opacity:.7; display:flex; align-items:center; gap:12px}
   .eyebrow::before{content:""; width:28px; height:1px; background:var(--ink)}
   .serif{font-family:"Cormorant Garamond", serif; font-weight:400}
   .manifesto{padding:22vh 0 18vh}
@@ -67,17 +67,17 @@
   .manifesto p span{opacity:.18; transition:opacity .2s}
   .sec-head{display:flex; justify-content:space-between; align-items:end; gap:24px; padding-bottom:6vh; border-bottom:1px solid rgba(244,239,232,.14)}
   .sec-head h2{font-size:clamp(44px,7vw,120px); line-height:.9; margin-top:18px}
-  .sec-head .count{font-size:12px; letter-spacing:.2em; opacity:.7; text-align:right}
+  .sec-head .count{font-size:14px; letter-spacing:.2em; opacity:.7; text-align:right}
   .sec-head .count b{display:block; font-family:"Cormorant Garamond", serif; font-weight:400; font-size:clamp(40px,4vw,64px); letter-spacing:0}
   /* projeto */
   .proj{padding:14vh 0 6vh}
   .proj-top{display:grid; grid-template-columns:auto 1fr auto; align-items:baseline; gap:28px; margin-bottom:5vh}
   .proj-top .n{font-family:"Cormorant Garamond", serif; font-size:clamp(22px,2vw,30px); opacity:.6}
   .proj-top h3{font-family:"Cormorant Garamond", serif; font-weight:400; font-size:clamp(40px,6vw,96px); line-height:.95}
-  .proj-top .where{font-size:12px; letter-spacing:.18em; text-transform:uppercase; opacity:.7; text-align:right}
+  .proj-top .where{font-size:14px; letter-spacing:.18em; text-transform:uppercase; opacity:.7; text-align:right}
   .frame{position:relative; overflow:hidden; background:#1d1611}
   .frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; will-change:transform}
-  .frame .ph{position:absolute; inset:0; display:none; align-items:center; justify-content:center; text-align:center; font-size:11px; letter-spacing:.3em; text-transform:uppercase; color:rgba(244,239,232,.5);
+  .frame .ph{position:absolute; inset:0; display:none; align-items:center; justify-content:center; text-align:center; font-size:13px; letter-spacing:.3em; text-transform:uppercase; color:rgba(244,239,232,.5);
     background:radial-gradient(120% 90% at 30% 20%, #3a2a1f, #1a130e 70%)}
   .frame.missing .ph{display:flex} .frame.missing img{display:none}
   .reveal{clip-path:inset(12% 8% 12% 8%); transition:clip-path 1.6s cubic-bezier(.7,0,.15,1)}
@@ -87,10 +87,10 @@
   .proj-body .tall{aspect-ratio:2/3}
   .proj-body .tall.b{margin-top:14vh}
   .info{position:sticky; top:16vh; padding-top:2vh}
-  .info p{font-size:15px; line-height:1.7; opacity:.82; max-width:42ch}
+  .info p{font-size:17px; line-height:1.7; opacity:.82; max-width:42ch}
   .ficha{margin-top:4vh; border-top:1px solid rgba(244,239,232,.14)}
   .ficha div{display:flex; justify-content:space-between; gap:18px; padding:12px 0; border-bottom:1px solid rgba(244,239,232,.14); font-size:13px; opacity:0; transform:translateY(10px); transition:opacity .7s, transform .7s}
-  .ficha div span:first-child{letter-spacing:.16em; text-transform:uppercase; font-size:10.5px; opacity:.6; padding-top:2px}
+  .ficha div span:first-child{letter-spacing:.16em; text-transform:uppercase; font-size:13px; opacity:.6; padding-top:2px}
   .ficha.in div{opacity:1; transform:none}
   .plan{margin-top:5vh; width:100%; height:auto; color:var(--ink)}
   .plan path,.plan rect,.plan line,.plan circle{fill:none; stroke:currentColor; stroke-width:1.1; vector-effect:non-scaling-stroke}
@@ -100,27 +100,27 @@
   .studio{padding:22vh 0 10vh}
   .studio-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:clamp(24px,5vw,90px); margin-top:8vh; align-items:center}
   .studio-grid .frame{aspect-ratio:3/2}
-  .studio-grid p{font-size:16px; line-height:1.75; opacity:.85; max-width:46ch} .studio-grid p+p{margin-top:18px}
+  .studio-grid p{font-size:18px; line-height:1.75; opacity:.85; max-width:46ch} .studio-grid p+p{margin-top:18px}
   .nums{display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:12vh; border-top:1px solid rgba(244,239,232,.14); padding-top:5vh}
   .nums b{display:block; font-family:"Cormorant Garamond", serif; font-weight:400; font-size:clamp(48px,6vw,96px); line-height:1}
-  .nums span{font-size:11px; letter-spacing:.22em; text-transform:uppercase; opacity:.65}
+  .nums span{font-size:13px; letter-spacing:.22em; text-transform:uppercase; opacity:.65}
   .timeline{margin-top:12vh}
   .timeline div{display:grid; grid-template-columns:120px 1fr; gap:24px; padding:22px 0; border-bottom:1px solid rgba(244,239,232,.14)}
   .timeline b{font-family:"Cormorant Garamond", serif; font-weight:400; font-size:28px}
-  .timeline span{font-size:15px; opacity:.8; padding-top:8px}
+  .timeline span{font-size:17px; opacity:.8; padding-top:8px}
   /* contato */
   footer.contact{padding:22vh 0 6vh; border-top:1px solid rgba(244,239,232,.14); margin-top:10vh}
   .contact h2{font-size:clamp(52px,10vw,170px); line-height:.88; margin-top:22px}
   .contact a.mail{display:inline-block; margin-top:6vh; font-family:"Cormorant Garamond", serif; font-size:clamp(26px,3.2vw,48px); color:var(--ink); text-decoration:none; border-bottom:1px solid rgba(244,239,232,.4); padding-bottom:6px; transition:border-color .4s}
   .contact a.mail:hover{border-color:var(--ink)}
   .contact-cols{display:grid; grid-template-columns:repeat(3,1fr); gap:24px; margin-top:14vh; font-size:13px; line-height:1.8; opacity:.8}
-  .contact-cols b{display:block; font-weight:500; font-size:10.5px; letter-spacing:.22em; text-transform:uppercase; opacity:.6; margin-bottom:8px}
+  .contact-cols b{display:block; font-weight:500; font-size:13px; letter-spacing:.22em; text-transform:uppercase; opacity:.6; margin-bottom:8px}
   .contact-cols a{color:var(--ink); text-decoration:none}
-  .legal{display:flex; justify-content:space-between; margin-top:12vh; font-size:11px; letter-spacing:.12em; opacity:.45}
+  .legal{display:flex; justify-content:space-between; margin-top:12vh; font-size:13px; letter-spacing:.12em; opacity:.45}
   .up{opacity:0; transform:translateY(28px); transition:opacity 1s, transform 1.1s cubic-bezier(.2,.7,.2,1)} .up.in{opacity:1; transform:none}
   /* cursor */
   #cursor{position:fixed; left:0; top:0; z-index:60; width:10px; height:10px; margin:-5px 0 0 -5px; border-radius:50%; background:var(--ink); pointer-events:none; mix-blend-mode:difference;
-    display:none; align-items:center; justify-content:center; font-size:9px; letter-spacing:.2em; color:#000; transition:width .35s, height .35s, margin .35s}
+    display:none; align-items:center; justify-content:center; font-size:12px; letter-spacing:.2em; color:#000; transition:width .35s, height .35s, margin .35s}
   #cursor.big{width:74px; height:74px; margin:-37px 0 0 -37px} #cursor.big::after{content:"VER"}
   @media (pointer:fine){ #cursor{display:flex} }
   @media (max-width:860px){
@@ -131,14 +131,37 @@
     .contact-cols{grid-template-columns:1fr} .sec-head{flex-direction:column; align-items:start} .sec-head .count{text-align:left}
     .timeline div{grid-template-columns:80px 1fr} .legal{flex-direction:column; gap:8px}
   }
-  .byline{position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:30; font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); text-decoration:none;
+  .byline{position:fixed; left:50%; bottom:14px; transform:translateX(-50%); z-index:30; font-size:13px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink); text-decoration:none;
     padding:7px 14px; border:1px solid rgba(244,239,232,.25); border-radius:99px; background:rgba(18,13,10,.55); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); opacity:0; transition:opacity .6s}
   .byline.on{opacity:.9} .byline:hover{opacity:1; border-color:rgba(244,239,232,.6)}
-  @media (max-width:760px){ header nav{display:none} .meter{display:none} h1{font-size:11vw} header{padding:20px 6vw; justify-content:center}
-    .copy{left:6vw; right:6vw} .tag{padding:5px 9px} .tag span{display:none} .tag b{font-size:9px} }
-  @media (max-height:520px) and (orientation:landscape){ header{padding:12px 4vw} .mark{font-size:20px} .mark small{font-size:7px}
-    h1{font-size:clamp(26px,8vh,40px); margin-top:6px} .copy{bottom:14px; left:4vw} .label{font-size:9px}
-    .meter{bottom:14px; right:4vw} .meter b{font-size:26px} .hint{bottom:10px} .tag{font-size:10.5px; padding:5px 9px} .tag b{font-size:9px} }
+  @media (max-width:760px){
+    header { display:grid; grid-template-columns:1fr 1fr; justify-items:center; gap:4px 14px; padding:14px 4vw 6px; }
+    header .mark { grid-column:1/-1; grid-row:1; text-align:center; }
+    header nav { gap:14px; align-items:center; }
+    header nav:first-child { justify-self:end; }
+    header nav:last-child { justify-self:start; }
+    header nav a { display:grid; place-items:center; min-height:44px; font-size:14px; }
+    header.solid { padding-block:8px 0; }
+    section[id], main[id], footer[id] { scroll-margin-top:112px; }
+    .copy { left:6vw; right:6vw; bottom:max(78px,12svh); }
+    h1 { font-size:clamp(40px,10vw,72px); }
+    .meter { display:none; }
+    .hint { bottom:max(22px,env(safe-area-inset-bottom)); white-space:nowrap; }
+    .tag { padding:5px 9px; }
+    .tag span { display:none; }
+    .byline { white-space:nowrap; letter-spacing:.06em; }
+  }
+  @media (max-height:520px) and (orientation:landscape){
+    header { padding-block:6px; }
+    .mark { font-size:22px; }
+    h1 { font-size:clamp(32px,8vh,44px); margin-top:6px; }
+    .copy { bottom:20px; left:4vw; }
+    .meter { bottom:16px; right:4vw; }
+    .meter b { font-size:30px; }
+    .hint { left:auto; right:4vw; bottom:12px; transform:none; }
+    .meter + .hint { bottom:6px; }
+    .tag { padding:4px 8px; }
+  }
 </style>
 </head>
 <body>
@@ -236,7 +259,7 @@
   </footer>
 </main>
 <div id="cursor"></div>
-<a class="byline" href="/conceitos" target="_top">← Gustavo Vinicius · conceito</a>
+<a class="byline" href="/#projetos" target="_top">← Gustavo Vinicius · conceito</a>
 
 <script>
 // Imagens da mais externa para a mais interna, com a escala e o deslocamento MEDIDOS

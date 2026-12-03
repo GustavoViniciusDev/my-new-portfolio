@@ -43,8 +43,8 @@ Inter Tight + JetBrains Mono em vez de Geist + Geist Mono: o site da Karyven (um
 | `text-display` | `clamp(2.75rem, 7vw, 7.5rem)` | 0.9 | -0.035em | Títulos de seção gigantes, CTA final |
 | `text-title` | `clamp(2rem, 3.6vw, 3.5rem)` | 1 | -0.03em | Títulos de bloco, display 500 |
 | `text-lead` | `clamp(1.25rem, 1.6vw, 1.5rem)` | 1.4 | — | Subtítulos |
-| `text-body` | 17px | 1.5 | — | Corpo, máx. ~60ch |
-| `.label` | 11px mono | 1.3 | 0.1em, caixa-alta | `01 — PROJETOS`, tags, metadados |
+| `text-body` | 18–20px | 1.55 | — | Corpo, máx. ~60ch |
+| `.label` | 13–15px mono | 1.4 | 0.06em, caixa-alta | `01 — PROJETOS`, tags, metadados |
 
 ## 4. Grid e espaço
 
@@ -110,7 +110,7 @@ Cara de template (hero centralizado + 3 cards com ícone + gradiente roxo); 3D q
 | 2026-12-02 | Fonte display: Clash Display |
 | 2026-12-02 | Relógio local: Curitiba, PR (fuso America/Sao_Paulo) |
 | 2026-12-02 | Home refeita como um palco único com scroll (`components/home/`): mesa com notebook 3D → mergulho na tela → fita 3D de vídeos → galeria 3×2. Linha do tempo em `components/home/timeline.ts` |
-| 2026-12-02 | Exceção ao "sem bounce": as tags de papel caem com overshoot e o crachá/ticket balançam como objetos pendurados (física de pêndulo, só nesses três elementos) |
+| 2026-12-02 | Exceção ao "sem bounce": as tags de papel caem com overshoot e o ticket da galeria acompanha a seleção |
 | 2026-12-02 | Fonte manuscrita Caveat Brush (Google Fonts, OFL) só no letreiro da hero |
 | 2026-12-02 | Luz do notebook: estúdio de softboxes gerado em código (`studioEnvironment` em `gallery-scene.ts`) no lugar do HDRI da Poly Haven, que deixava o tampo escuro (teto preto refletido); tone mapping Neutral |
 | 2026-12-02 | Frase da hero: "NINGUÉM ESQUECE / UM SITE ASSIM" (tom de desejo), manuscrito "feito sob medida". Textos falam com "você", sem métricas nem prazos inventados |

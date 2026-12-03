@@ -8,12 +8,11 @@ import { cases, concepts, projectHref, type Project } from "@/lib/projects"
 import { cn } from "@/lib/utils"
 import { drawConcept, readFonts } from "./concept-art"
 import type { GalleryScene, SceneItem } from "./gallery-scene"
-import { LanyardBadge } from "./lanyard-badge"
-import { StaticGallery } from "./static-gallery"
+import { ProjectGrid, StaticGallery } from "./static-gallery"
 import { TL, clamp, inOutCubic, mix, outCubic, smooth, span } from "./timeline"
 import styles from "./home.module.css"
 
-/** Grid order: the two real cases, then the four concepts. */
+/** Projects precede the extra stills on the ribbon. */
 const gallery: Project[] = [...cases, ...concepts]
 /** Ribbon-only extras: case stills, so the ribbon reads longer than the grid. */
 const extras = cases.flatMap((c) => (c.media ? [{ kind: "image" as const, src: c.media.still }] : []))
@@ -27,12 +26,18 @@ const chapterOf = (p: number) => (p < 0.02 ? 0 : p < 0.2 ? 1 : p < 0.8 ? 2 : 3)
 
 export function HomeExperience() {
   const reduced = useMediaQuery(REDUCED_MOTION)
+  const compact = useMediaQuery("(max-width: 820px), (max-height: 640px)")
   const [webglFailed, setWebglFailed] = useState(false)
   if (reduced || webglFailed) return <StaticGallery />
-  return <Stage onFail={() => setWebglFailed(true)} />
+  return (
+    <>
+      <Stage compact={compact} onFail={() => setWebglFailed(true)} />
+      {compact && <ProjectGrid />}
+    </>
+  )
 }
 
-function Stage({ onFail }: { onFail: () => void }) {
+function Stage({ compact, onFail }: { compact: boolean; onFail: () => void }) {
   const failRef = useRef(onFail)
   const trackRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -62,7 +67,6 @@ function Stage({ onFail }: { onFail: () => void }) {
     const el = {
       wordmark: q("wordmark"),
       script: q("script"),
-      badge: q("badge"),
       l1: q("l1"),
       l2: q("l2"),
       cap: q("cap"),
@@ -115,7 +119,7 @@ function Stage({ onFail }: { onFail: () => void }) {
       }
       scene?.setSpin(springs.ly.x, springs.lx.x, springs.py.x, springs.px.x)
     }
-    const interactive = (t: EventTarget | null) => !!(t as Element | null)?.closest?.("a,button,[data-el='badge-hit']")
+    const interactive = (t: EventTarget | null) => !!(t as Element | null)?.closest?.("a,button")
     const onDown = (e: PointerEvent) => {
       if (phase !== "hero" || interactive(e.target) || e.button > 0) return
       drag = { id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType !== "mouse" }
@@ -150,7 +154,7 @@ function Stage({ onFail }: { onFail: () => void }) {
       trackRun = Math.max(1, track.offsetHeight - window.innerHeight)
     }
     const readScroll = () => {
-      target = clamp((window.scrollY - trackTop) / trackRun)
+      target = compact ? 0 : clamp((window.scrollY - trackTop) / trackRun)
     }
 
     const applyDom = (pp: number) => {
@@ -158,8 +162,6 @@ function Stage({ onFail }: { onFail: () => void }) {
       el.wordmark.style.transform = `translate3d(0,${-k * 70}px,0)`
       el.wordmark.style.opacity = String(1 - k)
       el.script.style.opacity = String(clamp(1 - k * 1.6))
-      el.badge.style.transform = `translate3d(0,${-115 * k}%,0) rotate(${-6 * k}deg)`
-      el.badge.style.opacity = String(1 - k)
 
       // The two headline lines run past each other like trains.
       const rise = 1 - outCubic(span(pp, TL.rise))
@@ -273,18 +275,20 @@ function Stage({ onFail }: { onFail: () => void }) {
       if (disposed) return
       const fonts = readFonts()
       const items: SceneItem[] = [
-        ...gallery.map<SceneItem>((pr) =>
+        ...(compact ? gallery.slice(0, 1) : gallery).map<SceneItem>((pr) =>
           pr.media
             ? { kind: "video", src: pr.media.video, poster: pr.media.poster }
-            : { kind: "canvas", canvas: drawConcept(pr.concept!.style, fonts) },
+            : pr.image
+              ? { kind: "image", src: pr.image.desktop }
+              : { kind: "canvas", canvas: drawConcept(pr.concept!.style, fonts) },
         ),
-        ...extras,
+        ...(compact ? [] : extras),
       ]
       try {
         // The phone beside the laptop shows the same case as the laptop screen, in its mobile layout.
         const lead = gallery[0].media
         const phone = lead ? { src: lead.mobileVideo, poster: lead.mobilePoster } : undefined
-        scene = createGalleryScene(canvas, items, { reduced: false, phone })
+        scene = createGalleryScene(canvas, items, { reduced: false, phone, projectCount: compact ? 1 : gallery.length })
       } catch {
         failRef.current()
         return
@@ -313,9 +317,9 @@ function Stage({ onFail }: { onFail: () => void }) {
       window.removeEventListener("pointercancel", onUp)
       scene?.dispose()
     }
-  }, [])
+  }, [compact])
 
-  /* ---------- entrance (once): wordmark rises, script writes on, badge drops in ---------- */
+  /* ---------- entrance (once): wordmark rises, script writes on ---------- */
   useEffect(() => {
     const stage = stageRef.current
     if (!stage) return
@@ -355,118 +359,14 @@ function Stage({ onFail }: { onFail: () => void }) {
         }),
       )
       get("hint").forEach((h) => go(h, [{ opacity: 0 }, { opacity: 1 }], { duration: 600, delay: 1800 }))
-      get("badge").forEach((b) => {
-        const drop = go(
-          b,
-          [
-            { opacity: 0, transform: "translateY(-120%) rotate(8deg)" },
-            { opacity: 1, transform: "translateY(0) rotate(-3deg)", offset: 0.6 },
-            { transform: "rotate(1.6deg)", offset: 0.8 },
-            { opacity: 1, transform: "rotate(0)" },
-          ],
-          { duration: 1500, delay: 700 },
-        )
-        // Settled on its strap: a real pendulum on desktop, a gentle keyframe sway elsewhere.
-        drop.finished
-          .then(() => {
-            if (!started) return
-            if (badgePhysics()) return
-            anims.push(
-              b.animate([{ transform: "rotate(-1.1deg)" }, { transform: "rotate(1.1deg)" }], {
-                duration: 3200,
-                iterations: Infinity,
-                direction: "alternate",
-                easing: "ease-in-out",
-              }),
-            )
-          })
-          .catch(() => {})
-      })
     }
 
     // Start when fonts are in, capped at 2.5 s; a 4 s failsafe guarantees nothing stays hidden.
     Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 2500))]).then(() => requestAnimationFrame(run))
     const failsafe = setTimeout(run, 4000)
 
-    /* ---------- badge pendulum (desktop): brush it to push it, grab it to swing it, let go and it keeps going ---------- */
-    const hit = stage.querySelector<HTMLElement>('[data-el="badge-hit"]')
-    const badge = stage.querySelector<HTMLElement>('[data-in="badge"]')
-    let stopPhysics = () => {}
-    const badgePhysics = () => {
-      if (!hit || !badge || !matchMedia("(hover: hover) and (pointer: fine) and (min-width: 821px)").matches) return false
-      let angle = 0 // degrees, CSS sense (positive = clockwise)
-      let vel = 0
-      let grab: { id: number } | null = null
-      let target = 0
-      let lastX = 0
-      let lastMove = 0
-      let raf = 0
-      let prev = performance.now()
-      const pivot = () => {
-        const r = badge.getBoundingClientRect()
-        return { x: r.left + r.width / 2, y: r.top }
-      }
-      const tick = (now: number) => {
-        raf = requestAnimationFrame(tick)
-        const dt = Math.min(0.05, (now - prev) / 1000)
-        prev = now
-        if (stage.dataset.phase !== "hero") return
-        const n = Math.ceil(dt / 0.008)
-        const h = dt / n
-        for (let i = 0; i < n; i++) {
-          // Free: gravity pulls back to hanging, air damps it, a faint draught keeps it alive.
-          // Held: a stiff spring drags it to the hand.
-          const force = grab
-            ? -90 * (angle - target) - 14 * vel
-            : -16 * angle - 1.3 * vel + Math.sin(now / 1700) * 1.2
-          vel += force * h
-          angle = clamp(angle + vel * h, -70, 70)
-        }
-        badge.style.transform = `rotate(${angle.toFixed(3)}deg)`
-      }
-      const onMove = (e: PointerEvent) => {
-        const now = performance.now()
-        const dx = e.clientX - lastX
-        const dtm = Math.max(8, now - lastMove)
-        lastX = e.clientX
-        lastMove = now
-        if (grab) {
-          const pv = pivot()
-          target = clamp((-Math.atan2(e.clientX - pv.x, Math.max(20, e.clientY - pv.y)) * 180) / Math.PI, -70, 70)
-        } else if (e.target === hit) {
-          // Brushing past it: the faster the hand, the harder the push.
-          vel += clamp((-dx / dtm) * 60, -160, 160)
-        }
-      }
-      const onDown = (e: PointerEvent) => {
-        grab = { id: e.pointerId }
-        hit.setPointerCapture(e.pointerId)
-        hit.style.cursor = "grabbing"
-        onMove(e)
-      }
-      const onUp = (e: PointerEvent) => {
-        if (!grab || grab.id !== e.pointerId) return
-        grab = null
-        hit.style.cursor = ""
-      }
-      hit.addEventListener("pointerdown", onDown)
-      window.addEventListener("pointermove", onMove, { passive: true })
-      window.addEventListener("pointerup", onUp)
-      window.addEventListener("pointercancel", onUp)
-      raf = requestAnimationFrame(tick)
-      stopPhysics = () => {
-        cancelAnimationFrame(raf)
-        hit.removeEventListener("pointerdown", onDown)
-        window.removeEventListener("pointermove", onMove)
-        window.removeEventListener("pointerup", onUp)
-        window.removeEventListener("pointercancel", onUp)
-      }
-      return true
-    }
-
     return () => {
       clearTimeout(failsafe)
-      stopPhysics()
       anims.forEach((a) => a.cancel())
     }
   }, [])
@@ -489,9 +389,9 @@ function Stage({ onFail }: { onFail: () => void }) {
   const shown = hovered === null ? null : gallery[hovered]
 
   return (
-    <section ref={trackRef} id="inicio" aria-labelledby="home-title" className={styles.track}>
+    <section ref={trackRef} id="inicio" aria-labelledby="home-title" className={cn(styles.track, compact && styles.compactTrack)}>
       {/* Anchor target for #projetos: the scroll position where the grid has landed. */}
-      <span id="projetos" aria-hidden="true" className="absolute left-0" style={{ top: `calc(${GRID_P} * (var(--track-h) - 100svh))` }} />
+      {!compact && <span id="projetos" aria-hidden="true" className="absolute left-0" style={{ top: `calc(${GRID_P} * (var(--track-h) - 100svh))` }} />}
       {/* Tells the backdrop when the opaque stage stops covering the screen. */}
       <span data-cover-end aria-hidden="true" className="absolute bottom-0 left-0 h-px w-px" />
       <div ref={stageRef} data-phase="hero" className={styles.stage}>
@@ -526,9 +426,6 @@ function Stage({ onFail }: { onFail: () => void }) {
             {home.script}
           </p>
         </div>
-
-        <LanyardBadge />
-
 
         <div data-in="hint" className={cn(styles.hint, styles.pre)} aria-hidden="true">
           <span>{home.hint}</span>
@@ -594,7 +491,7 @@ function Stage({ onFail }: { onFail: () => void }) {
           </ul>
         </div>
 
-        <ul className={styles.links} aria-label="Projetos">
+        <ul hidden={compact} className={styles.links} aria-label="Projetos">
           {gallery.map((pr, i) => (
             <li key={pr.slug}>
               <a

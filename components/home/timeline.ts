@@ -3,7 +3,7 @@
  * DOM overlay and WebGL scene both read these windows, so they can never drift apart.
  */
 export const TL = {
-  /** Hero chrome (wordmark, script, badge) leaves. */
+  /** The wordmark and handwriting leave. */
   heroOut: [0.015, 0.085],
   /** Camera dives into the laptop until the screen fills the view. */
   dive: [0.02, 0.16],

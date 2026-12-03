@@ -108,7 +108,7 @@
   padding: 0 18px;
   border-radius: 999px;
   color: var(--color-fg-muted);
-  font-size: 14.5px;
+  font-size: 1rem;
   font-weight: 550;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -132,7 +132,7 @@
   border-radius: 999px;
   background: var(--color-accent);
   color: var(--color-on-accent);
-  font-size: 14.5px;
+  font-size: 1rem;
   font-weight: 650;
   letter-spacing: -0.01em;
   white-space: nowrap;
@@ -182,14 +182,14 @@
   }
 
   .inner {
-    height: 48px;
+    height: 52px;
     gap: 4px;
     padding: 4px;
   }
 
   .mark {
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
     font-size: 14px;
   }
 
@@ -198,15 +198,15 @@
   }
 
   .link {
-    height: 38px;
-    padding: 0 clamp(9px, 3vw, 14px);
-    font-size: 13.5px;
+    height: 42px;
+    padding: 0 clamp(5px, 1.8vw, 12px);
+    font-size: .9375rem;
   }
 
   .cta {
     justify-content: center;
-    width: 38px;
-    height: 38px;
+    width: 42px;
+    height: 42px;
     padding: 0;
   }
 

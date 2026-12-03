@@ -53,7 +53,7 @@ export function ContactCta() {
               </a>
             </Button>
           </Magnetic>
-          <Button asChild variant="link" className="text-lead">
+          <Button asChild variant="link" className="max-w-full min-w-0 text-lead whitespace-normal [overflow-wrap:anywhere]">
             <a href={`mailto:${site.email}`}>{site.email}</a>
           </Button>
         </div>
