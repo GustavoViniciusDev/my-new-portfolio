@@ -25,9 +25,9 @@ import { join } from "node:path"
 const FPS = 30
 const FORMATS = {
   // 16:10 desktop layout, encoded at the laptop screen's size.
-  desktop: { viewport: { width: 1440, height: 900 }, scale: 1, mobile: false, out: { width: 1152, height: 720 }, file: "scroll-720p" },
+  desktop: { viewport: { width: 1440, height: 900 }, scale: 1, mobile: false, out: { width: 1152, height: 720 }, crf: 28, file: "scroll-720p" },
   // 19.5:9 phone, the same shape as the phone model's screen.
-  mobile: { viewport: { width: 390, height: 844 }, scale: 2, mobile: true, out: { width: 390, height: 844 }, file: "scroll-mobile" },
+  mobile: { viewport: { width: 390, height: 844 }, scale: 2, mobile: true, out: { width: 780, height: 1688 }, crf: 22, file: "scroll-mobile" },
 }
 const FADE = 0.6 // seconds of crossfade back to the first frame, for a seamless loop
 
@@ -140,7 +140,7 @@ async function capture(browser, site, formatName) {
       "-loop", "1", "-framerate", String(FPS), "-t", String(FADE), "-i", join(dir, "00000.jpg"),
       "-filter_complex",
       `[0]settb=AVTB[a];[1]settb=AVTB[b];[a][b]xfade=transition=fade:duration=${FADE}:offset=${(seconds - FADE).toFixed(3)},${scale},format=yuv420p`,
-      "-an", "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-profile:v", "high",
+      "-an", "-c:v", "libx264", "-preset", "slow", "-crf", String(format.crf), "-profile:v", "high",
       "-movflags", "+faststart",
       join(target, `${format.file}.mp4`),
     ])

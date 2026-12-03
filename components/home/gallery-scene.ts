@@ -477,8 +477,8 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
   let W = 1
   let H = 1
   let asp = 1
-  const cols = Math.min(4, opts.projectCount)
-  const rows = Math.ceil(opts.projectCount / cols)
+  let cols = Math.min(4, opts.projectCount)
+  let rows = Math.ceil(opts.projectCount / cols)
   let tanH = Math.tan((FOV * DEG) / 2)
 
   let layoutDirty = true
@@ -487,6 +487,9 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     W = Math.max(1, w)
     H = Math.max(1, h)
     asp = W / H
+    // Portrait screens: two columns, so each site stays readable.
+    cols = Math.min(asp < 0.9 ? 2 : 4, opts.projectCount)
+    rows = Math.ceil(opts.projectCount / cols)
     renderer.setSize(W, H, false)
     camera.aspect = asp
     // Below 16:9, keep the horizontal view fixed so the ribbon is never squashed.
@@ -501,10 +504,11 @@ export function createGalleryScene(canvas: HTMLCanvasElement, items: SceneItem[]
     const vh = 2 * GZ * tanH
     const vw = vh * asp
     // Fit the cards between the ticket above and the chapter navigation below.
-    const top = 245
-    const bottom = 82
-    const gap = 16
-    const rowGap = 42
+    const narrow = W < 560
+    const top = narrow ? 150 : 245
+    const bottom = narrow ? 70 : 82
+    const gap = narrow ? 10 : 16
+    const rowGap = narrow ? 34 : 42
     const aspect = CARD_W / CARD_H
     const availableHeight = Math.max(rows, H - top - bottom - rowGap * (rows - 1))
     const width = Math.min((W * 0.92 - gap * (cols - 1)) / cols, availableHeight * aspect / rows)

@@ -22,14 +22,6 @@
   background: var(--color-base);
 }
 
-.compactTrack {
-  height: auto;
-}
-
-.compactTrack .stage {
-  position: relative;
-}
-
 /* ---------- light ---------- */
 
 .studio {
