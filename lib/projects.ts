@@ -64,7 +64,13 @@ export const cases: Project[] = [
     summary:
       "Site de um cirurgião-dentista em Goiás: dente em 3D no hero, tratamentos, comparador de antes e depois e agendamento direto pelo WhatsApp.",
     url: "https://vitorhugomagalhaes.vercel.app/",
-    image: { desktop: "/cases/vitor-hugo/hero-1440.jpg", mobile: "/cases/vitor-hugo/hero-390.jpg" },
+    media: {
+      video: "/cases/vitor-hugo/scroll-720p.mp4",
+      poster: "/cases/vitor-hugo/scroll-poster.jpg",
+      still: "/cases/vitor-hugo/hero-1440.jpg",
+      mobileVideo: "/cases/vitor-hugo/scroll-mobile.mp4",
+      mobilePoster: "/cases/vitor-hugo/scroll-mobile-poster.jpg",
+    },
   },
 ]
 

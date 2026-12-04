@@ -34,6 +34,7 @@ const FADE = 0.6 // seconds of crossfade back to the first frame, for a seamless
 /** distance: px to scroll (capped at the page end). seconds: scroll time. hold: still time at each end. */
 const CASES = [
   { slug: "vesuno", url: "https://vesuno.com.br", distance: { desktop: 5200, mobile: 4200 }, seconds: 11, hold: 1.2 },
+  { slug: "vitor-hugo", url: "https://vitorhugomagalhaes.vercel.app/", distance: { desktop: 6000, mobile: 6000 }, seconds: 12, hold: 1.2 },
   { slug: "karyven", url: "https://karyven.com", distance: { desktop: 4400, mobile: 3800 }, seconds: 10, hold: 1.2 },
   {
     slug: "solum",
