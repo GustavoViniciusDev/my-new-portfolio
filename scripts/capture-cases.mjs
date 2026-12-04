@@ -25,9 +25,9 @@ import { join } from "node:path"
 const FPS = 30
 const FORMATS = {
   // 16:10 desktop layout, encoded at the laptop screen's size.
-  desktop: { viewport: { width: 1440, height: 900 }, scale: 1, mobile: false, out: { width: 1152, height: 720 }, crf: 28, file: "scroll-720p" },
+  desktop: { viewport: { width: 1440, height: 900 }, scale: 2, mobile: false, out: { width: 1920, height: 1200 }, crf: 24, file: "scroll-720p" },
   // 19.5:9 phone, the same shape as the phone model's screen.
-  mobile: { viewport: { width: 390, height: 844 }, scale: 2, mobile: true, out: { width: 780, height: 1688 }, crf: 22, file: "scroll-mobile" },
+  mobile: { viewport: { width: 390, height: 844 }, scale: 3, mobile: true, out: { width: 1080, height: 2338 }, crf: 26, file: "scroll-mobile" },
 }
 const FADE = 0.6 // seconds of crossfade back to the first frame, for a seamless loop
 
@@ -98,7 +98,10 @@ async function capture(browser, site, formatName) {
     await warmUp(context, site.url, format.viewport)
 
     const page = await context.newPage()
+    // install() alone keeps the fake clock running in wall time; pause it so only runFor() moves the
+    // page, or slow screenshots leak into JS motion as jerks (the Vitor Hugo tooth spun in jumps).
     await page.clock.install()
+    await page.clock.pauseAt(Date.now() + 1000)
     const response = await page.goto(site.url, { waitUntil: "networkidle", timeout: 60000 })
     if (!response?.ok()) throw new Error(`${tag}: page returned ${response?.status()}`)
     await page.clock.runFor(1500)
@@ -127,9 +130,13 @@ async function capture(browser, site, formatName) {
     for (let f = 0; f < total; f++) {
       const t = Math.min(Math.max((f - holdFrames) / scrollFrames, 0), 1)
       const started = performance.now()
-      await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), Math.round(easeInOut(t) * distance))
+      // Sites on Lenis must be scrolled through it, or its smoothing drags scrollY back and forth.
+      await page.evaluate((top) => {
+        if (window.__lenis?.scrollTo) window.__lenis.scrollTo(top, { immediate: true, force: true })
+        else window.scrollTo({ top, behavior: "instant" })
+      }, Math.round(easeInOut(t) * distance))
       await page.clock.runFor(frameMs)
-      await page.screenshot({ path: join(dir, `${String(f).padStart(5, "0")}.jpg`), type: "jpeg", quality: 92 })
+      await page.screenshot({ path: join(dir, `${String(f).padStart(5, "0")}.jpg`), type: "jpeg", quality: 95 })
       // CSS animations advance in wall time: slow them by how much longer than 1/30 s this frame took.
       const next = Math.min(1, frameMs / (performance.now() - started))
       rate = rate * 0.7 + next * 0.3
