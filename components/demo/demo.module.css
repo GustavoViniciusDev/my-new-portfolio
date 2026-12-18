@@ -1,0 +1,698 @@
+/*
+ * Prospect demo pages (/p/<slug>). Every color and family comes from the theme's custom properties
+ * set on .root (lib/demos/themes.ts), so the four niches share this one file.
+ * Bold in one place per niche: the hero title and its frame. Everything else stays quiet.
+ */
+
+.root {
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --measure: 34rem;
+  --radius: 999px;
+  position: relative;
+  min-height: 100vh;
+  background: var(--d-base);
+  color: var(--d-ink);
+  font-family: var(--d-body);
+  font-size: clamp(1.0625rem, 1.1vw, 1.1875rem);
+  line-height: 1.6;
+  /* Room for the owner bar so it never covers the footer. */
+  padding-bottom: 5.5rem;
+}
+
+.root ::selection {
+  background: var(--d-accent);
+  color: var(--d-on-accent);
+}
+
+.root a {
+  color: inherit;
+}
+
+.root :focus-visible {
+  outline: 2px solid var(--d-accent);
+  outline-offset: 3px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  z-index: 30;
+  padding: 0.6rem 1rem;
+  background: var(--d-accent);
+  color: var(--d-on-accent) !important;
+  border-radius: 0.5rem;
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* ---------- header ---------- */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem var(--gutter);
+  background: color-mix(in srgb, var(--d-base) 86%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--d-line);
+}
+
+.brand {
+  font-family: var(--d-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  text-decoration: none;
+  margin-right: auto;
+}
+
+.nav {
+  display: flex;
+  gap: 1.75rem;
+  font-size: 0.95rem;
+}
+
+.nav a {
+  color: var(--d-muted);
+  text-decoration: none;
+}
+
+.nav a:hover {
+  color: var(--d-ink);
+}
+
+.headerCta,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0 1.5rem;
+  border-radius: var(--radius);
+  background: var(--d-accent);
+  color: var(--d-on-accent) !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.headerCta {
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  font-size: 0.875rem;
+}
+
+.headerCta:hover,
+.button:hover {
+  filter: brightness(1.08);
+}
+
+.headerCta:active,
+.button:active {
+  transform: scale(0.97);
+}
+
+.linkButton {
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-color: var(--d-line);
+}
+
+.linkButton:hover {
+  text-decoration-color: currentColor;
+}
+
+/* ---------- hero ---------- */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 6rem);
+  padding: clamp(3rem, 8vh, 6rem) var(--gutter) clamp(4rem, 12vh, 8rem);
+}
+
+.place {
+  margin: 0 0 1.5rem;
+  color: var(--d-muted);
+  font-size: 0.95rem;
+}
+
+.heroTitle {
+  margin: 0;
+  font-family: var(--d-display);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 6.2vw, 6rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  max-width: 16ch;
+}
+
+.heroSubtitle {
+  margin: 1.75rem 0 0;
+  max-width: var(--measure);
+  color: var(--d-muted);
+  font-size: clamp(1.125rem, 1.4vw, 1.3rem);
+  text-wrap: pretty;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+}
+
+.heroProof {
+  margin: 2rem 0 0;
+  color: var(--d-muted);
+  font-size: 0.95rem;
+}
+
+.heroProof strong {
+  color: var(--d-ink);
+}
+
+/* The one orchestrated moment: the hero settles in once on load. */
+.heroText > *,
+.frame {
+  animation: rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.heroText > :nth-child(2) { animation-delay: 80ms; }
+.heroText > :nth-child(3) { animation-delay: 160ms; }
+.heroText > :nth-child(4) { animation-delay: 240ms; }
+.heroText > :nth-child(5) { animation-delay: 320ms; }
+.frame { animation-delay: 120ms; animation-duration: 1200ms; }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* ---------- hero frame: one shape per niche ---------- */
+
+.frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 34rem;
+  justify-self: end;
+  overflow: hidden;
+  background: var(--d-surface);
+}
+
+.frame[data-frame="arch"] {
+  border-radius: 50% 50% 1.25rem 1.25rem / 36% 36% 1.25rem 1.25rem;
+}
+
+.frame[data-frame="oval"] {
+  border-radius: 50%;
+  aspect-ratio: 3 / 4;
+}
+
+.frame[data-frame="slab"] {
+  border-radius: 0;
+  aspect-ratio: 4 / 5;
+  box-shadow: 1.25rem 1.25rem 0 0 var(--d-surface);
+}
+
+.frame[data-frame="window"] {
+  border-radius: 2px;
+  aspect-ratio: 3 / 4;
+  outline: 1px solid color-mix(in srgb, var(--d-accent) 60%, transparent);
+  outline-offset: 0.85rem;
+}
+
+.framePhoto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.frameArt {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(120% 80% at 30% 10%, var(--d-frame-a), transparent 60%),
+    linear-gradient(160deg, var(--d-frame-a), var(--d-frame-b));
+}
+
+.frameInitial {
+  font-family: var(--d-display);
+  font-size: clamp(10rem, 24vw, 22rem);
+  line-height: 1;
+  color: var(--d-base);
+  opacity: 0.85;
+  transform: translateY(4%);
+}
+
+.frameLight {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgb(255 255 255 / 0.28) 50%, transparent 65%);
+  mix-blend-mode: soft-light;
+}
+
+/* ---------- sections ---------- */
+
+.section {
+  padding: clamp(4rem, 10vh, 7rem) var(--gutter);
+  border-top: 1px solid var(--d-line);
+}
+
+.sectionTitle {
+  margin: 0 0 clamp(2rem, 5vh, 3.5rem);
+  font-family: var(--d-display);
+  font-weight: 400;
+  font-size: clamp(2.25rem, 4.2vw, 3.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: var(--measure);
+  margin: 0 0 2rem;
+  color: var(--d-muted);
+  font-size: clamp(1.125rem, 1.35vw, 1.25rem);
+  text-wrap: pretty;
+}
+
+/* Services: a ruled list, not a card grid. */
+.services {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.service {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 1rem 3rem;
+  padding: 1.75rem 0;
+  border-top: 1px solid var(--d-line);
+}
+
+.service:last-child {
+  border-bottom: 1px solid var(--d-line);
+}
+
+.serviceTitle {
+  margin: 0;
+  font-family: var(--d-display);
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.4vw, 2.25rem);
+  line-height: 1.1;
+  transition: color 200ms ease;
+}
+
+.service:hover .serviceTitle {
+  color: var(--d-accent);
+}
+
+.serviceText {
+  margin: 0.25rem 0 0;
+  max-width: 32rem;
+  color: var(--d-muted);
+}
+
+/* About */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 2rem clamp(2rem, 6vw, 6rem);
+  align-items: start;
+}
+
+.aboutText .lead {
+  margin-bottom: 0;
+}
+
+.facts {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-top: 1rem;
+  border-top: 1px solid var(--d-line);
+}
+
+.factValue {
+  margin: 0;
+  font-family: var(--d-display);
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.factLabel {
+  color: var(--d-muted);
+  font-size: 0.95rem;
+}
+
+.aboutPhoto {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-height: 34rem;
+  object-fit: cover;
+  border-radius: 1rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem;
+  padding: 0 var(--gutter) clamp(4rem, 10vh, 7rem);
+}
+
+.gallery img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 0.75rem;
+}
+
+/* Steps: a real sequence, so it is numbered. */
+.steps {
+  list-style: none;
+  counter-reset: step;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 2.5rem;
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  counter-increment: step;
+  color: var(--d-muted);
+}
+
+.step::before {
+  content: counter(step);
+  display: block;
+  margin-bottom: 1rem;
+  font-family: var(--d-display);
+  font-size: 3rem;
+  line-height: 1;
+  color: var(--d-accent);
+}
+
+.step p {
+  margin: 0;
+  max-width: 22rem;
+}
+
+.stepTitle {
+  margin: 0 0 0.5rem;
+  color: var(--d-ink);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* Google proof */
+.proof {
+  background: var(--d-surface);
+}
+
+.score {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
+.scoreValue {
+  margin: 0;
+  font-family: var(--d-display);
+  font-size: clamp(5rem, 12vw, 10rem);
+  line-height: 0.9;
+  color: var(--d-accent);
+}
+
+.scoreLabel {
+  margin: 0;
+  max-width: 20ch;
+  font-family: var(--d-display);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+  line-height: 1.15;
+}
+
+.reviews {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 2rem;
+  margin: 3rem 0 0;
+  padding: 0;
+}
+
+.review {
+  margin: 0;
+}
+
+.review p {
+  margin: 0 0 0.75rem;
+}
+
+.review footer {
+  color: var(--d-muted);
+  font-size: 0.9rem;
+}
+
+/* Contact */
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+  gap: 3rem clamp(2rem, 6vw, 6rem);
+}
+
+.contactTitle {
+  margin: 0 0 1.5rem;
+  font-family: var(--d-display);
+  font-weight: 400;
+  font-size: clamp(2.75rem, 5.5vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.contactList {
+  display: grid;
+  gap: 1.5rem;
+  margin: 0;
+  align-content: start;
+}
+
+.contactList dt {
+  color: var(--d-muted);
+  font-size: 0.9rem;
+}
+
+.contactList dd {
+  margin: 0;
+}
+
+.contactList a {
+  text-underline-offset: 0.25em;
+}
+
+/* Footer */
+.footer {
+  padding: 2.5rem var(--gutter);
+  border-top: 1px solid var(--d-line);
+  color: var(--d-muted);
+  font-size: 0.875rem;
+}
+
+.footer p {
+  margin: 0 0 0.35rem;
+}
+
+.footerName {
+  font-family: var(--d-display);
+  font-size: 1.35rem;
+  color: var(--d-ink);
+}
+
+.notice {
+  margin-top: 1rem !important;
+  max-width: 44rem;
+}
+
+/* Owner bar: Gustavo's pitch, kept apart from the prospect's own site. */
+.ownerBar {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 40;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: max-content;
+  max-width: calc(100vw - 2rem);
+  padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+  border-radius: 999px;
+  background: #101012;
+  color: #ededef;
+  font-family: var(--font-inter-tight), system-ui, sans-serif;
+  font-size: 0.875rem;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+.ownerBar p {
+  margin: 0;
+}
+
+.ownerBar a {
+  flex-shrink: 0;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: #ff6a1a;
+  color: #08080a !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* ---------- niche accents ---------- */
+
+/* Arquitetura: wide grotesque, tight uppercase-free headline, left-heavy grid. */
+.root[data-niche="arquitetura"] .heroTitle,
+.root[data-niche="arquitetura"] .sectionTitle,
+.root[data-niche="arquitetura"] .contactTitle {
+  font-stretch: 125%;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+}
+
+.root[data-niche="arquitetura"] .heroTitle {
+  font-size: clamp(2.75rem, 6.6vw, 6.5rem);
+  max-width: 12ch;
+}
+
+.root[data-niche="arquitetura"] .serviceTitle,
+.root[data-niche="arquitetura"] .factValue,
+.root[data-niche="arquitetura"] .brand {
+  font-stretch: 112%;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.root[data-niche="arquitetura"] .headerCta,
+.root[data-niche="arquitetura"] .button {
+  border-radius: 0;
+}
+
+/* Estética: high-contrast didone, set in italic for the title. */
+.root[data-niche="estetica"] .heroTitle {
+  font-style: italic;
+  font-size: clamp(2.75rem, 5.8vw, 5.5rem);
+}
+
+/* Imobiliária: classic serif, a touch heavier, brass rules. */
+.root[data-niche="imobiliaria"] .heroTitle,
+.root[data-niche="imobiliaria"] .sectionTitle,
+.root[data-niche="imobiliaria"] .contactTitle {
+  font-weight: 500;
+}
+
+.root[data-niche="imobiliaria"] .heroTitle {
+  font-size: clamp(3rem, 6.8vw, 6.75rem);
+  line-height: 0.98;
+}
+
+.root[data-niche="imobiliaria"] .headerCta,
+.root[data-niche="imobiliaria"] .button {
+  border-radius: 2px;
+  letter-spacing: 0.02em;
+}
+
+/* ---------- responsive ---------- */
+
+@media (max-width: 860px) {
+  .nav {
+    display: none;
+  }
+
+  .hero,
+  .about,
+  .contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .frame {
+    justify-self: stretch;
+    max-width: none;
+    order: -1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .frame[data-frame="oval"] {
+    aspect-ratio: 5 / 4;
+  }
+
+  .frame[data-frame="slab"] {
+    box-shadow: 0.75rem 0.75rem 0 0 var(--d-surface);
+    margin-right: 0.75rem;
+  }
+
+  .frame[data-frame="window"] {
+    outline-offset: 0.5rem;
+    margin: 0.5rem;
+  }
+
+  .service {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+
+  .ownerBar {
+    font-size: 0.8125rem;
+    padding-left: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerCta {
+    display: none;
+  }
+
+  .ownerBar {
+    gap: 0.6rem;
+    font-size: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroText > *,
+  .frame {
+    animation: none;
+  }
+
+  .headerCta,
+  .button,
+  .serviceTitle {
+    transition: none;
+  }
+}
